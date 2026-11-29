@@ -33,16 +33,27 @@ loadstring(game:HttpGet("https://clipperhub-loader.vercel.app/script/BikeForEgg"
 
 Browser yang buka `/script/<Nama>` tetap di-redirect ke `/`.
 
+### Script di-encode
+
+File di `scripts/` bukan source plain, tapi payload ter-encode: custom base64 + transform + RC4 + checksum, lalu `loadstring` di dalam file itu sendiri. Hasilnya tetap Lua biasa yang bisa dijalankan executor Roblox, tapi isinya tidak terbaca langsung.
+
+Encoder: `tools/encode_lua.cpp` (C++17). Source plain tetap ada di `the-devnotes/game`.
+
+```sh
+g++ -O2 -std=c++17 -o tools/encode_lua tools/encode_lua.cpp
+tools/encode_lua plain.lua scripts/Nama.lua
+```
+
 ### Sync dari repo game
 
-Sumber script tetap `the-devnotes/game`. Setelah script di sana berubah, jalankan:
+Sumber script tetap `the-devnotes/game` (plain). Setelah script di sana berubah, jalankan:
 
 ```sh
 sh sync-scripts.sh
-git add -A && git commit -m "Sync scripts from game repo" && git push origin main
+git add -A && git commit -m "Encode scripts from game repo" && git push origin main
 ```
 
-Vercel auto-deploy, URL yang sama langsung menyajikan versi baru.
+`sync-scripts.sh` mengunduh source plain, lalu otomatis encode ke `scripts/` (binary encoder di-compile kalau belum ada). Vercel auto-deploy, URL yang sama langsung menyajikan versi baru.
 
 ## Deploy / update ke Vercel
 
@@ -105,4 +116,4 @@ Set `notify = false` untuk mematikan notifikasi. Kosongkan `icon` untuk notifika
 ## Catatan
 
 - Link GitHub script harus bisa diakses tanpa login. Kalau repo private, raw link butuh token dan token itu akan terlihat di loader.
-- `legacy/Loader.lua` adalah arsip loader lama (v9.5, script tertanam) dan tidak dipakai oleh loader hosted.
+- Obfuscation ini menaikkan usaha reverse engineering, bukan proteksi kriptografis: decoder-nya ikut terkirim ke client.

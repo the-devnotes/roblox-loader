@@ -1,4765 +1,2083 @@
- 
- 
+-- ClipperHub VM-encoded payload | generator: tools/encode_lua.cpp
+local _a = string.char(67,108,105,112,112,101,114,72,117,98,45,86,77,45,118,50,45,50,48,50,54)
+local _b = string.char(108,97,110,103,45,118,109,45,99,108,105,112,112,101,114,45,50,48,50,54)
+local _key = string.char(109,111,121,85,71,57,54,101,126,116,113,36,78,36,76,106)
+local _c = "-!5Ma{w9E3nZhGf:%RCm)kOqyAU&*XptN2Jj(W/4]F@e7luD$~,;bgVTYH?v.z1+"
+local _d = 46405
+local _e = table.concat({
+"Y2qHA{~J]+FYpE,NCbp)g-):z@Ry/X.qza%n?{fzz)4!yew7q9fD*em((uu4Nz)HHaN1,$HC~HnMTwE@WJ]f;/w24fAW7{y97+?mC@{Y1-/uZ{T(y%fTUjvN",
+"tGtnT7T?:M$5v?bm)+D)EaThfjY179w7Y&a.h~.NhjTa4vqYYV+fj(U-:ppw*g-,GEDCmq,t;-H%R1g$k5%R(Y1-U~pGGG*b*OUuaZnOY]J3Taj@f.7k~~~m",
+"qDGp%:;N1W7:F74+Nfyz2XR!u@g)Y{p2W*h7tWl5ApWGngJfA.(~39,hTwVZ$XhAYY{qWZevpjw.Y9(fnF7-]&Xjn+!9qMR~yRAvVM)hgZNyV1$J.F$1TF-J",
+"7]q]znMX-)w;+m?b(R1H)UeZMVCV3RNGTyp9/)FwMJbzfg:*Nfw.R,T]:NznN%mDH$WUTGFH4tWAAZy!9.(bYh5wM$h7YAO{C(nGp!(l$k+2T:bz-%X2Apnz",
+"VYy@OVlU;&eOf:f2Fu]3mFqOEtjD1;N&CDC~+W/tX{,Ybtj)q,tD9q1qRp:4OOU+]f.Rg,N2C9p;+*FR@.HFTFuq!O);JREDhO,m7Gm;Xk:R1D!@?XY?JX5f",
+"%7W&pweyy$O{ZubDqXOEa;JHH$&U,*Xe11$UJJe4RE9nYfE&wD5~X5TZZa.V,2VXZ]F)m%.a)w$CwaA2HZp4znl]G!Ak2(q(/FD-H/24q3J&vzNZ7,%Dw@.~",
+"+%W,za/*Ehajt.pml%1hw2nAhgzWChZWJXjeV.f)]?5e)Xjp/-Vkp4eb?2(1Gey.W-z-@*X3?A1Z;U:1w?lNu!&:7/,kX?bXwfM-*-JE9)2pb&v.5$..z-Z7",
+"j{glfg-9)$]NT7tD*7!pH3vCYy3$m:5FfqDV!D1H1?4fw5YyJMyVv5h!;+ADJf1F:]gDjYyf!7RF3AJlDAX&5A%ZO2g9:wGq59nU1@nq?,j/mYhkmlWvuk%n",
+"G*lEf1bMHtO*RGaJ$E3:byNG!tk:;2p3Z)Fu9H(aN&!M*X7;?XJM2~Tf~X$-eg35h{+nFH+%q$%e*(nX;pU)9{zXtw!tGJA:$$%;Znp+n]!WMbEGv997U7NT",
+"Hv?F/)kvXD!2tZbmZ~F-a2RDH(G/,A5a~jEh+;;n97Xj:%zOaZ%.7U5~!Uk:?vab!1hM]k!Vyw2OVuqCpH?7U{quk4H.gW/$aGD:q5%Gf${Z(v:)*!&AU;e]",
+"D)f7%4-&NCjAz;T+j!XCjYz2kbVUAqlgkjhD?7?ewlYtX+ZU3*5(pmveTNTX]eNGel)U5;EM-H+pO,1y;;p@v{EhN.F*ONjYp5e(1VV*)@XtC/:!Mf:@:YGh",
+"/FCjv(ea!?:ZHvjWyHV5~3CT/1-@-Whbu)H%hGYyF,u~eM~ze.TUumwqY72mvC:@1w!,@H2lphz2zfCZJ@tt5V9u4CCFVX(D~G]NUFz~1k&YtYkhZ9e24gah",
+"+NzE*3X57v{JHu4@URgp+J~/J?*e;n~zFtT{C4gE.qT)!Zhg$ZXRDq2hD?we~m.p7w+!)WJ:hDp:&@W(Mf2tXzDj+A.T,ZYyayT+{vYM%XXgGfnUO{.p.&.C",
+"EYWCuE17&/Zeq3pAz3vAtf7XD5kq&t3Ny;vuuTwgAO4*DHwAYU$NG{3Yj(Thm2khW1U%{9W:b5np@EX2/{fT?*CqHJ${n~TWl9fR]ElNN(:%3J]AvO:TlAHv",
+"ygk7Mp+/HDvHAZ.MU-A%g@vwZ{gN%Gv*1uWkp5T3-3V.k*7W/T1u2e$2NtYWtV7kg-ftGA%2wpt7DA$j/k&&WC{~1D:X$+{a+Etmzw/hYM7(mv%qO{XVMA?+",
+"C.hm*7A&aZ/3REXT]j9eg+zu51;2b!UEOH{~~]H17)!G--;fN+Y3{wU2]JhXlyCR~bw$:M@Uu(a%F/Tqpj+jG&2@5NGvNlq-z2ywAjtD*XbO9!V$1U,bka%k",
+"&.z;t%*y/wf34fz-,5~.G{GekfplgwJ:3{%T)n4WN@RO9@1R$a@,1.YhmywAtV-Vn/7UmXUAJf$GyzJ$3.9Dy7**EF*/Npk7V;Zl:A/gAApqRpa(%2;TNNZe",
+"UFv;Xf?WhY):$kVXTqF;j;WuX;bVp?4eF?,bCNF4Z3!]E(?w;&9O!yb(Uv~)qjGyka+@w%)%Xng7Fw*.C?n7@;*jY/MVbU;zCUg]nVR9f$YR?UNzeTv,**g5",
+"Yf4eyE:)O7(/3C~3.UFhGZflt$M&zzG%?%N9HuFb){wj*aRGCmw.akn{bUGm3F93YJ{A.m@VlJlYj$Al1M7-t?+Vp-tjVJqh9mRp2X;G)aX7/2D*n-ezA?Hf",
+"1mRMz5-aX/pgGe/XGqaCj93TOzqZ)pA;7F@4l{D5(2e$gJW*?4{gz%pTF,ekWZlbzp*Jt,p-;Wnlm*,1@EwWm/.DXNG!bNjZwvbN*uR+vZ5R:G%jJp/!N/~9",
+"N5ggeM.1n;/!AATpE$kn*{3)%{VJ-)M-?W*Yz*/ZRlTlN]1ln]DX7!b27meAA&eMvw9EY]hA%!HCYNJkpf(mXF/]@Vm9,MgjteUO~bhjuNFa/$+*D?M.TvT,",
+"{{9TqJ1OJT1R%qHnCWw.4*;]F(NEYjJ:JJ5&;p5gEDet]btfqV/A+nb5p+R%T(waz-vt$O;f-4Xf-!lZG]ZnZ@EglUzqfHh!JuC4+Dm$ZCYuU%f@*N+p]Uuz",
+"MMH@7/qGv~D;3wt?mMFfC$qhllX.Fv53!?!fZ5%J1.E4?T~XRZlM)?zpOMMX-EOgtzD1U/eJRCNUlj(qMh?A%5TW.hwXwDjC).taT7:gMYmW&2+;~Nt(Xtuj",
+";wF@l@kT@uwku3b(tVT*?fu-gy)/4D.YJMEU9;57&az:]t:y259YpNwE-{H2JW;F22&U]w;939V-HCw1?GJpGOy$$HOU23!{yGZp.zwla:{T+.TWRbR;{RqC",
+"mfX]f&]RMl-7q4OweJe$zzuU{)M;W%Gu~1R&NaH+l@%&FAEO!~%!DXU$5O14O1nmwfE{NTqD+v5/A{4Gt$@hUCn9,z9+buv~k;u*g9)Ejl{vA{{j?7?-?X*F",
+"VpCg.R:kM3Ytp~fj]DtU]!qWF~+@wu:@y,]WYT.~T??~q%!J$~T1W1(XX{*3-{;2~E5q71+;p5J@*H5b!qpUG{-qtz;G.J.T&hwu4!,J%9TMbUtW-w+@R3tz",
+"l45Y*4/Xw~%&Tz/v7apWFab9-fn2~-Cz*j4A27tmg3:9H]Ej)J@vOAgky.U?Dz&Ob-kkwhhw{qND&hOAGn,mVqVEA2FkAZRtwqAW;weW]]17{hVNlZytZ{eE",
+"O?{AZOEG7)JzjTH2:W(EDbhj&G,7O?3)Jy/@GwU1b&j/!]f]t/NW)wJJjbnMWv7E+UU*kU{uupD,hOya!Y5ODRn9q*uMt1y%qlW:kX!u{mGlvp9W/U/;bl!E",
+"..YRf?m4Gf{&yWuVOj%vNqw3MX{fN{Ej/V)Zf,$X2kY!!(?H12YVp3XbWZv%$9y1p!v5wXb*4D&y!&:lZn/y2@qyNm;D23!uFy3eDWw+qFh~DuZ9*,:4)klY",
+"E$yNZ7((E7Y~OG17DGeapmA@Ugy$z+@jb/ph2fUT5-TUHg~kHYt&G:Xnt;pjED2HupwWOf9VklUqX-].2vm/5pF5f$;wg3*e++7R/tO-2AX;egbfD;u,fw{{",
+"*H%XhwmJhbHa:J~yl+{R%:JA9t)tTAuNgJEXllW3;UEz+Hwa@lwRpa]pE!w53u+{m*k{bpFwA;AfF3OD5k]7?ef1?ev*+h-H&7e!CHgJ)3Zbz+E)lG$YEw7v",
+"wCU!/4V)JkgR{O(q,~kDAZ&TlR,2D%+Clh])Ekvvt&u5qVuHtyp$+)XgZhl1XEDTD(R+jp37@4E{fZn,@-U]j5mA!yO%T,;Wl9t{4;%JnkukTG-{e~Ab+YV@",
+"p9N$?*N44t?1?Fv2z$m,UU?m(/Uy,Yn1O3a1@j{k*:g!&X@tbFZpbGWCNvYk,%nNR,*TUDk,t9]H+T@v-D7n?Vl&9JCMTGYln$a5)ZbG$T,3aGZ4EwUCqC1M",
+"GHzvpt1N!7&HT%n)?OMZqV,g]7JUzk;pX:yg7&*%ZMHw/]&.+b/N(N/g1]CVM),D;l;{@y%C;]3@7y-Rh$g;%5(ljm$Y$)A)vf.u@WA41NwtJ$Gmqk!gJM;h",
+".~F1$jv1.kW1OnXE+C+UM*Re4+4q+9ltD94TWHZkWlOZFqaGu%?kJuC1g-D;)t$@evuW{3EvwqlCZF]qJtZRkVZ?{f14yAC)%z?/wwu.yZTftp%7?,J!fJut",
+",kTMYnZO?q2T5V1YGf{XR-]fn+/,?/(J~qz3Fq/mqfNUe2NE,Ot5;V-qCn7)Nk)!j2&!@FW/jgvC*CWYRf+TbU4tVZ@HJtt.f?OWgC&+;{tl*CmgM3W1HG.y",
+"Mm+j(,On7!Ott4X*z-nt~kau(g&*7N1NMW+]v!Y9kW;Xt9pw/3T{/mNM35w5;!lD$23H5a:vH$g%fe&?~,peJHR1:b:&g~/JntHm$3YAeh;U*.&Y2UCJ,Wlt",
+"${qy%@-kC.$9MkpNp17O4?/$]Xu@//],3/k3yg;9em5epRjzuN~$YVU!NmNk/kq%h2b(u~ymjGuADva4M!wG4)Eag&JC{V72q:WZ{Uz5XOA(nV(/C,AwRuu{",
+"eFpg!+2u+F+?gaFREww,R,&W]am-G97Z%.~q$1&AuOT.]mYHM;pYfhFH(R3(A5p3g5W5:G/2uY+%)&FG~qEbueTgnuzzVDWU3RJ-q{ENgOFFR2)@?zv2h;2w",
+"{l)HHXWU)MG+Yte]!favhfmhaj$3nAZ$Uw:{3Xn2tM4l?mZbumM@XRX!bz!ztApRv!uR]HZVMT{j1Zv&wZ*az9MlfpuObnaHb{*ECpD79/MHjMq;kN2Mg%C)",
+"e1O$ukZ~1kA)-%qZb:pHYZO)]X&*?k1v5O+z,AOuUn~TH*$fbaEq/4*)4k*N/eR(1Uk:]U?VwHCAv:OHp;*ZDDR$7CmJ4,O?Z/~v&Rg+RE3DV((7/jWD7E/&",
+"4hXEw&VM(OkfA&yp:O:TJ9lJvb$3,gg2k)*!DJ9O)C;WMGZ@j5v;fGG/JtWv(,lnz:]]yU-uwbbD{7]2pGFAO1N4XY!jzam9?ze@wC,G+Aem&Ee-@zCl:2e]",
+"tD3ZOCGAD2-4ARu]ppU:Un.le{!A-/Vkf.1$YlgpEA2Rhyy34HkH.%gj]l11+)lFk/W9FY]~R],,*9-he,R$U:hT5XG{C&2UDkRNC:ugn3~Gy3an)ufHaGO/",
+"7HGXN*X)X51.z*nNkmp4Tf9b~&!+)4R9R]wHDqaFmhfU1Mg91GGjVVR5DC!fHjYJO-?%ZJM3G9Y*THm27t*q-U%kyGefb+,t?qG(b@;flN1fz*t-:$JyZ&a]",
+"&5uJM7t*1MX&Tz9M~hf.E.-mNuXCvnvYaZH.y9lqyj4HU4W/Fz!+O@*,UgJnCt.3E*~.?v)evEkXzND%wTu(7WpCCq&G5a]971)E&Zv3.hbvz,b*$z~1u)OD",
+"q.@XG.pVhwTCtRRG]yDEFw2WVGzC@@A(,*:XW3:{qN~Yy%Rn$U4k:RGyU3$$@j/WWqXm!4Y4yDVtqu!e@jWnw(b~ek;hqO%:JG]g,1eZYZYyn$Fh%4nf.fWw",
+"jT,z/V;Xb;kz2?]wa~2@T*!g%F+AVNgm4yh3Wv4@@aC--nk9(7ZAjuhN!:-VR;OtthA1Uew+EEVpXHThf:DY3*-3up5(M]4UnYUCW$w?kD~j&:O:eqka77.-",
+"q/~U(TUy1/nX/1b(Vv$lC?C3u(3(;E24MZFt7wnj!]kE2mnm.O;RXNh&uAke/*:9:.qZ-Z&DpaO/{./eTuECnkaaM&,*hM+w3zg%)+N%g]@WuVW-2@O+V/V%",
+"EV$@El/ZU.MOeJ~np2MVe19)OzRA1/1q!Nt;nlX94JG%+2Wg?C*~,V!wngfYp(j&]~yt5h*VRjJne]z.z:5:je]WTgnX$&4km@@aD$DJJDW:N7e-$1J4&3.u",
+"Jkz-GEf?EU;M+HZG%fv7)uz%ADe!UDUaMbAYlq2F5@::;M-J&,zyaMn-u5O%5Ml4?Aj737@3ZWHO]{;j*vpNFYDaWj(4]NZk@@,W1Y]Ok]p-4+3-n5aWU4Rj",
+"yz/1+NvpWqkn;El,zpDJ$/ZWlgU-Egtb:MO-!7W)1V5G/U4tXO3Rn&ZRu)y%YmqZt9k,kA(npbMA:)f)ma@t)(.@3kfmNV?zV7&WM1()J,3,YJ9&NJH/y$eU",
+"4kD$w7,fp@y@%2%TRf&9D+tb7~t)F$4T/(*k3{+h!G1EANm9)hO]a.zqa,+5!7+pR+(+5))+JMjAy/4zWbXJte$w~RUV$lh&nl.9(RY9G(gMq5$q&.v%ymRR",
+"-(y?F544U@k5A~kRhNOjY7~EqCm7X@45NTv7yj)Gg)5h:Gq+T&Ng/R,YN9VTn%Jf3-k/4XY(ppX4hzpV%)&&m)(@)OG;X.lqq!G9tf:J(v;A;&ZbHyh7GaGl",
+"v2~WnqRC]z%:+G%uN,Oh9ZDUpl%Ytn$Yb?1Z91$42UC{;Vn2f]T;TJh)hnG]{yCMJ!HV{Yj+&fF%URg,?3A;.~!9%.~)M?X&pj*M!J?+wG~AbX4@*2vMnqp{",
+"fJh122+t7y.C39jYV7zh$/ava)357yJ!D?p~/MzTG]*/;W~9Ng?y5eDZOwmZf/t~F~N(U]m;%uV?OROn]]Ahb7Rezu)pAvVmV,fv!{gAAXf&UF4/UGz:{nCk",
+"C]t39gD?N)yatJO9EY5jUy:9R)p.-YUGFWl{D/Mtnbm@@3&,*Uh,7gN+ZY1]HMa(T&Mw:Flp?~,X)*%,5muODGf;eAaG9aNffCfu.3Uuh;b/UamCzND*yjZv",
+"*]Yy{~tk:]y$GR2~G5mYfz%ZCJ!@)Xnyyl~wVjm:yE%D5UV!b/q*.];aCO{~~hT9(FDf)Z{t1/]DJ,TNpqhG{R;-NA7.+J/m5:O*Zku5mp(uqE.E{:G:%g-M",
+"NbYy*ht%hhwV!An4JmNw$O:pXzE?t{3e?h]:-O5~~~UDa@Fu5Chj$yl9hetj1XtH2gC%Dw+qfl~uY:k.g?4gNG{ZU,GE(hlWJp1!U$wp?GH.Cl{?@%hk1:ff",
+"bgFH)nNYVGpjDT3M*!~)fUnWO)]b(%t&4pJ3Gwv93,M9g%$M/+WfC7v)$E?XuOe$t;,OlyaY&C*u$N?n1p{5+lgp;YwqpvvT!VU&&XyXGH-VNAG1&U~Ru&U.",
+"&451%pD4mtNgFY/Xa9&gpG;;m5zqpG)*kl*tn5a:N2!UF@;m!+~)O:~RtpuRDM~HJqG*v(GOb!$ufFJCqeqF-]E)?AfT59Nbb%(k:ku%O](?;]!:O%e999@,",
+"MgDD&m;27;CXpkHk!&M4m,-%1*:Z];XH,2nZG&-w1mngD!&jyJwUEJYN.XMFE@b~9;$:R1Dj]/JeC~9Me(q1{yw-~e$?4*zEZV3qwJ2F*n/F7O/TUFu7;elG",
+"kaWURRX&]baUOMmUaa7Nw1juOtlqkJ$efzYg247njeXYA@pU-?%FmzmWeW354wC%ptHO3a$FGA&g*ptl9On.Eb~nhp3Hmuw.*W:Ww$HYkpOt,F4CFYZ)3W~O",
+"X-t5?p-jwENw!(*q.nvF,jF(vG*w.jn,+9+/O-J5N{~eVn1%:{la7uM~;qE]H5/we9D/OCn%$jRjqvM{q74u.y$gXURFAj!t/)4,5We.+*afCzD9Vfgk!G~T",
+"qRUDT-7$2hla~kGDWfWA]+5G:VRvDkee;{a(e42+mE$9zkW35t.y~Zk*AFm((tV3ulGfG1j-OuDH]UnC@b-:YZJ?y3k@J!1!fn{~5Tt{)qhhn!U{AZFvC{7t",
+"@ClA$)OVOzDq!C,]X*zvA]R/FZV.OplRN2VHJ.41.&hel~:fv/5%-ODDZ7{H?mCyfqgD/h$uGbFjq.jvEYz@NTujmWhk{E2wUF,GH3l&NCAV@;AN:yj$Um~Z",
+"~@uRMug:TZO9/Z/v{RXu*fUk-m{b+b7].GWwz*+*{mfl*j){z1W,{XD5YZ?myEp@/W$Y3)H-9{q.+w(w,zq]e3f%Mw47a?m+CfmYq.RUtqTYmWeGmeV@g/V{",
+"X($:ZyGj,.7/MOe&m/h-b$1/-32Fze;lgjFwMgRytaE:jDnHVuJ?y1fNyz)/lG)ZzT~pn2.kXNqG3En]7Wf-~;XJ+f4R3:TJbX21]Y1EFDjAk@wmG?%]nzCg",
+"n/buE-mv]?W2/5DD+z$z&7M?mOm5Jt&b~q~.VH3Z?jt~geR9-Mq9ZzEe1Dh:E&9tR@+1;(!ym!$m-@C]WH*ZWa{Fy*hwy{4!1Vf(h]nHU~FW@-+3HM9AEpMz",
+"m,EZ&l&-gm?,H)G3D$X]zge(1]vkn1%wn1v/357tkMNp]p)5?1:jb7*aURjDY+A9C~MADZXM-2-(J%~G*~mt$Nn-MAV-f/ZuWZy1k;@MCAa%AC-$CeZ7@3%%",
+"Mnmzp-M?O4Rla)+/UbAD1R*ZF(2(zCUDf]z42tl+NRy$V?7vD1FC7lOWE7-l922qe!z.,{lY:q{:2TV7D!{]jXb~.n{uFtnaE;{NgGf;G3]EbvbDXYOv~gaM",
+"v4!1+&%X,tuun322*v9~by{ma)+{7OM@N-/h)buF~mV!)Vm,*W~(HhqDat2?CYw$RG3Ub;qlT;2n@&a@9]gy:q*mU]YTG%hltkUyjn*]fy+ZC2)%7HUHtR7@",
+":T~/,&&@AH$Ok@hz9$3vE+AUJv1zuZDgZM2,A!2A3tDwmR%(OwM1W!&Eb$DwE::kk7y(&UU:.m+)@byWWf9Jkww*bq:Y/H-*1~W,Hy2+JOpu]v4O)w;Rj@v:",
+"*bw?/eN&OqC:79bZNYM{EzyR]*:TZwAJONyn:eA.~XAmZ5lGUbyH.)9b-UFwtqz3u@e.Ug)Vpk.4vg7b1e*b-,T2&Mg3C?Y*U7$43H%)%+(tmmV&gw3H4unT",
+"V//uTp{Hn/2-1CMZWGJ/JaNX{:tXa5;l1u@$nCnDC-Aw7X~Dmeq3JbTlH%Af,Vagz:*?.T7R??vM/+%&w]1N&nqH3F,*D2m@&nqR:e+Av$bM.CW%ueZkfw4)",
+"?O7,k!U,7J!ayFDeg5YC%]y!:9Jq-YpZklMfN+.nA.AYj)(G54OwvwZC,ZZkZjevwV-Fp;t()UG5Y~z)+Cvbvjlw!E&)y!J$9DJlZ]mOOyb3qY,7&*JF&N9n",
+":&$F9(2wMU4*XeqY.$7,bZ&k!~yanXW/FJ,Zk{JHZj-yW&DO;WmC,aE-.7*/2qU]H7-b1hu4mCltCE/~wpYzm4GAV;wY1FeD$Yw2~J*7@&5WV{$4h~plTMY?",
+"U{9YF/hk.DZhYVyMVt,~e~J@?.OE&p*W(UYmfCO{uU+15Al35yJb(D;lVg//,~ZhE,bw@ff%Zz%C%yJ);1p1,Nm3/Xwha9zbH]lG1w(,~+;z*/.($?zDZnh!",
+"XMXA&ab(pl/CAW;/F{@)jav/bE?g~]GpvXfDqDgMZtl(DNF{uZmhlhlV5pt{m@tJ;%]%))Cb9+TvJR({{@NvuGethAXUuW:tNXy;e1!)4lZpRV$~g~MF9eg)",
+"~y{,@G@OC$mp17nyZ+t?Y1uO5+Z3M)75(tuA!?D//(q-mH@*.$*C,WuAaFe*N7$n19MF@72?+nF&)e9*nGM]3fk1pwm$,R%+5;1gR2?uJ-Nlbu.C71fjpfe:",
+"/Y9ypfa2-D$39HAWgn5&lW%,j.1(FH-3qA2JWF?.,!+zl+M&Njj@HypJXV*W?ayEEqC*V1a9aACD+f37JE9%5U4q!!TbNRFb~?Z~hYXfUC(~lv4te)9/*O:(",
+"%W*~D3ze$b9XO@CTNZMnJY:wtqaq+]JU!4g&?k35G.M@?~TTl@Hp@T%OM*v.Ubf,C~n45@CtEw~an*RFk3l%,RUGM~X(J]$~!N@1&4!9tZ/g*(3T35J5U(5U",
+"CD/FYnYH+pX$~,7(g!zZ)yN{-G%?qj+Ap:ZF1gX,~/OO7gvV;~qHH?D;Na$.Yk],${W97)pUhhe(juRl?kpN2?4qbC~gH@3VzR,(zEZ$yhD9Em*,k2,ku3)~",
+"t34&4fmq3Tt{9ZtUZ;+D3*V/lMO-]qWbqUFe$m9kvbYV]f5kn4y(~A~ueUF*E;p$5u:ZJ**9/)f)7m(qC%b%JzyzH(~G%9g{2a~2Ytz;/O(;49b{qFA25l3?",
+":E%q*np-{@f/WA*C@W2TFRF9f,w)5V{te!bpW.Z/RU*j&zbZ&*hA*1*%z,v{%T5?wOWA(O,hekvvNEG{2(k/y%9a3GYZ1;?@4D2RO&q:k{{97e$pGXZ5Y,T:",
+"khEf:1wJXD1URN.4Tatme:hJG/h/Rg{v{3tz]FgC7hU+jR/ROhD.vjw+,wnyjEz9na1E9T,mW!(:mwwnF*]My+UzHRTZXV~JjRaX$a!kTg~CeF!bYNtfhECk",
+"aMDb1@]bwE{wwFp/MU*(uTNXYX9),DlA**2$UnZ+)mC:5ZAHg?Y!N@jHeFD;2{H1F({9yAGHVNwy+&Tm9J&l&E~tp7A-${)MD]:?Cb3eTw~nq3hD,bfGV5@Y",
+"AqXl5%Ok~pe5Nz!{nTaTaelbHMz3$V~?j@.2TA~fkW{{yR]U)MgUt{VU!GFT+UD7Eyw7X{CMnMuh1E7T&XY5;nOX@za2J~u-Nun%EYbC$25;f]&vOz{G!Y;%",
+"{wzUHG]X.-))(F{22${X7~(4@!+?GvC%phE-$4hg2+vEH*(!F]-Mkz$H$!Tj(uzlj+g{gq:aq.WpWfpwvZ+{&*C$Xg!9E(N-&T!Rq@t-X*]2Z$JhRny*mh)3",
+"C)u$5wbOEp21!,@]@V+jq&~ab{7-];be~v,qbaaFM,Z7eeHGGUzG~5yz&-Av:Wjw47l*$jtmbODvM]j,J&e5{wfR25~qZlh33bjY$%{-9EEYHX(ft9u,z5fE",
+"{1(aa72W/ZRkW@kGp//mvZGA;!pD5lWD/u&AG-,)k,((7OD@%WA{9vj3vFGNpE$kb,kXAnA,9vH?Yj5E39a%W:*f3T$.7GVUY~g&G9O:1Vmy;RRNV@wuEm:&",
+"G:].?NlGV9.UvE*@7Z3Xpmaun5mJAk.)+Fa$jE@]$e!{thkNNuZ&lfYfql?U4:Fb7?7aEvnk+:%DO]fD-U&UtneRXat!?p42Z%(-l~ky%/w4EZOX@D?3j~1h",
+"CN+7%E?X-te(eWUO:/ENVuTR1AtM]!7lmG1meeu~Jq!f;OO!M-(t(EbtY~,&*V*DF1~ythNtlqk;2:Nnt]e:EM+h&aGb5D~emX@TX+&C72FpymFw$.qk?,Fh",
+"9Z2kg5zTFNgNRE,Twg5;lkbM2!Ypj$l]vHV!~J+VUYEXTEYYE+!X1(eJ,+E-Ej)NTt%j13.XDgWJb-RNeW?HkV4t.e;w1V@)ZgUCl)qN&;T$u.NkbF$ZGmZ1",
+"f1(qW:4ekW!~]uXmGl9lw:M:jzH!q.z3m941D{O?.M]7tW$y(zz-nMe5e9X@TN?p{]TNu$N/f@!TGjG2Tgj~Dz9{th)GzAa);VAyE$!aGGh/lt~?GGJ;,Vwp",
+"eAFy2l1ZCb1R9-W/)ku9W4lnqJMCFnX@Tn)Y$@zj+TTNM+(zzTpV$D{g9Em4qDRf$C1T4uRp/.N@.5?.pE-1n3fH+7UGu;GTy2O:XlFlHX)G&wM~W{2l5jW9",
+"gpCAq~]YWz]4n{Zh$qZJR&g9b1*;va!&-]nJ2Gq+YeuwbTb:HZUYe/{DUktw.Vm1D7TET!X7hU.l(tq+V@WyYu{q?DlU?mEkYvtNOlJb5@NO,j,.!V+(@7Zy",
+",MDCqAOnnztm&k3VzMfe?{NlOwpM&E;{4Mz)Y1Uak2FCV3Wu:Rlt!1R&7{wwbWXzGaAM~5twpHnqjNZZHMC~kRjhA*~YX~m%g$:J2a*l@F~au{jG5TM].(Ge",
+"F%)RXE&O,Ju4YU:DnV2Rv+G1Zz@Yef1]$O{2Y?,YAu?R/u4U*-UDvwANJ*-&v4j~W?V,@Mp4.aF{.TU+VG.G&j.q1](kH{gMDa!)EE/;!2{hJnu4N9Tf?&*]",
+"4zq!:q]]a/XVRZOC:EHJn7q$/A1!JXND;.lMJgp5C@?]RVHGjNRaaav](]H4wvyye3$@.JZYNJ7fV%+kYnO+w].X*l@EYNm-;qYClWwvC$)7Wy-hah~fm%,Z",
+"%-U{UUeAlMmkV-%]T$ZwR*OT)M$HT3DptaDH%l4YZXVz@2n!awu9u,G4+a%Z.jhMe:-)!AVZ)hU%tj;kn2Gp1EvV@.::avv9hZ9?q(;mqEj!41*lkT5kh3*N",
+"$R.j;GOa+]YY2$n/wZF9b]p;XtH?u5(3J,G5E1WA9gHu7jbJREw-1EX~z)C;Ah/5pv.(9zWRHJu7aNZZ~{DX-/j4YEtG+Ej/?Z2UFRW)1g)bV:)Ot/l)k-CY",
+"J+YzX42,39+:9R*?NJXz3ZU$h?Ov/k2q*WgAN43.hT{3T:U4uD9au~;lvbq4Y)hy1A];7XlFVY]g4TmTgTC.vb)Y%H+*WkA+;J!4Ab*H*zh7*(E*jpFA-NEX",
+"y,h@&@AMXpaaG7f-Gw-~UCNZ{O/!Dth9k12/$H$R!A@,-7~W()ZT@CHW1,vyTUwn~--AFN9AYkM2R/.y:V-?3tm+]NTYZvF%me+uA+qWY~Y$HVV~Y%(,@+q3",
+"W9W(XH5*u?(*We@qJ~tHmT;!l@y,:$/ba1W{++TV]WHnTgXN5jgtE9({,~)YM2{yzb-n@F5,lGfmg.JT$ObN/&:m$!GC@)]:3?Z47XvY9X*qfNy2;jkVe(H.",
+"E9~bb(mv2!yaXhvvJMWUR5YvZ+,Ypz~Cf?5t$mA5TjMv,U{AT7/p1DEC:kbT{7a7.zVe!g9)WWl+AAzA&qCR@@-(tfV,/E*{+qNWyG*pnO,t+C?(t);/f:tu",
+"{e:mE$y4wA!uffZ!gOO(,::;pHNY//yh~?*{,@apj@Ny]E,l]uU&EpZY{,~RX(C2(EE:Xl2/utqyUh*tJeVC-~DGb%N%H!OA)?(7Alg@vYj2!D1(7((gm4fe",
+"UXpWqWmT95NzhtblbChYR(G;$q@*A5mwGmefkl%u@+M4C9u2CX%jbXVJlNu).lX?m2uh+Om{AyjmvAFRz~,9FRk2z4,uXgk@f{G{k5Dn2T;]2ulbTWfp((1t",
+"RnHb%/?51zGC1?bJfpwXTO~ah2%uF9e{JMCF(U%UJa:b5Jwm)*;Cqzv5v7!J%we&%h,;w7hZ.!v?3YgJ)gWA)Z;?{&u~bRjfZ+ZUh77kkJ{AT/h/kU@@hfmq",
+"])Uj%gwJ;h@&+e:V$jAZF7Ng{Oz(@){TmVDX9h4jG9F:bg~aO~(*t7eU5JA4*gZT,VhmfC{-u-(H{fO@kX1m1k$4Mf2b-VORfUal(3zp-1w~Ru@n@qbU?4wh",
+"T+{ZwFp+gm1Cq?Y*,CM&1N@JG*y%@7hO?4@NM$mmj.M3Ah&&{,%t&9M*7t(F,-(DeTn4Fa!Fa5.wR%OZ*$vtw95vzp4+eF;?k~a;v;UyzHDzwm93FlVwpgeU",
+"@!$h;1Z4UaGf?5bX3?H2*-$(m:Mt*h]hTl)JWf;~h:eCunt+abTMm)~:eyg5*,Jfle:;qD;ehtN.p]H$YZe2R-kUv@3H;nT2q!*32h~FVGya13n4X];GM!2u",
+"Jw]9,vR*MZOM],J]w5YRu4V)R+1&,tj;7h4m9NWqMCJZE$.UHeO~GAf/;zU*HMb57kRC%J-TnDmqD33CV(tCTFjD!W(-@T,+@h77%Xe(wwtEbyye+u{qM+;@",
+"TWNC.,~g!f5my((55@gMpkTeb-,a*(Y)jy~-h9l$DhvTFkYnJD(ZGb({q~3bNynj3bVGh@2;gTY-/3kbfXD?NlO~ZH;H324v3+Al{.&Zg52Fu5%]/hTg9Jna",
+"b?kRah,geaVXR1pnM:ZNMhnge:!MXaU1.v@J72(CgE;4v;9uOU)j9{/YvNWF3azUO4Fvh3D%w*R+-f5j!FhYF]X+2&e:z@N&/DWjFY5f1-q;J9Mkm,5~XnDu",
+")jj5$;WZ{{v5?9Vy+7R)@U3p4hW$;9nGe2!kf:F+UUUelAz)H*w3/:ahR%/.GH~b7+k1wZMAm-+-Cl&,3-*%RWh$nXvDJ5XzVOalayH&5(GmYX9$W3g1AwMZ",
+":naD/2AV$m?4lMyZ;U:NCCnH2W!lkJk(D!.v2j*O5D]hEz1/e4/n7p1nbWf{V?G&Y:A-Cy~?](Na1@~Yj5qObp3p-tJ%G7HmN3f:;lGEnU!R@pj)CNq/$w+*",
+"Z5WG,2.,Dn,uh&@V:eRVGN{4,9(uEuv2ejyhZ4tv*7-C;ybhhW?.vHN$/%Vn5tuy~74vEDu],XlW-JF:Xvw$2*O2-Z3w&Ffy%WA!YzFp@C/jRV&EeOXRm]av",
+"-fm~u%?h)nph,V.z-gGHCmE%ME&ZVR:/wbF?W;9H3zz~!nRjM4;D%uYUt,%g2Fhn?jVkV~WHyjUFCOAt{y/1ZYM*eDE*b4U?ACj$uyCw,4w9w.UG2*Df&CWN",
+"lEYn-(vYaJt*XMDZwklJ+@*DTU9~/WTX7hF&uqn./;byj,aTmH12h;2)O2OvJzX:FMRR.-5@l~7:T&24z7UW(yZH@;!;jTq{&]J(?4{A(l$v4JH((*vWHW{5",
+"3!Z~e$7tqzz44%gNT3$~NvWh+]7%b.nDM:CUW7a@E;:A?v5&nN3?9Y!{-,9*Wfm4lv+5zbj@*h,:H&lYF+w1]%fn2kEmY.)zD?4+azFRYE4T/!2!v@~jWFO:",
+"GZwO!k+-3;u?DFMvl55O.-ql+kW@!U5jttGCuh3-G~U%EkFTafDw-(5v4ybmCh.m95lzwN%Y(Y.u~3Xnyz;p!$/1TbuXAA&2g1?%+%UpyD;1-N;ut&$mMAX2",
+":q]!ZNH(pq5gvaj~vuU3wUC$XtwYWTJgDUmje@h;~2fXJgX7~p;*a$p%F2wG2mE@Y/Awy-5:!zayZZu{~t$N4MZ/&GJ%?tR/NzgAUfy{92tjF7k~eXnzY+%A",
+"kuq.9]b:YFAMWXNb9qWl-yHY)q:3M5JzY(H?h~a3++,3Oe2~,:f&&N,hHE-Fn+TJn::M9l)Gt&gknam1/]@EFG;u-zg3A]OnR]5lmkMp-7q)12yb)YEauz%~",
+"W@h!A!+UW@J((e+C+a~1]CqTVf@;X;z7Dy4H.q41HgqXO/O1bW?W]:Ne!Z:Z3/-y7O7Uu:9HCDJGVUMnzObpE145D$vnHm2:bwjyu?Z+OFnYmz&{1$FzN2lN",
+"U%YV$RXpAGGz~{Wf*;jaJ{(kk;fJ,Vh$a2wOAbzR:k;z]{2G?E4)TG.Eh3?Gf/9z!OE&@/aRVq{G+*E)+aNFR.XM1:HW7?Vu,]/.17tFwhUmza-$O{+e?N5W",
+"~U/VXMNYX3jJuWq]j.3u~wM1mbg4&gMekW+TfO3qu9),tl97{q.V-nfH2X;aqTO7.2a.m]M$Y2nZU{Y~7J;;yy:G1hZ4V/5Uht{uf({a~l%jz+.54?@b&jH.",
+"v?%lZ{1:OWaV@k*3vf4yU2qR$%;b&,qa{E(!!aV@)l7j*Vye57ARq!vW+tWAT@2?ba?7!YD$+gCj/ub?)N~!?fC%2U-$n)9)eJWq!*ng3f];ADFX]XFEH!X+",
+"kCeYaz)&%bV!{gA~tD$!-Jt@fJ(5(khJ)G{)j!qT;&!W{Y!{F{{a-+Xtfh{-19E+fV4~$OhHZmt4)@AYl-+,pwJl~D3lfhDVlh&;u4tw4J43EO2HC+vA&aqn",
+"n/J~YklwmW;ODT,G?jWWR{(p?;ke:JyR!vbbzHVev1E.Ah5Um(,-$.)2@2Z3)a(qEFY~RCn~f31]YMqN@yC2Tjz4YVZ/J~X$1T2z!]gzGNZ3)Oq*5DFem7XA",
+"-w{DCRJf72J~q7j%DY)vk~G{jnlDw;9lODm.1f7pjgkT~GZjwn!RVVD1jwptNbfA(a.X3.uzaaNM!,a%Y,DF/@wj4lz@4WO{9fGw@/!y?lT?eZWl)v?z%2m1",
+"(FZXGJ;9Twq3C?FRphHqF*@-:z,G:$*pUz3TGOEH(bj*NhmT(gW+{q;Ut$O@uO:OmM--/g&~hF747Z%elT]Uq-:?~z?Wgq?4yGDZNRYGn-MJ1)U;Fb*$gW]Z",
+"ZqAV]CRluw!YG!N),hN;v!R{DU+,7;@TTD?-)Y&9Jbe+tMU].Dz%n,EFY2TYF)3lV9@,k?Uh75GRnHb19lN:wMeg:5!2:fv*zR/f!$Wuevv$)!VH(Vzy*9~%",
+"Cb&$W~yel*jqV49]::XWz&3tOE4EHXCWy*5*@.!29/nHbU!Zwte3NmRg,abNb]tuEE;A@)1;{ym$D~*?-$%TF1lZ2{:l+Ew4TMVtCJ~:2g!UjEbhG-F*$C!G",
+"+A2J3hj.77]XD@]-z.4TMj]kmmaC2Z&C4t@/-Oh*7q,tCFUn,a2vfwjGqm?4ZbnlV$.WR]eNe1C9@)9!VFJp*h(m$+DUf@X7z&?e(77nzfv((E4?N52G)5bY",
+"fZ~mZ~99?!~2*E)9n5A&We-&DYOJV/4(TG/URCDVv&7g{&~V3!j&:Va%ze&WW3HlwFefE{%?Y3JO:k$5DzYAufD/15f95-A1JXqljRV.RT$Y*?eG(q~!y.Wv",
+"+&ng$O(Gw{$wZ&3T@NWl4@*+?gmWZ!4:T1:b1,b~GXf4Jyf]bp+z./!Z],wg1!R@:NHEHz9/vy+*H:,aZj%hgU(X(j{19.zEf2yG523DuVautkA&zOU!aR7X",
+"qljZ+z4:]hbRAUt{HY/)D&yU3gZm!kH~-aVgWX-~k!k-eb@FDy3DUvD.&NXJEbG%u{v%EY]H/pF+{NF9Gn4.z;+*j2$Aa:1yT$MqUGtMUE{N~J~!&FN{F!f,",
+"*p+YfX(?;OY-t*tZg%VJpu31@2EFX2@!4RY@/!u,DU]p-wfmGG9Z5baUkNU&34!CYq@MAZVA,9$U!wj1@+E?Rm~FM&wDbAzn:Hpjq!$nnyUFaXX!7hpO+flN",
+"Y1-q4tz-]aab@tC@qj?!b9%uaU*{D+J?9!Wk3@.X,kRf;OJ]3m]v3&al;llq1nt,{5eY+lX9b&mayjt4HZHlq&Ak).NJ22u),!W/Y3A7V&z1y:!f)NCOl@1f",
+"wbRt%(gHDwUuNbXw4fZyHgv%@)H,V1%Dj93u~%ju?)Y1?YUNCuOH~qfW]:JGu/tuu/n?/2!eJAu?:Z+O/XNj!NhHv*/knV39zAW,~JqXulW;pfgl@zJnj]W3",
+"fG/)~4jk/5DjGX?nGA~1AGv~b{uChMvbvW7uqwe-JfkA3VGu/A5eVmXnZvCtnZT$tTvHq5X{zYW!Naf;p3~GYwh4Dvn%OjF13,X;O!F?Mt]59-,bJ2X@WVA*",
+"MJJ2w{lw3t)$.YJh;n$:V],H$95:k&M!p7H*94UTY{V?:t@th?G~gZ)~&qhe$Yh?Uvt+fp9&/*ZFyUOvz{N1$?Dgp1lzgh&U.An~;3e41H4y27bH)H$U9h(,",
+"bpAuv7/VWU,DMw@{naH)!7;-lh+9U5,lzAz:Al;N~)fU&CyV2;)9uEY/E3OzjMXhkR*!]*],{W{7;{OJp!bT,aC~e3T;?j4g/ZmZ(%f1@~yFVeGJy9Y.,1bO",
+"7R;A92R+Nzu!M71)klHjm~2eDf5j@M3JFDZUz~;R!3%fu,mj*)j2MCH/]9$/3m;:aZ/E~b+vHgN&gwja47(nOM$2+(k2l7Wthvk3WbG*5tH9j)zfwA{wW{ZM",
+"&bR.{fHu&zaYH2;nDZGVRz$q2Y2/.z~;2?7GCUCT&7Dhg@!~]qE~mE1m7yGC+4G,b!yHka!nNGFqph17(+HVnU{Y4naAAa%WOgp7~zw)T~*v/(]D-a!yWWp,",
+"ClX!%fj{Cq]**q4eMpz-j;%GY!%m7)Yt/M%M&/y.YH/Og-1@;JO5%fO$tbgk;hvt+@heC*pZMpjEwJ(WFNmuFOF*X~hDFE{UH%)yw*MkE/jpmA!y4-E)C;VV",
+"~]429zG4R;GYTU1eu?4jHF+-{TO/kFwEU@!,JY%faj],J,;w{Uj4&MZT~n9tFEb5p9qpDbR)X-!X1)JWFl;+Vwm1Xu@lO?pqZA5$@)GMa{!U7z*Y$R?N:pqn",
+"ZGum*Nkz/j$&Ybt*hgU/ER/Xk]wNXA.v;);pGt4WFuJCa]Ag(k$a3y1*tq5*.Hu2mngg4uq@9hujvk]nq/bjgO(l)g7E~f%@gwz15zpO-UXbG@YzZA)aDj-;",
+"A].M@!hvENU4a%%n.{RH44!-.V-Y(g~C@/+!?m;V:;w))O%7m$(CZ@ZfuvhC/pAE)fnwFtD!5qb++*GRjFu4V;W3FFjEmwW!g@(F%wACaY@lw7pC)my]Mw&.",
+"Oezt(pl.y5EYHamtl%7l3lRt1AYCp5)p.)fVzZ4mG$?Y5qZmb3CM-@q-:ynE]T~,mOb/MWqF*)1y]%4RAXy/NR3@UU]fllh:DHO!J9a:~3aE,nEm]:(A@hYf",
+"y*Jn1y-F1n5AC2zNW;mGUE7D@9vaN5Vbg1agFmj)D/pt:~%?lwlNR4w9~Rb:E2aH1,,fgO.Fzf.yyFq~(9Y~+EYe9+aM(+lNMyR&b{f)3wGp.X4U1eWn~,N(",
+"]3;HHuG-RUGuACX(h9%lJa.9z,TOOOmuyZ~/V?1C]%~/RHO&N~l]9-4+TW*;*T:j*va~T.U%:E!~{~@:Yw&aYjJpfz~/$h1t4VpRh41&,VfF@7m.$nF!f7Uf",
+"$yA7JUU.)w*539M@v:jXA)uMJ&:gON$]VM.5A$/TRA&E]eg*.GfJ-(/kg3/1leum3n4Ye2a@Xpp23W.yV)1gvz1m!v@{4vwOa9?$j+O!3$a~D{+Uu:!~m2p7",
+"jl]b3q;h{1,Xug2,~Z--lefO/(b(9(3CEh4l-)%2?,f@]XCWnFhH:,qm&Y9DY;eZMaMUl~)-)O(!&De-zew*wRh;g]1%H,q+Dj*b32{M]GCR%3W4wHV9N7]v",
+"C5b~up&9?Y+*AfnuvGM]5R?XZD3NtG(,)7bGXAg*Ay@9]7,J,]]ZtHMXD{5Cj:?{H!]/m1M;-R3a!/,ER~{XjRJHCUHJHf-GC4pWyb1N$M*$GnOAmfGa+/f@",
+"9y)YMJa;Vtv1RCleq](M??Oz]bJHme.?-zVt,$pGj&(1A2lH(/A?UDt~lRpaTD@/,t4-F?aW3GN]E3C*gE(aY*jR5Wz:JGZgzu]l3D$a-2mjNX.7mgD&wGEg",
+"wWf?$alzT3{vZpU-paqXANNwM-gX3&]Ogf@mye(!V:Eu]$!EujUwpw7?)z~nlyGG]m:zvm]OC{;ZklzjG2%-u+]k*CYae&X,m.lMY+n(fMT%u]RFvWTzXlq-",
+"g&mG!jONg*fu-unVa.$a{O$$M2X.qFXn{CE(3jJ(:lZXg%5nGD4bN{lCFDyZuZq/O.klg3--{GfVYV?T*qeG&k@H1EjlCn~%+EV+vARtyXUMH5jFt3?y$gV?",
+":q7.waU.D2~eeyXfM@AH],ajf(2lfW{/e~Xv:@9Jzpu9TCEVw.Dew&zZ)+hnfU/VwY~]$~X]lFAlk{Ce41tl9G&EY/e7UV2@MEAC3{Dm(,pVy/;z](Y:3DhX",
+"lRzn7)n7Rm,XY:A!1*tvW1{!V,V3{z@2m7:-Rvbpu4,TZtj+GRM1H$jW4TzebYhnFj:N(R:UZMRDDv&1Vguk,1g9@MU7m-)uC7T;w]X+?MM?HW4Nf.mJ/1fb",
+"ACbUq{2;X*n&lbqCpkaez)9mZg{vjHY]HEF&pmeuh$UuT9D@EkU5H]?;WbXnjJNvn-m(k&wpCX7Uu)lkXw%z.bMjM?-;n,{1(A*-!l?:9w4~hk34JU,(luuO",
+"k(HHtzl(wF.:$)e)9.aRv(J]]2-CD:kyJ7ehAm*)f?@4khY-?w+4G5Y)jmwpg%$7aMlnD31Hn1zz-gD~U&WC+T,%g(MZ&9TG&;G-vkkaljYM)l*?jh4Y&9Zq",
+"l,F/!]HpNezbgv;(5.$q)FX3fMRWb).C:t$N&mODt5f,Ze7q;y@XACWY(3Ju-wb1,1W2WYD!(VmWCtYHvZpY7{gbgNj:]57qpb5]f)):+Of.fyp%!OjYzOuT",
+":7F7({$v4wM:yT3/yGU?.C.O+.{+?Ae1f4C)jT.jm:)7v&VegTmkYAnXA:5;4WfMv1+hTGOTu-{UmN-(Fe(Hz3W@&tlwyY&~.EveAO7n,RyyCw&2vRVJlv%E",
+"%M)m(wGkD.g1!42VXwZ-%/p]HW.@X.+X9/T5Z&GfzhG,v$Wf*J)2-T/vOv5JaC,Zzm1~@7&:1GMF;R~&U:%&%%)DCzV*5*Y!wmhnAlVv1W/b;M5DG@a)zAje",
+"fn;b?)W$7)Fe.m9:(w9&*nR7a@UARR;HM7vtevM%V/ueMb~AC5C?@5WR~G:E)lX3R]lj~GCC~nJm3%Jgw?E5vHU(Tz(wf:@WAvw-pTu3f.b5M(AqvlyE:7wO",
+"u-3.9RAE4)vlEYb:k7ejO%e*.YhUbnkNlu7bT/U3kpz+l)9Vmmfj!4tJ,/-AwADJzh&E{!qygVzA&:XJX2kUqO*v4Ru;p*;j~&h/R;&yTJe)kyX7G9hyAD/5",
+"{h@*Ue:R,tm+kJ;T;!yD5u1~u@:tz5kjeN@eh7umg1hU)RZbh.]V*k5qn593qhYDOR72JARnYm&y9)nnG;,74yh(Hwu?Hy]2OHORNOR+AU:*F+Hv(Xknu1fX",
+"u@;~U3mD2GGe9M;WMNuuV@5?hp22mT:UjF%jz2aCmwMEZONtg9(~R~YWlEX)a?k4q{kJ9HZ*F*b4Zh]kg;$2Uf1CpwY.n7EV4E)n{kFufO1h$D,)aZRY1kgT",
+"J/-tCZ;a$Yn?fUZa.mC,:1hVnHTz;4;Y%bG)-.bF(b)NX4{WZ~jg4Vmf)D,gWN/TMp@1f+v,@9w@*YA&MWW&W-m.Z9zJDqFgy$UWZn94XFGJGe2?F,;.Y&qp",
+"lMwM2f(TUYE]VYzke(1YuADEpw77*;31gHR?VAf2)AG*vFVnn9VV7HU527@E!V$$94GF2mqJy-WbX+mb]F5.e)3+beNvU7O$kHZG+/fh.~yNFEFjY?m*uqRM",
+"2fuVR.vJ@T+H9:kCu-Z4:Jq-ETTV+7]~2wvw1l15gH!DUl/TFA,JV9h3@Y5Vgh@;hw$VDzJODf-kyekOA,%%Gjg$?)ZE*?41;pM/f&+fq,%jf/%zn/?t/D,h",
+"%21R%ym@9W@l3FGj+WE?gl,/Eebbba;hq3$u27~H]e%:T!GZMz{H-1V@nYD:,qZfG*]lY7@23yf;gU;@?4DJe$O!&E3zUqmb*-gYWCN-J$&Nh*2&/tN7%zpV",
+"G?W+15jU!T&R(F2]Eyt;F(kpATUXv~NA@b!*V1+XN~Z&~w,/lUwE(p7avzJqv%uH15tF$w(Ouk9uglJl)7jMA+@+UqjlZqXG~Ny&/ag~q)$V7,1XaZa;ja%X",
+"Y-)~vM!yG$]VWUh%gwO/A+?E(%&GNtJjC)V.f!!C@-A9qWeADR)vutRgWhDC+$~J{/~Dq%D:g/aNln.&77,Wl4aV.CWDE(1GlCmAmXhRv-vC*Z(n3zfz.&G2",
+"Yu%4tka22hbG)-lj~2WYwjUE+yb+?V4Yn*quw%)u9J$;-N,5)v54h~eGWA&GZGfGm/t,.~k2Y9qYTl4~7y5lAmtp@(+!*(&7/~ZMHm@(u~($N@{~Cz~1&mVf",
+"v9a;YzAj?gZ17lF!MeapFmtnqCpjv,VgEN$CHgfjNh1RA?C9;3RVn-:OH/4?(qefy*9G$hp+TnTm3U%R9z.*AgG1M1+-HWXzC,pMGpgM2]~zZv9,{+R:VjY1",
+"%9]$n!bJT/~y++h2pyav5ZNU-AF$e7vAa((neH5ThRh@qH-vCfRfOYJMuZ?Gl4t5g)w7(@E.mjt1M$A4!H!X-]V.z4buZ+Cv1@z7NHmfmyThh!],5pHz@(af",
+".b!YXjGHhyEJl/@uCgV%2U?gfFVzuOeOZ+9n]?lDM9:pDq?3mDY!eWTfnj5VpT*g3Uvtz]5/4yDAYC:+)3pFv*?tp;TJlUeC~nVl!E.NTX.)7j5bX3Gm*9Nt",
+"kMgNEzC1Cu,q;4kHR.w/2E:{b(7RmFnl*y,yze,Gw*Dm*4NFz+uYwf{-{4gaJzDa)HEUF/aEua&&/?2?pJNmDR-bGFmEVeG@]T,Yq/ZWe5%~?{(9*AC{ke2h",
+"2m5!{Fj,be4ODzZJugXve:-Ww*+VwUO-*{7YgaE~Vq+N2Y*9%yOeE/!Fl)jU2HE1!gRO91g9;yl.XbbfbalAMXl/Gv/*-g-gGMJJgaWh$.&:hh${WygeDnwl",
+"VwpF&NzCYq25TM$.O/Wuy@w45qDJOtEf54D{w4,)]qgFDpa*,t:JCvfe~{R{T&+?DvlayNqgYXAp5-1;Cpj:k;j]W1-vXq(gE9{+OqAY/EFeWGFX~bh-WMG3",
+"*?9$]hFm&2thR;EGmeq&V:HbNYmwRNJJ(GHg(R2fq)uky5,aX?%:Cuf]yJb9qR;;T!WwlUe$U(pnRyD!T@O,E*W!4zhtwR/@:$y99!D:!lkJ.COXE(.n&Y.h",
+"77kw]v9:?jyfA1)b@Nte31**kvvk:Y]7XfZ!j&7t!)Dkk9:%+Ztm@Flf?@wzZ~G*THZRC]hJ2qX!p14n~p9)GEGu{l3.y,GA4{M?eRuF~q{h]U.My*1l?4.]",
+",U])a5(5%)EZqU$CeR?{5t~?!b5?7@{9RtW),]+C(mn223&aMvn{*h/::?/{gVY3&;j;H3V53R]?NEUb{~:laWNu%.q!,NlWn@aF%F379gMf{/$HN(O;yyz{",
+"N,vl@+?.94ggU~$aNv7+bCE&@:$mYjC~bfCeDO3l{&{fzn]~mXCtWbTnZ-Y*mG!q7t&4YV*;{Fyvw%,mTX-v,]&fe@!&n3$mb!+C;!kWRm3:NHCJUCOml!J$",
+"3tUYtpXn7W1DUVZaapgGv:C~Om/Vtze/ljNEn4ZzNYRv-M!V$A~WmOb3{lHEy?]:TJ+zeg-FRNDTawHW-+*]fZ{b@-E!4~ha~2g$;tVu&hg)]q+$Nt7{T22W",
+"7;a/mX,a&ftOaelhhttguNDM*(e,?&vEpyEv+MXakq~ef);FCpZO?RECh2OJhlbX!t5nWquY)*)!*&X*N@U5Fwp.lUeOmk%Wz%m-RAYbG)fO9knYtNtaq2:f",
+"@-CfTG,:*H:wUEv@zU5vZ23,V.79W!n;kF9gTU.A!vO%E(g4VE1yH*7tblJUO3WN-tt7OW!b~AZt*p&Z,/ghT:DR.OETk7+{%$H@UNp9/7f@Jw(p]Rn:.yqq",
+"77k$J]nMY?aJ-Oz;2eVAVjbTU&yC]jD/uJwD:ppGeumm+2bM!%kW$gVb*-3Y+*$]yRVl4nw{D(Hnkzz~+75;Awg%VgE!3ZGHpX3ZA~g.n.Etz~~g~HDX]XAh",
+"@J;eMRq1+v$J)5u!,vVv-3gmkFn(m&/;(/jnT{(l?hZZ5T]Vthp7;q2y1VX~wD!4/9!C2%ORDH1jFV7?GVHRqJz55(GU~-)OfpT;-.!*eH%tUAb7vJbRY%NT",
+"X~k]uXeT7:v?mFXXNEMG]9j{*7(*q%%1nH1fv{,7kwW3l,Dw3MNZ{&$A:/9hZa&HVg,@4RCqD@~t39hg3zq;?E5gAAu3,@.{CO-t@v~weAvZZ7A5pM@q+7:R",
+"]9f+EF:]]9aUA53ZMk+pH*O;/$GyE,*)U$F(k/mh.Ff{X55gev-nanU4{q$X5ff({YwgWVwMJf1;Glv2!mzZO*:@fayA@.7v;kZTXJAZv@{zFOJCGG/@191$",
+"gjb$y51N;Gv)m.JJCz4.vWm-*kmVt,$RMmM+nenkpV/+MbC*?2~ME7y-T&el{eg4ZGU(*--73HRzR7-:N{@O%nEA(R1/UJqVOJOeO+WmG@y~A2jqjHwbJ+97",
+"AH$Y7Fge2$.9]M*-gz,!y~Wa)My(!1;15fC3~A~u44T)fR2(mey;4GGh~~:&/&/(wf+b;q~w2?HXW:MY*+RFYODuJeXCh@uAn%g*&2C:G,U4Hm.f]TNOC,Yh",
+"9tYUC-]VA)NX!%bj!WylRZahmwf(EjM&{EemlOthZnn%GD.Aq@C42eOYARG%nGnqC+$:]??Jy7]7G2hRWVg&MN!A)n1Nn7*j$Z/-aZ*aXHzn&Fl?Ga9.vTA3",
+"N4fvXmz3!Wj:ugF&pN5)R1yDn]m%q,U@-vtAbu)q9E)fquR?ugRMepgNgvRtOYq!y2wCl/zlmX/4Ru(Zf;9J;e-$f9Z$)+54hEH7m9tE;&n;tW%*HfbCmnG/",
+"eZym)MNRkzq~bjhu!(?h*l5,VMH]l,.Zhy@:2q5b5aF,nm7t@h-MT9M$MUMWE!FnqJD$uOwY+/ft45V(XOlbqR(;UFvbjeEYWn:&Zm(3{f-%]T:Yj21TwHTM",
+"uV&mavJeTXh9RJh~Zjgb4gy/XzFww:qn2t/WahN@ftJ~R1!(p%?EJ3vyVw*,k9F4%fGpa,w)]W4hMu~O12DFT{4hWaF3*mU&VMJn23m:A~GVUXn/Ft;!qA!m",
+"qgW&)k/agm~CV{MlR(AMg!*.7zq~GRh&2&F3~Xb$.!{wUy?GNT!;gX3CnX79W&:1h&]kvDv+FH:F/9eTaw@)nGk&HygFmFqt;Rf%32zD@9uGC@7l//7&g/T*",
+"N?JVtGkW)U29~M:qlD1{F19)ygjV5mOg$kC?@zO.pu]pDD5@pvbjYYU9X2Gb1gO*av,@];!?{Y9wl$A&YfnX/a@vvD3pN3:f1+&*O:gE94,w?v,R-b/Eh$/:",
+"zM,,uRlG~VW),Va~nZtMy{)b9G](uD/pgf9MWfG]mR!O1G;.TZzY1,W)u4A]G(eE,a3Y+u+ZYM)+AgNMpw25aeD$!Tll4{9En..UNWgy(2,:N5U*X{34(UEW",
+"J~RJUYgVU;y$4W(Z(XRYT3~hClj@RVFk@vCbzA3V5*:@ek4w{nw1l+f*~fa.j:]W;TX;J4gCF)pTZ1Thvj%%?jNY~a,aq:nw$~b&9Vb2VmUt5?h?U*fbuFR.",
+"N!hR.R4aR%3lpTO~*m5uWkOtZuw/2;*.!m,7mV@b)%ja9f,FpAN,!4hwtRy;5WwX)R,uN;)N@a/y7.)&2Y@]%CywtN5-tj~/@$mbOn$n&E?AhCUZ&42fbqge",
+"aDEzp@mmlYbqzUbnl3b]Z*Jp]W~/Ne5.NHlN4$J/tH{$WNX.2.(JHbe@4RTvkN44E5ClNZ*tRZ*FN:mH9k~yUY2t4(W:fk*M4yw-nJ:&)H/ltW)51lOX+.]M",
+"HgZA&/4&qZ*C%lYR-yyg1E+uVq:3b3E!C?~v!X?q{e(aT?&vhOm7$CJ@pUMlZORy;3pk3Nb*eC:MhWk1uXa&gA/2Cb.gJN@V{aeRZl)Z@q):fAp4ZTth+45a",
+"y%;,7YCRT)k-;XR/al%n~T5/a1E.Gn]$~kClp&%p2RvA*%m@g$3NG:q{nY$A~RWaFU2a4HkG?gfvXZ5NT]uy+)E-zgA~~.279Op5bCh.%kJZD!nU;*-n7{5p",
+"{+z3+At,4tW(4k-h-hp5t%%YAF{l/,t1.1ql/tlg:UT*Hhl772Zv):,g/HazaN@2,Yp@79V3EZ(;/{3jGg$~@VMhCZm5Z92+-XuD]JVlHh)OE2+TZ/T5f)Vp",
+")7V2FyORb!9://N{ktHW2!At-(Ebh;&yV5-gmV3*./y..wkH*9)OwCOluD5:$Dbfv*hnT9~vWpqnGC&kp2Y%1.jplf2nE]Dm]pG(fAHmb1wV?YJq4DX@EhDb",
+"hDmlnZZf$Ug4&$:FaU;(nuEnHUpqt]]1.U)gWf{-1O!MCTFA5YHg1l@GmqNV.@zJqqh.9-2qN+&Z?w@mb5m$qmeOmwkYz9bCX%w*gk.2M-gV4.2RJ1mE;kAA",
+"y3A?]+h5aYRk$flF{m:M{.fO&*fAhljXNzYa7:zTGy+3-tOO2m%/u:O]]+!GJmbM-p&p+Z5YX7f(:Fk)~O+pHOJUew1unCYY7qE-C25+!-O$*tF9j3(Jqm@,",
+"1~:(MWEA!qbTf-nYuJ?t?yD?h(t{D(%;lV@YRazFw2U/A:Jz&t3M7e%{*!GX@YOEU(y(M-4n?Ak1qU/J$playDG9kfY@j-]e!G%!l9NG@y/vDqwf:*~UA{qR",
+",5;:v13&&/e9+fRONUn,t7R7lFRDWOU:v3Z5W;kwC$fX;-W2%p/OFZ*YeC&,1R~W(b3?11~q4)&3g((YzD5OD!F/pbOGN;f)Gl7qHDywFUF{4~g2;{/-wW){",
+"JnN(j]Wpl;m/3b{b?nC&23UjCO.g]+w{%R~Cym.::GtgagpNgakG)%~YqaMmgE&YnEhm3X3]*2l&eug4(u-qq9z*lX:g,HpTbC&Jgf3eO(Y,44?4jWOZUwG7",
+"wHnGbRz~{U%TZ7&mD!]f/mw2zmRj3Z!%/Ep)u!Atbm5TYJA:.?!&abH)CVmlRJZA$+n7pw?,7:/%E@@XlFF&DqHOfC%!YevlfkDWq&X7f/u!z%R]X/!R((n9",
+"fJ%!eVZ+TRRpT3+wkHkY7.Ul*y+;y3:Z7weV+aef$)$tk+y9U:j5.E;1]f{FnOJ$RwtU:/O9yvm]*AGeyfJhMw(gGOhk]UH2f@-]@qwf?v{H?&uF@k:zE,gy",
+"?aJHfF&OtO2*,24kq(3N@F]~g~O*wf(MC$gFw5%A(uk%?@5AvnqHA41.t1C*;jv7qGety%wR-*XbDN+1.y.Ram!z9/,4.aU(hvJ2n;wq*HZ!4f7,%N%wTH+A",
+"EZ/:Zz9gW3%h?9V%yvZk!bD%/~3E4Ut7qe((%pjV3k5;-W?GVROfNZ%Uun$%Up;EN*wm+$ZUkg.U1XEA2qRF,H)Dq1N3e3q4M/f5y.-&$@hq:$wM@&mFpMhb",
+"/D&l2{OHX:w+&:2a;X{p?DM+9;z{jvZ)4H7C-aGV{4OwVW3hm-].h-X.y{Dqthg1Ylw$$ZuwybY.!kN1;q@V9(wH-%(t2FMMR$:N*ZbuHgTHU,jeX:XMTky;",
+"Un2:h@T15]lEmDA.%V]u(MwJ~-~&zjEvt~/5GWvY]nXwW%WN4fTAYg7D(UM&Cu3&GDU]DT;?]Cg)E(!jHep1nD)tkR?Xj1n94,j.y]V;u3O$vbl3%jFD]:;Y",
+"NE3t5FDC&4RnUTf{~,b9C;72+$2ZTfe?em?eb&4+jqpt%4;5&ZuA]OVv47)T--VfXbv:Vv49HA*W$uvqf4?OqJ3tmtnmD(bz]@t)]XnWpYuDjg;@5%A,vb:Z",
+"4,ZYhJCthvap(f@aaXV!gjAq:j*aE&eFn@35HjhA])N!/,U;bZFwb9)15)X{-J.;1)k4-z@$kMRj&2%tRhj%vk~yWWu9@m%t?(aOjD/$?,M7Ft4y,fm-p35G",
+"a&)ujg(*{/CXX3+t5R,D-DAX3??.Yjuh!!?*UZZW4,!q7N+4:vWX,Jv;!nvml,N%b@+%Jh%,9mhf1EAEX%;,vn4,,&+zn(~3Fa-p;e7Y(qAb)!k4HN9Jp%:l",
+"yEultuV]D{?qmbAeAy,Ftu/DWRebU4YA(v*bg)RV{aWMVzDA)Jnm7.Ub(bUNp+qCO:fV(XY]u*JRE?3:b@//NTnp1V.?TA-ap/CCm3%1@(z]UC3DTR]7%@N-",
+"CZyDngZCRgJwyUaD:!,Vnemb/{DCJzFb.EFGV-)n(tO&1%:qh/3jmVVfkjM3kemGYwk&]y?gCWUURZ)*V!%CA(NJeXJTN3ff5J;{tN3.3$Gb1jCbVGnZ4MO2",
+"*)Yb.)3$37YvVn-@aWp!,l/)aqt4*eN:vhh@VD+vu(/-Nj2:kwwH-2b1:T$fZvZe*A{f:1]1!g?3?4;%eyTUmZZZ9H]-5u{AfvW*uv1J!!mOUmVbEDnF;v43",
+"+t&hlMUJ)F7$kGE3RM4-4HY{ZGpZE]{ltfNF!(-Zt9m+-9N%1Eby~*7zuetgC/lqpH?*Hbg3-$n-yyhN$O1ZYXhzm?7t.5nZH9jCWfhJm&NFnk,+m3J1Zk2W",
+"5OF2-;;ba5k!:,mHw17;2F~(G5(:A;k+vZp+@!1nt*{ZlGMHf4,fZJ2-Cu73Ze/9z~vR4@~nn!W7FyVXaW?lfaVjk9)GJZ1q%E&/v{V7TvE2!ODE/Y;C@MmY",
+"a1auMpOR3$X22bDu5wO&(~1Ew9Vv+9%RGm(?w(*/M]F93NyhRZT)yp@M&RZ(7af9?NY]!4bz:544w]p)O;9hX(/mRvtDpbufbGzO5OJ.9*DXONW;m]9AHGGC",
+"*4kClqWmp!H9,mp5G?tAu:tVCkefz9!-AJ:YFqyjMnlhMn%Y&vp{D:A9TF]kvZNpb]!AE)@vb(Z?T3TuD;v.wJCyN,&tm1Fnw?$2Z.FfD$:wy!qgHy2umDOj",
+"DEWZbZ53X*Z/hE~ta2auOvjglq&j/O;*2{eYmb1$MtkJ(9bD3a+RG?lOlaN~eR&*E!GOV*Z)khqqF;t3C2)Z4Xyb;.NzgqwwTUCA++lE,e(R*v:mwH,Cwu4j",
+"FCm-Ge3Jl2zem?39~]eW-4:2u3R+&He@,!DX!@2F3bHugGgl(Ae?laYm%7jFZX7D$t,9tO3&7u?2t(4M.$3p9WO*(g~.u,aVwwpA4kt5wX.+JyMA7A3jC2z/",
+";]:z?&pkmbUu+v;uY;(7l!5qDCkFXJ1ha@h5My1&E9YaO2m!hZDA)./O*eh{ZC3,$ug]lnGw1&$a--nEue~C(HONv~DACF(hhMb&/WN*W(Jz:%3-W)N]-/]5",
+"(Veu]{$!*YgG3Zl3jY$)VlZU4UpnvJjE~@;XyEmqZZ*J111y/b!;JalVefV,fwG;*aZ7mwXquXZ{5m4tC7W;lv7Hlp&?A::);;b!a-qk!(14tzy(jUy:b54]",
+"]UUnewZ@G&Fl$fADU5ljn%kFV1?R(t;nMFv!gThk](w@hm?Jq{9]-9/q+{5wA*5jJhO9p&4{eWNlNy{42!lkm-/.7ft!3%-9k9.h@2f7tk%e+7$n,5kf]y$&",
+";pVAN4Gv7);:vD{2T%jD-nhC(lEZlX,3qhAvyapE1tH!Cp-j;k@3pwA-4XW+WZEv&E44G4@lF.e*5F@EJe]R&4m)UXU4/,7N;?XuDvka-~A)jwz4k?Wg~t]O",
+"kWyTDm2l$b{7nghgm97y.5maM3Dqtz?HC!~ny;;{4Fn1$Hu(7FW{H7,%5f5/{hD@Flnfj;9XujjNOtwy9F1J?z@EA-/zmew{HgFFHU$&lT92+)!~579G{VUW",
+"OnUg;J]H1gG%AtHHAhtEth@Rj5~?2&3u(/MDj-tGbD(~E~JJV&(hzN+tYGhjAJOl&UM9W?{?pXf]wy@U~A:O@$JhN3HJp+{{$n!zq?p5kC?~Y$CTV*bO7NJn",
+",+Eya4j5u?{z$uF@?f*OlMO:bRX1f3wlAe.(TvUWq:y5VFRaD9nuWyjy:FEpnH5{/pYwh?*3H@z*nhg5V:V9!A33R{1!29kHY9$z+5~Ta!lFYVh;NRJEZy*m",
+"wg;t+.J.Mtg3ywkkCDD+7j)%3kH9,GqgjXF!$&W5nV,(&A+9e@l49leFT:hyCfH.+qb/%a$~Ya9n.pa+VRG~Gp!-NzYeN)mef!9OW72Nn/bCh3~4Hp;-z,Ge",
+"G:v9N,W@9*2uYDMqhp%93Dn3YCG+E!5f.WvAl~,:zzlqtF,MUtyFz&+Jk$)p+!b.OR2Zn$A{1?l+;MkJu47~@+hRFYt!XN*N]pM~Wl3T.+lYTyf.Cwq-{fVW",
+"e+7&+7wn3g%HpH3-ay2;(DF/HFEX,T1CaJCfq1wNJa5:;OEfa:14Xn7C$1Cg*Dj/z5YUqWY5Za{R~,C?gM3NfNfOtwaMHJDV$y-2(qTwV9V%/l!hMRl{tufk",
+"5hhvEVeegTfw:kjz)w&!OtX]Olnk!h?TtfAb(fzFM)25,fVNw)*](naeCj].O$Hmt!ME9tZk(4;WbH;zbEFzMU*hTE4!2pYg;)J,XO3GvO.Z)+,bR{@DO+zh",
+"Y2n.(~%(R)HNqWa{q1wFgC]eg7Y*]?ugvfUmJV9k)f;~?YWR4T:f;a-h5W{%uE7!D3p)Rz~v@9-@w4WtEz{{my9MfyCE&b@G+Gk53Huw7yHG!)~Ogg{J2!(q",
+"eElHTn4AGGEqzMab(MYvqAC~kYwnmza{k2RX;m:-y:+:]p2vO1;7]W*fD?&pYE,n/.Hytt9%3ae5{Gfvl2/j-AHe,?zp$?AJt+/-zXe)5-@hVZ?kh{vgN-H!",
+"l:J!j*UD?5e4$;yaE*/FNv+3jf]TW.zwh?,,!3ZFCG-Y/Cz.f!+?lD-2*DOeq(2wlR5E%aOw@~qa+MTg-3ZXTlN!uUV32T+D3H;]52]qyGAulEaU2YjM79-5",
+"Jm?{;Mt,u+jpj!hCCeR@3mf1*-~pX2;pRwOZF5D:{bJ!.?jbzZ$FMzn~M&Xg:eHYM/77kzkb7RqfNu)/luU3g~jJn7zfag?C43~(MuX,ClA!m1pU&(kjy.1m",
+"?C&19&UN?/~m!CNt*](fGCk7N42+4155YG(jhwl5{j75e?(DW@]7VtX:N@GX5vA1n/{nj9hwNzzgeg%?AXHU9CnJJ1,uNe&-74yzGpYUZ9Zfl:C$h2C,jV3]",
+"(9uGDw3;VG.p%{EUuGF@t;]-A4VYOlT;XmwAU1CGZ-JY+U;Hu~@;!23W,AGnnq2Ojw77lUD:./$a+Eq+pU-N{,]@!e~uC4)-n4A$4gY,qT+unV/F?~wA7bf;",
+"Ynm2bYwWwD-/w%A&?4w:4wY;!z5*E@n3*m,k;%(qhyAg7zXFN1j;)F]H*u4$*y2,pZ+{ZyU~-fq{t%uwg+9(kRJVMw/EGkq4%zU7/WE:Ob!~UJ]e**3/5;n&",
+"E$CFDeV.a2Yv.Z$Mm5X~e?f(bF(fD3:7OzuMO&*b]Ymum%Z?p*Fm3{/ahNTykH4fHAueXunp++CRZ-H721]qu%3Db.-U1)zn@CX$?7+q@%5:.Cz]-j9W;)py",
+".Zqgqa2Jp%&M34pJ3]g)9gMzu-W&zZl;N]v?4pYnbzvl))2uzEEgCawHCy{7ZG&-ma*/wTClkCD{C..&522q*F3;7-Z!bM]$:+%;Ae-zl;VDT.vE-q4j&7X$",
+"zRE5+J1lMM1Oa-GlWlHjqWDXn/g@.*Xh-*,?&7TWttt{vlA)3p*:eFe2G$Z?/ZYp;;/pg~vZmkfYnCF(fm:@+1y.uZMvAe(?7k(AU1w/wC&7.{1!%DUH/w.N",
+";+z$;j%&/;zWO*utz;VRE]namNe-?]aE:{VCm?Mw.WapJ*ZkJA*;ebM:-y,h1N%XR+kER7Vg3$C!?M:qO*w+EED21*&H]1EV,,E{WZ/k%bCCn(vAw2w{u+H!",
+"lMTC{G4;W)ZHvw;g2(2{E.k!EtbgY;zgF97T&eX2R)Hjj?pM{yzgUmhlhwN]{3%a2D2XTX])Fp~49n@z*Nnw/eR@U@:X?J1J;~/tCgJ//u]v+Ee2ljnh2!GC",
+"C{h]4{,?fXyu1+hb/.a,1FCa+W{n(y?jU*Fm]WkJ]7wbUGE(%UDb9*a.UHOM$7/?u9gMv+a3kJwvZWGWh))9J5W-T(bJv]uOA,hW(aWVv%1+Nq4eNF/(*HmT",
+"&%Z,uM,*.l@:5].YW?b!?gm$XkzJwa-)pO!)DJb3gnjkqWl.tffzMOa(NmMn-n3wh;J$T.HX(O4M~NMbb+5wFkmNy*EA*%+J%FJ&5Ryt%u,l{Jkbv]ZM%9bt",
+"CzO]{pyEq{nymb;)nTHM/tCpt{%Y2h2F:M;.jDV*;pjEg5hmlE);mt-.(mq]T5gUy7).TF2&FNvAfMZ,v.)OaMw:]$N::eUyuGXtZ*q!O]gkJDkC@b%U7RWG",
+"$3OuJv1J4$4nwe2&@u5ueO*-/J.qj{G~X{$t*{UM;!*-aJWl~ajh)uHF$(:gCf1lYT7bWkVhG;N4]RO;DU4a.XCJ)m1k:~~q+b;NytebRUjb2pj43(N3g~AN",
+"RUWp$3*l(;WX$.&h.{T]Et&/mY/p$3jhE3y7vyFe!$zAYm{T5M1FWq~z$,.1HARU{gYZEyuE,1YAntz%Hm(313?Dv4h2;vFqZhF4$yj&uUVq;HGz&e;vv]]]",
+"Cm*q(N3nW{:3.@Gbb24XFkOpJh;YNqCTC2O;4gm].eE:RMDXeyhA%Z4;byF,;@-EwT2e-zTHbEnz:!,9/z$Xg@O(*.-&nt//eGJ/FX1N*wng$D-bp.gMe)n%",
+"vJXkjyv-?D5~)J7(?UVA3YNbGE7z]&3;4,jATRA/kT5+7TMw!U]*aFCtZEl;f~(;fFNmC:@Ze{Xa.$y;:D$)y*jjfM]YpCVugM7)G3e~Xv(Vn!kv.%.NvD&U",
+"Tz2gU%NmNqJNl5$D{FD~eG5@;gTzmu$-;@HD3Cj(pbt-f3e{A])$Ewwt:O/T-&OTezbJuaM1jbHYAAhy-(q1zpCuCh*kbphWJ)$bfN$T&tAf)D,nW,9:Hk47",
+"NJb*j29hm4u.&(~e7R.bk(~;vm]@4V)tj](%EqN$COUz;]g(wU+Wmgqk%FXReZ*H/{7yZf4mX?nb?ym;XuH+COmX4-JXtTh2O/Ohf@j{U?jZgv.Ow{tf$zbj",
+"UX]zC:{l@zMHF9{)3VHgN?/2Dvm4hpEqzJ@Ae!?,A1X,t3)Z?YqmZ,%;2gaGq&w4yUO-?Rn(z$v$3?+wvkVeVMkhjFE?lA,p?kCa@bR,9VUmUV$7VuD:wF.l",
+"{RkA;jWqb!+j:/]3*JzTXzYOeh)b@m.UMab]am.-(eFwnav1%aF)n]vh+yng~fOu+Y7{zWD5Ub2HN5!%eyA3?zCGa4;$z@jm)W3{h4CYFAARjjVU1~*n4jWH",
+"HAy!NwXnC(OD22b5O:/hf%avn+1pX.)ChHH-@,RfJha-)@Xe$*H*th9lTgM+*pD{/{zG+]]!$:C*ADk{Okg+J1TG]tZFvl&Fu,OD{XDVTh.Ek+9ththCl]MM",
+"Ce-qzb.CEg?p3~~vY!Tb{O%vqE9h9e(bqWjAu:FW{DECWk3U?WE]Tkkh!3U+EYFjeJlwzpgGh{qJ/tqCEHpD2:5nCa!t2Wt!9e%!T@(J(C!-l+kutWAFGE54",
+"UtvWjkNMj+lV!W42,4YyM;2EC,YC/b:vpy%pl%jU@CYvy?fp4qj$f-O%/]qhaW1E5!Ggf*;g&%+y43*~!V~hFq$jk4h$:N;NlDmgNkF?mXJU5%t(uE4%9CJN",
+"7b+/2*kJ!TNWN{mT;(VRX1lNe9k{UH)JCznEe;OX-m]beVn?h3E5R9UHCukwR/M)k7?RVM!O.XgG(mh3b?99+GZ*bTn;$4MO7Ym7qTeYVlk,*h.]NFk)57e$",
+"H7&,TEXCHV5EmAOg%DFUm2JlF7~-?V{hZl?nMDD5:/N322zwM11X@n@h;3)RZh.3:b*VCZwJEFn.ZAvq@({&3CfON9vZZ!@O&G3,/qMMEOhvY+UM&C/w:;(%",
+"1aeX&~zM.h+ueC-Mp]GO7~YgYJHD+*(-%]-h?HZbX/5UCahtlf?/NeHuWZ1~j.Xm!Cujp?@!~AnGav1)MJXFEu%5:G)nfn.92O+:%tbMW])Nh3U@U+DY;he:",
+"1*{f(eH1me]lb(b.gfWNhHM~/fU2)RHeOnV4;b?F7p*E5kGMXjFkM*u&Jyq+Z$M?@YZgE+~7C1zWH3Ff$T;-{@pvE;%:DEM4MFh{;HOH.%hkXF7k5qW;Oaky",
+"-]&;;?J4vH%J/)u($O/fwV/GtuMYk/lRg~vGD22*DVhgtfX-2-m].vRqky7{X.7nyFv)F;m+*)T@w)-RDT/+;1fp@H,RqC,R!M/b2m%$H4CnpajF$2q@EpX]",
+"V11HGGj/M&5]UYW{W)HpN:y~~%.@Ru?g{Cz-&l5~@OhDbJZMA;bNH1]7.9Ck2U.+7JfC@bw7TG)79EOwvFRDFjW3vDHn?.)h-VHZy:+gY7*R?(TvaH3ljNV]",
+"kfZ$k]G{ND-aCROV.*!F]9NOw)F~h*{*T!aF9zz)JE@5Ry&;U,Zf$5]l1wJU/b&mbbUNb;+v&Jj!XD9)eeEzj.aTh(3mg?H54WZ9YUl%p,pJk%!D.!NHD];?",
+"NhONk4WWmh7zpl!5DGX&UEOX.UwYGe)Z+Fw:/n)*U9*A3/V]:v:EW~ETYZ?:h.jN{R2+.mEY]7:O]Y%-/%&MNqq~jGyNO/.J;ZHaXk!AXV,RyOq&ak)+fjMO",
+"fZuGzEj4HG7nmZ$/%E2);R]uF:4b(%.5.VXyR,U$3U%/fD:/p*3gNNF7{UbTv1Z@XjJm5-z]Daq+zAFWJ2)XAOHm2Zh,{mq*q%2yHGGF%N*9@{?--pa3gN)U",
+"R$gEq@?7bCgw?DH@h]:N!ky5CVEDHpm*MJ{C+CHRa$@%]E+Jk/NMaHJ4,:{9(M.9]mzJWjX1{hVu-fT)!p{j!T2g~DY-HV&tCT:4!wMyqN9WehWGOJ9*$5M+",
+":tJ1Y4EM/zEej4tfVez2Z,nJT9a&e!qD]UCE@V$1${J-{h/@C.EpqMl/7YX)7tJUt/-qj.n3CM9UF1{(]nmH1!XqGn]yj%255{{,pC{jzzGY.ZtJ134EHeD2",
+"~5.]Hq1b$wZ*X)G1)FV1AYk1$yennu52epq5O{vG]:@+DmZ/@wk%]9h5@D]Tb3~A$V%;.M.wMvZ~&v74aJ)Jb%Ww.15.7ZVbGnJY:+uXm{TD?&V$YT~)U*j*",
+"5?,h:bfp;TaCzzXYnAFRJtpV%:@CYT$;N;pU(9zafamR+hWUO+4YZ:FYuHHkMHFb)lk~C.qk,e(leMuZNE4Jg~]v&qeO,Wwz4&XY@q~gy+9qbg/&?3*fe2yn",
+"ta(&@n9274N,V.aGWlUhbE7F&7;U(,/(m(7:)@)k*E!Oh1y.qM-4~&gZN!@.g~h*llO/2%OflkgT5/N1tjT.FZf]HaVy]VqYJZp!]ql&VVq~l{RjT1jvph;%",
+"{jY$uG9f3/4NV/g5z*/:F?fb%l&tZ1F4-nu9A!qj3zVGvYzNjE;7:w/H1AyD{t&{AR4@h1h.7V*O!Yz,Tu4{p?vOj-42,A~Y(2E~*4Wm(4pHvtUXMazfyZDM",
+"pE.~3+uA2b-?J{kf+ZWlVj:5bUv4{2T~.Z{{DUF5k5WA:lgRCJ*{bGe@vAll]2%$@hCE~J?NwjY/@$Zl51V%1A&$Zvg]:$U~ua1,%D;u:vfjp4v4XD;373Jf",
+"?J4?j%w)aftYXYFkRnO*(]9fMD@bvnk~?aY?jY2A!M4m14pej?Oab3uNFn@m12uz(GOwOJ:7~3k)q:fXqYk)FeFAUtUWZb2)hAh4?3(G5aJ2&y%)ZqJvZHay",
+"t5W!1$?EE&.t@uXNANpt3eA+lR/qte&+T!;75q:gpY?HGlzVGXk-zD!zvNFtwY4-9&q-JneV)yX*y{!eTn:yNN/l*k4/1+2:9tjne;7/]N]-DhHfy7yC]NTn",
+"Vq!G-!5YbpheH)UMRbpm4n.j1@fgChnTC$YDT~jk+aHT*$A%?~VZYn.ty$l*;z]W@yvC/?YkGvNj?Yp4~M$YVuRvGa;4C;JF?MVbpRb))ON*zX-92?h.1?Zh",
+"ZDX&h%DJz/1%pGR]nDa9G9DtVngzMVvvTqNTXAk1kw..yfRt3tb?,AW&G9;*)5n/X%z(gZ9uRUjJN,u3kU.p!lbHg.MEVual(9Y{*fU%/y9knH&g.pA%qqwU",
+"f4ZnfR3h$ekE2++j.A$9:fmk(gGvle.&fTJt1tNbgpg*/nCz*VNgj,mh)]O3C4152R$b/-AZCUt,GTqN9M(WhJm,juVme)+nnYy!].UTH)n@7FlZ,*@zwT~R",
+"V;@Yq1@,2~M+EU,5+k%3Hl@DAWHV,-tD/Gg&Z+F7nflt?4;C]kRe+Uzl4J/blU?Ayt/aVOz{&-q$~q5XqO$Y:WTOe:gulh7]JwG2ZR;:GO3:CE3maXC{pGFu",
+"{@!Zbk$T{]M*@{wtMw~Uv1C7.*ZM&!GX]M)$?-hY@Y5%yJY/nO.@jEzeuD?/X]U]j5gfjnk;Dzvh*zTy.bJN?U;WypC7*]th4T(ON7/X5@YmF]9{(EDU]YA-",
+"Ra%/3.(4{X@z4nb*f%Zp]AlWYn]+;DwylZ(:@b.VtYOjhU%%luy!%ghvwyD{WX,{Zl?ahC$.7RU-~.H%{%mTC**9uO;VX&-EFN+h-X!CU$vjmyeR-u:y%/Cm",
+"Dpy3*Xg3awz7J&!YTRqwb%k9@1{:C9?/pqk!/z9O)C~NF*:nDF)h)1E1O@fgtGh:R::zw1lnG.VUaO2*gYJ$Z$&9@ZFZa-(C4{z(9AJY4:+)et)@M,/l7(XE",
+"Tp{wH*2C;&:),V35hntVWE]kam]Y+7G?1%f/m%3j)-quWMbj5MWj$qT9-!;lpTf*;3VDh!JY3FT)gD@!?ghhu]-j(Wj*z4A2FDpOaJCE%+5T4eg;ge)tVh-.",
+"p)*22G{&:]m;~.b?..1g+(fmDN3HmY.JU!&.T,{mT3;)E+?;UE**1X-bGU{&@!FG+$TND,($mtU;O.t?W@-]5kwbfNYmz;4FtYCA%a:bvtTNe@M;h/%XlWe:",
+"F!/)%.+G()bN(uhZMw(-TXY7)],%Xfw44*pZb5:T~jVA7A5-X/~yz7VH/9$Eh;gtD:MYH5(RW]fN*HGF5~X/A$ll$A3(M/h7Y&Rln1JHg(TaZWt71u+-+u@g",
+"baDb3ARF.hGM$DJVjGUhpgM,apMONj@zn5tMa;2,13bF4AZ%G]GU4Z!eyuCbfZ]HeuNfG5Ah:EzZ-m4CYgD91w*p&&kTlXpfjJMuF*(YJpN2W47bt~l5!{eh",
+"U)3-pRkW5J-Yyj%Rhl;-)yg1RtzVV-?@zFAMvV~:Nk;Xz3F:E@;V*h)j*kWAh:vF(~E@qp79~XeCYp{M!?z(jD~zeA91]YAfH5mk]?wY;2!7b.eYH-.-@9;9",
+"9/&+a;ewX-C7JnV2V1W]z]jTWp-FueEHp{aqhbf&3w3uwX9:hz{*2U:f)/1ngAt35,Uf)wFW2:kOkGhu5Z]fGJ{)/vw$GvEa:V.?$ktpy;5F-FCk%2{Aa:j*",
+"-a2*v{yA(2A%7qD@1uD+wVwXj:j{fE@p~{+{{~Yk(V94E:+%4M;2h@,kC(FvOfMV%-2lTR--C)%p49&4!aalehE.O5(H-4R{vT7.T3-YU!Z-$eGjH&GAGG9E",
+",q55zAUpW&~:RAw$F-W4fpgMMeR?z{(F9tWf+um~9)(@@J~O]Nk71Hg-nA5tZjuHz%TN5u*w,9&!Nv&RHV1nYY~q@FufbMj%pO+W(?!AylNaHY*b*t+GtU.t",
+"t@7aDD5Vjjj?npfJnG7pHZjFXY9n%Ob1DGTvAA?)qCq%yh/,!;CWv9Yk]hA*hekARlz)5y2Oj*C(XH/v$G;m!hyp%]leAEYJH~.?JnC,);?&]MC)Ewt95?]+",
+"E(uqvfkfU.Ap$wuY~HyZN?Ga1WD*YtV*MJ:Ob5T@VJj+(*qnj4H4%ewab]@qlq(Ygg?vwGN&jtENZ)GC3(zhOGHR412N{gU(We;z?{{?@-a/YN]UW%Ja~tg2",
+"CaCyXfTy$D(25MWHteawCetZgYzu&V]M-Ym1YM*Jy%$ED{/bFb-29/W;e%gJa~DhMVZjNg]WvGAX5{f!4e3A$;MDGqh.47ylG;GC?97z5q(Eh-(aG5-y3N{E",
+"H)]5Tzt&O.7~V)Dz+14tX7UV:ktg{ge:7+bj?+G:/N7;,:J!YTW$V.JH/J@%-bzb%g5]CTJ%pUh?FbkWu@1.Ab*bXM4vD(zAf%@VX5*:?q@*fR3au$Yp+CR]",
+"%g/W914CNzvFah@R]Oqav%2(!mAG{u&9l!$3XpghNk9)Z1V]jMAUODgVl~W7/Cj?2uX]yuG,9mvt,/F2bz{V%5-q:DUDtuV@lW-+Y:Oy:h?::n.nz@?Tq7W$",
+"p?3EGh%G5qpY/f.~jJUeW22y/{!9E;XmZ4E@htpRy*l5CfRyt~WhbVC:Dh/,qgpDeJJRzY$@4N;GM.F!*w!v%)w?:fhUUX+&lnqE.V*qh+4{VbwkZ&mJ:Yu$",
+")Dq?{55*ly;A3;])vuJ-{AVY{/%)ny*eGa!fXeFM?UEYzREW;UyAH?].CA?mAzf*)).*JADj2bazEZzAU?O7G5C1eWH4v]aZt{/WE(2T*aek~bp;gv!~U9zq",
+"X$Wt*+m{/y,T]pR;{juYYA3/egW?5CVFX3;NbCAA]VYamAFz:$?Rw!(4{R25N;3yY:$J4N?5q)5nT;?3w%.4aW:XGAya31Op,)qTnE&qe&g(?/%(e/q&bGJE",
+"Jz*JR%T-%X)EAN*N~k4HmN/lbm5R%{+ZW73u~J!hm,!l$G9l{.5pYbu;a9,GV*]uuD(Z!2,&,.n*Dgpk4zRVW$aX4@t(]wZTqHF%f?,23YFlaa:ln/DJ@jwk",
+"4MtJ9CjY2ZU?UqYUj7;V9Y5blApq.n.l@ehvOpOYF-7qYzh3f+]gV:p$wAp;nD!NJu&?v4$vGl?W~)yz9tWU]Yg9{q:mmjaa2kU1CMD{M;1nEC)HmVYpz-W/",
+"ZFNTHWwDtz:9t2-fllnHnR5Ne~*HU(uH:ja-uRXmZ{v{a;G{@7Rm(RR-H!M4{Hgh(9gvun2FtY)AAwXJ14,l/p!v?(ul/jf&ttf2t?ZFJkpz3jw~?H-:YN,~",
+";&1Nt,!%/A9u@JT7t9zj&E.qml]qM2yjqFaAGf%$WTTqZ~/kkAY9%7el)pEnZ1*%7V;EYZbCuw+M,9g,7w1~vE(4:lut]{7G-yq&kNYFh$Mlen,7UEn@qRz{",
+"Nj.:Ha~afmW{FDzaf?uN;(R-@!W*v,gfkA*.2mTMgb..G;O]e3*fw5G4nAUfUeT1zh@yEN](UHMq2q:,wOawYJ53~kptzEb2y@4{GU/*5:5z+(XzA)zZ?VG~",
+"*4M&?l;af(D5abq@tV?AfHbn(]gt&g:HX9~aYYJwNqCCb%j@ap$W+XFCZbj$5%NY(Yb@kpN+VVb~t]ADpOp;9H?G?)E@D9n($!5tm;MM:etD3fAXumX%z:pO",
+"~hl{/*Z!%.@%NOh7M&2MhN9m&2J]1)5gvqFGUN)$%WfV%,fX{71nM2E{aR5.Z~@aRe)GT*Mfum@Tzp+@H*mz]%gn-F1Z/jC+~H2au.y?ZZ55W{f5CEqppMD3",
+"/4kV?V@tn%m:~7$N$7*hVy;TM.9~E)A$OkJ+(DM%GUFEW.3G2GT:fJWFnkH.3jNm5l3N*Ht3wEF%GHjw$O%+&Z:eqNCmt3-fG:tF+JtbGA5zM%(FJT9RO~T3",
+"mVX5(99C-:T3mgt7p1pw%J-Z!A+O@)/R-Y{]UMA7:@TXtnW+wHqe1,z)wFEv!Nw?&w:vV%E*a.()W1ZAlXq{U.Uu1f&z7UOFhv.)pVH5f.;zweUF:2X&Y$F*",
+"uwNCmZ@e*!UW53Xn:;{9Zq~mkYv.AY*%CqyvTOTMwX3+W9.U!G.,C)nX]GO@OmNG3RCMNbW9!h+a+5,-Ff%D5gED?)%]VHTChON4(9ak%y+WkJgf,m1e$/nw",
+"227U$ZbbC?+N&zgWjM/*Ttu@{Cm(ab2pHU:n2/-,-eebqV42OM)FEO%@/tJ:nDC@X9:el2f.DO.yE/)(tTM%b7z/XVDk5OC9qAn35ywZFJwYpt47qheU7OT*",
+"-(]y1E(j2:%-*V;t1EAEgDqe+!p!UTRj]lb12-.JX3v&C1p7FD3ebpp5uzYyGZn~ZNJ*D(l;OHHp:!Y(&~$N+&!OeC2z5){WUTH(jv3@Dmn.ttaO&&23{C9m",
+"]4MAnq*ROCmVy+NDUtpG?fWn,~UCtz2t)%,@;JHE;UwwlHU:F](M,2v-%]4h;v*3qhpabEbl4Z~lHWmZ+,bjaj5;uyY1{hk(z;{*2w!{g5;TGuX(A.MmV7.W",
+"7$Nl!@,{Ef:;]ZXMb,R(2;@wjklA@Nj{XO-gA{*Zue$?+h;tw7{aFMwfO&?kDy.Yhwf2C.2ljzN2M$X*Fu4aW3Nb%4F%a7URTA~FCDW+%H;ZHe9%UMTvutbF",
+"%Fvj!DgRW3Tqu3Mh,,O.4p;D&&7m1{nbfl?2npp2C-jl~plZzOqXzjeb3DOba!YlwDghq55UFu3Y2bl,g3@5$%1qOkE]5z3!j+DfjqgmW&~WZ$mp{GyH*.aE",
+"j$eTZF&%z2?(:Twjk$TV&);eU?lwZMk1uXZeDpl]G1.1OgW9T9zjy-uq:l*jA~U-%:5e:?/OA%hM)t*lV5pX~Ob4E;;upNYg2uZHUjEmWl-YJFq:;MG~XqXG",
+"9,Ht7he)mT~pMgyEjG17lM@9F2bhGEED(fpFU(X2!{tXpY)JvWe:eqlGhlk2wm5*TqNnG2~f@qnVXv~u@bJ99;7O-CWVVMn+gw*DAn:kU!mu2UtZX{Rzv3:F",
+"Fh@9Y:]l/?AYfRUkH;%V]9*A:v:AzG%AkDN@H-F?!!!5{Mu%~%N(Vb?RqVH*g?Npj,9C7Ev)V:{Z$~1)ND*u?~+HZhmXTt29)H)]DCby(+-Tytu]lqy!e:j2",
+"-ZONwtM,H9bth*:JJA.N):GFWb5Ha!ukJ3,~]W3XqaV:ZpWeUH]n:]1OEbXk1j23@q7Wue{7*gGZmt9UhOAY(vgnMO&!1/%;C&*MtU7N::]?+(T3OZ9)Naj@",
+"%gU+belp2(l$bOJ9FM$T;;JN+;k~wXl2kaFzX-F/u)7;lj4JVC1!E)%9NhWhOb:p9E2qhkNz*MR;C:b!5v:ky7j7t7ggHkT.g*]]n*Ttw%/u+Fp{j:+2C1T.",
+"w*Ehw;X$7HN)v,OAtmq&*YFDOJg+lRtA$k{wlnC*v&uY3kF&;R:CG)H*CaGAJg.W@NX*G*-wUU%Mn!F4Z5kAE+:9@gzDla1k./,yv*/tHZpU$ba.HlRW5~*N",
+"(59n5l5)$VCHyb$k9*~Yfy$gMpU3(ZtT{zk%Z9.ZgGh.9%CvH+]eJW*~W(%yaXfbjj,Nf/7W4&h?E@H{1GNY1,j)qfnp72AuR%Hm:5Gq7*FqMZuO3OM11$!n",
+":Y%N5!):HGOC?C~OvFFCjYTOJ&&RW!XRR2v?jVUy!XMWEMFCpjw9f2J13F@593llDgYz*hMl(gAUmUa1;-eq7ujj~!J@3@&MtF(!W)@hXZ*Cbv7@pA)7nmRX",
+"+lWA2z,9$~;w52Fz{p(f.U7tAfZ+,Df-;j+~HROVzDJ79~tw(b*hh2FJAM!]J3*jzkONDNgDWZH:n1/tHWl(){a]$OlO3u{v-)qpg+j.Av+gvA/3bt3k(/@a",
+"75M3$Zq]+JA;qt:22v(,h.v4a]y-91Y/wb9.v&/NGXHfRnD/NDMF:U2t*.]mq/lavTTUMh4p?Tv??Y4qZNjpefn9M*tWuG$2*H:fn%W:Xq--n7a]/?y?OW{/",
+"T~WjJupzmM)2;3t99kOG?aTnW(kn.&fZ7y2lvDlyZ5t(X5$WEn4v9&/)WUqMa4CO*@~aayZhDN]5t~9nXzOj)YO,pDYGp.2~/TR-~NuazCm?gm1E;jy-;j~T",
+"bMh@n77Cf~&?94g%m]n7Fkvf%4~]OE*;~{H/wg%eT9v*9Ya5C@MG5,a5?Xf,n*hu*1OROefthn)FM+qnwU,1*WmtU{M@)EmUy)-9/qD5v(ZF/zMAYRn~OV@w",
+"v?Fgh4W:FHg]*OYnMJ,*7h+2~R+pA3jM{,7-)V7l?b$z5zFp;tjzp/h/?.fu,eDa4y?mty)Tjl~kmV$kfF*m5g3eG?*-E7e2m9(ThN?p*U2J@7f%:@7Xwe7Y",
+"g?fw(NfgD:zmZXb4hn:WMwmwz-%N-q:p&:nfOzRk3q1v-n,.*T44~{*w*(pCf.Jp*)N7,evV$tn5HCf2*2@HkM{l;jj@tt%!yA]J~R(:k!pyFjDbJaEy*3wm",
+"D-;!vqNM(l9G]paA&G@UGmaA*.Y5347U-:hYVD-ub97eyu9W@,FMy3uMpWmX%AURJ5.u/]?Eja(M$&GpN:5zF(GfF;p{nul7@{zVN]]HC&7evF3XUl)V.qy$",
+".2btR?:7(T(J(@7{,1@/*lqZAFY~vz&lakTRO+3AGYzZv(hlulp!l?,b~9z?eVGJk@]:@TT)aA2q]&HXC;HTb@p~&T*EWmb-)~HO+Yh9G%%DD$Y*{)bXzU-)",
+"RuG?Y4?53gu1T5mW7?Vw-Nw!NN:;j,g~gMe?@k${bDJ2hwjTaCZvvf?1j2WZX;3HWb(])F.?hy3kMZV17n-kM3nTJ-F@fqj?]p?.R:.+mlAb%3Ug!FFq]hz!",
+"(?MNT~b@3fauH@1Y957:DE2qTnF.CnNehmu;GNtfjtZ(N@Z2-35*)(NbH/~4.kw5z9YRO~Zw+vgm(h-@kpaZT;9@%gaZwe?tWWgwWCny!D!mAv@ln2RgAE/g",
+"n@&E$-k@mZEen7Jt/2AT*wkC&XeuFpwTFJU!*(9hJ~b?T;CuRT+u+YC!k!U)(-(C7R/~EaN,(:fR-7p2)-*y@4h&$G*:)UHD3Uyy*+A5C$f!:AM$h2y7X{m%",
+"tg7Uvp9f!FEG&:GN3XE]!7v%m{yC9F:W&g;*]jb*)p13ze@tZF-fp$?HUlO~NV{Nb%+?,{*O.gaj3-hF?Gy~?!O7vN:RTWR;Xbv&/j7?!egM$N/$at$RR1b.",
+"&/Jz;GkZYekp43m]?5U.]FN$M5~2Gu~bRZUX~4m%hgD3lnAqe;bDawV+fMmXF/-j9U4TkRR@O,YZ:7]zHk]hu&wHYCE3$.)gNm?/2gbp$q)9-lOCeOX4&W%!",
+"*4a~eRtu?+uU5%]blFlFvYC(g]/-?]]@eUDyb1UN:*U,hRkw7-{1YTF@(@JVgJ@/TWEzOy$%4n?;$ngM2lA{g:j,-*!@u({H&!Ohk3(Dv$/TO1!2{t)muW!k",
+"elXN@9+qmCa:fDFbUJ?N$3vT:74Z(Yn@AfzX!-n{:1N@HNv3ON:X];,%Nkz43m]XCm~EGje!j$neDj9eEHpY3ZEjnfjZq/t72]?:9plW;R3j+FCf9GNZjAm?",
+"gVfm:@;]gh!XW9M2ekvUanMh+qC3?gYAg!Tn-99?h2Y?kb,{;TAET9@~12]WVHAfyjX7C)XZ{%mEWjU7(UJ)52e325hYZR*.tFt{W;:;9FE]H*GkMFNMpWv!",
+"tY/$7Vw@y,neDtREAl~Ea-k5+MJ;??1U5(*@*q+kZ:VfEjkNUG(;qpFX1hg~X&y~!b?yCv&Z!EW;NX&FkUEz:TT//Hk~99,,]O$?EVWN@Wk(!vm4-&t$f1aW",
+"33&u@m9M(t9zG-ZkptJ%b],O5m~]jVnEDlAm~)b*qE]MWRU{aHFCU!jAz+2;ayV@hy5h@NT)R%T7ft/,{n!qu&ER~bAqvUh2$/&E:@kmCWelgOnTUl2$,YAm",
+"Yh4.]g.-X&]{4(VJ(nVAv7)z?]:!{gHXWDw/h$OXw.7R4*unWzj??;*y$:DbTbhEl.T))C&hR@b,~T*m.XF!)~Jm3v~f$Gu@)k;%({D1Cy2NkGwpvfnMfCwN",
+"n(%&MDOb.;CFe/%R;5M3z1mJ1Em?b/nzuJ7m@M~Hy7*4VTG?,*jT+?wvHHFmTykzWY,2wm:t@guHN3*4X4hM2&CZ$la%qFtt&.-!.ZEgmN99R&mhX{EyyT9G",
+"y5T%je@?FAu&gE(l$l4ntvJ?{79Hp2p!g+.vw]FVDfw3Ge)Wm)!W&Y;9Tj&j(%vqVvZ{*p2y&.Fm@!fEmpvvCvUDTpY17Dp;2lvRUEGfhNqqV{D2;t~(!:qz",
+"W]/,F]z(Yn;9YED:N{VZC3ElVDhyZ?]?O5T3tU3*p2&TJT5W%k)lVO/%kktOq;;Yp1RN-h9pv:C&zHD(g)E/z!OvyNE~F{Tm~,zzvZ;FY3%%kXWwn59]*9tj",
+"EOXO~M1WX7,/q4tmCXvq?y$m1M*gz+MZXqDbpn.GTqNT)X(JYZ$emCpJXX,NwFa!j%ZHkhu.N$-Y)b*eNzUGJ]nha~hj7FT!5w7XGp-a)mgm@vu*!Ck$U+1E",
+"+:{RFnhpj-CTJ$,~MN&z)4qb/-/lg.@(WW3NUvWw)u7$5N])YAYf2OHE~ZA5yEk%Un:YT&W]!G7%XekqN$jMz-zu4ApDf4Y$$hAbHaWluDq4CY-9+!FgevF4",
+"{wlq]GH(bu!.2M%Jl]n%C:W@{*Yw$A22m~f9/{m:%?tzNH1@31;th:-ZU)Ne9pU5)R11/.YNHNT34we;zHbTHv:92M9]f;bt&M:]eFwz&T+]4RJ2W%~Zb!CX",
+"$F3$OON;GvDvH{)ev2%YJCtT3ypR7v+zq,5F&e@]lX4eZw!m1GJ),N{qu,fCW/%vuV,@lTuX:u~1A*3f-g:m@vaXjDCYeXl~O*Y1wVeAUTavCutODR+k&uu!",
+"5JFlw-VF@EhN7q2,NFY-Ng7uD+n&E:+7XNFy47hN]eOX2RA-gy+tw3eAe9;9F5wzNjDpFukVV~(39V&,V9~9RgkwDat;T3%e!~GJ$y{E-UT1jZlR&)k72@Vw",
+"Vqk1GmmY~aqJka)@bA7n11)2w5t/FA-aDf~2)2Cy7U;XpfEO5H%.M.g+]Jk$THJ2,&f~q+1Rw?-Tu,qbW/:{:eHNgHY&GRhRz~v4.A;zN!X:pV;jFwp;$5?N",
+"2;4+.3V&*@1&{;HFZ~9-5VGzH{V*+AnU?W?W%?Z,GebkZD,H5(jpwkkGXvv7Y~ty5TpghDF)]ZWHDHXEw2;kzu9C32W,;X(lORgA/e4Wm~*q~.lX@T4Nj/ty",
+"n{]bzfz!,&W%fN+O+jfbpZh;-@he1C{zk1-zz,UUbRNqYzT~-DNwwD@.Rm4@,TyR/C5ZgEh4A~qe~Rehv/MOM$el$XY@G~XAw%*ul,pG&a$&zqeub~qV@5$q",
+"!D!;9UG%,XC@JzZtvOnqJq+kO7bvtzw5Y/k(nV].-WFltXZvNCJnZR-?2-e~!tfej?5J@zEgHjz~.3wgX;9zEpt,Yg{OE{4e%Mmf9p1bnn4RW-&2/CmRMaRw",
+"1f!9pVz,XG-9MHv*/+mg{ZHC/(U9b%qFXC+t4.)+w;D3jft5MCOg1Twvg77ZJ&C&f-jz+ZNh(O1WDY{eEfY$9]Xy*A?*tU5C2Cth9(%E,~2C)y?z%u-]!2~W",
+"%G!lN?g)yH/DYH/w!)1XaGja:YA7-jYHm.:9/zYfwH]jGk),JTzN(,wmCZ5$Fv)+,@$4$:juymHq~URlVHh%5Tkqgeq+)AOv+~gt:ZgC5jDWOY?+UZO&n3Jg",
+"F?AHC%v$MwqZ!bqW9&7.gHhwtCVG@7wF*fJ(;g.aHY9R5w{e]3UvY~a!Vf?:G)al9AegnnlH{u2pRX4De(1!U?@fZgZEpWJM/NN2t1%FC+,O;CmGjn5U$*f9",
+"p$9gk@!ZH1l(h(kJumO$~@Xle2nHj$fVD*)zHHNqA9pj)k+(OAF/hpNjvE/+5lZU?{F:U4~1D33~vXm)pJ&(fbTUg/17u]{XW2)VFR&3(:wZZAu.{FmTYna(",
+"HXAJmm@;TaMpE(bh%G;5GV,)T.:2jNN:.7X~-2)WZa:$Zn;$t3n!7VZuy?l]q:Wu:X&E%hg]w2/+~{OV1,ml5-ebfk7%j/+4).XA,A*lX7F&CNqMR!N9yZ*;",
+"&U;7ltT,,pqhzkznv,1U2(ze7E&)32]&9.+)bCW3.&M{2W)4]TM+Tkhb]AC.2!9e3D-p(e9laTYh!7~Euh4X?R?G-TJl7vN:&tmY-mt?NhUD/Jn)j)7W(9OZ",
+":GX,eM/kp*vt,jO9-Ra/Xwe.Mf!3f,bY29/kDla!Cpy?ERNA]eH/uj,XMknq]{*Euah~Aj73]fNR$g5CVOR,&n/gNTWN:/M9ub{/+U22amn351jC5%NZgj$D",
+"f3:$5uGFlD1fwEUt.nfawg9zNnhy;Rb5fy!2Ma)vOuY-Ek/C1qtN-kbvgyVa*A]D+OvlD*p~jHGkyF2n5%.$+kH4J4m.JNM94huz/;C:w!~2THeZ{(:?w.k5",
+"nzGqDG.9*)Wwf);/~kME/yy,A9)OC,tz+5$Am,&eaf5y3!~u5?zW@g.Ff]%n@lH5$yTpV,/@Y11M75F;e:JY%k@pn%E?n?uDy::X1&W?&&eUE%/-lHHU]{w*",
+"yN!@,*nqkXy2E{kv-DD.kTO;NayYv,HAw2/vX(W-+gU~EmZe~~*Xj+({W,Nu/fm~gg7:71@zA5,za(aZU@-OFg@k:59?.%pCwU*h{nG?(+DGGWal4Yl.@lE,",
+"bj2{XjwFDZZ5)kuANF5euV{mhg1k1VEJ&NW7aFhRM7yJw$yF(UAbtH$2a4$nX!J?:GVNUgU@z+mlhT)FT+4&t!%w{2WEt+y]-&XH/:$AekT:kmtNJMmXZED;",
+"+Jz3D&EjuAUO(abfRw9$&.RXh{15&YGkjV1&h?v)k!3R;&vDgFpO({;gMz$HTOAFC/-z7O*t9/3!Zf&3Rpa.evgwkt@,%Ma:.z4fNjlaq1jzGF~hVU459w%w",
+"A55/51v9+4$n&m5n1z-()7.:m4-lHU$!N:@C.VCb&4ba.&5J~ED1?nke*q&~!$24N4zE$e2X9qC35nYG;AX7%a%v23;w)eRMenFJkX1zy.OuO:n]/XE)%l-a",
+"m%Vj-bl]Nn-FRw%U/3O(y{Jva{k(HYbulaTF51DTFg99]Fywy,jVfZ3;,{+C5]H7)vZl-;h!F@DjCHj!E(J?a{fvZp-ww@U~Hg+U.g{R?(4(;k-.n%Y:YFy;",
+"9Mul{znO.7~DW+f?a?.Aw-EC-VjhDTR79y5:gN*9J?;nE;4/l-WC;;DlY,RJEThm1!;mm.+$9+F2~t+4h~154EuYp-unhH59-a&eWMl,ke%u)YG%bE5$]TWA",
+";kh:eZH+U{XE@zECg2+Hh{2Rlu$*Dz;V,{H.OUDM77F3vZ{N;UX4a9y)b]14vCvOUe3*?%FV7n+W+/-VDm3p);&h-Hl53FUzNyyGefUte*MD9D(F*M-(q(nf",
+"FJUfG?aXp5]!hE/hR:jjm)]H1wkJ%tgb.(?Nm{Jkp/q!,,q5aay$!N7J4$yhX9~]MC-UGOq%X5!&fMM9Et9-!O@@WtbRC4*j{~~.{)A37(*5T5;MF+CUT)J@",
+"n@t$HOGF*FH;Fg$A@AC1lyM%n(aDy;?kW/hW!,hvlFqU2J:;@kwG9AjA1VZgDzY+j1:vJ]qjH9T]ZT$(VtJhRA!:9,qWq2VbVVl~wnVDOFX)Nw:7*Zq%kjp/",
+"5wvYEl7$OC1!j/Gy99f:G,n]~n4(J32p7X~%YTO(uk&%bU%(HTmm?2~%ktMtO14&WN{n5pC;N1l9zAht~AwOlzbY1qEC5lf~O2?4X(W/Xk-@qpDuRj9U).up",
+"AWyq@7Y@qJ*$Tg(F,Oe%G72-RkOOjJg&5M3Y1vm1Y!kZ)T5a]:g1Mf:R@jj$3pOqG~vkXw43GFu@.9!(alf&%M+,F7TGCzakaMeVXtHuz,2vAmuFklCH*/n.",
+"gA9bqeN(5((TR25)qOmR/y(/Fk{{)t!n(YECqZZObVh!yED1Ohkj)zVM%Z?zMY@2VJ%eCOw-2zpza.b)T/mzTOey4pV;m4-MwUq&$M2(.!amU/Ol]W]R]Xj%",
+"eybZJwlM*{3zVOJ/Auee*+GME:$.l9Ty9444bHXMuVeCfWn+g5Jb&zh?Yf)wtw(k39t]:@.(?m&MM/Mt3V49)D@hw1NhX,u!F*D*zgpFM(!91!]@tRM)geky",
+"4G$Y2!kgt971bT5gEhG?E*DM{ma)5wwwDF&k*{b@+JN1+ZJ{{.RX/qbH!(wWZwh~MnX(,y9H~k@JeN!EuY.zRUvAFw5ulE5T*(TpGMVZeRWXb+t?A2Fh&qf@",
+"aJnCg@%*+5@].(Wa,,9mlRC.1qklH~u%47gGX7.5VXhZuyGa&ZOF2%FW:u4UMXuE(?9]+gUHvAqTNbn;%vV:4Jj2z!uj9aU&kMG)7z@T!J@wayDV;f1Ung?q",
+"pvW2nvu:(.~q//aV3DHz]&+9~:;*Vj{e/&!*!;%]y+@G{hXZW$,F?9$Xf/gC+m&;Y;~zAnGUZm9TAqm@MaaZa-t3b;jV7T!T+]pJvX.w.eZ@59bVw(bFG?Z,",
+"4wAf{uV)aO.mt{-/O7~XHu!]bl1Z!,5t/Rjb4f?CmzYmDT&e/agvg,AVbz],~-uEumTpkpJwN$%3!N-7q-at)]*Y;X,Ef$$jMt{uvAlRj1n&Y:ZkJ1aOv9(?",
+"$.]~vWf)?7V2%JgU93Gjt@G!NeJjh]9N)g]u)ZG,2;,VANnEUk(tC2v!yM5Mtl(;!JHJn4%5U$t&/{z*-!2*%XGwCt,OZtG1;]elt7C~@12lH,pHX7!Mw95:",
+"{,J.wqg+kTN+MM5GUW:%AUC+?e;J9m-1*u:1OOGqWq.5)%*Gl3g:%C$;j5laNg*hz3RY4N-pe{O1ya2!MERRF..3?!J%U]nmfeelveNU75&1vfVCAnhym;Tb",
+"G9vv5y(UN.4ZuHZA3%ku*vw5DaJJA7?t7f;ZG42F4YRmgZf%7:A3q,.(5*,lvV/+CnUY1Tb*bXvt;Db/;u;(DNw7DvhTp-al34NE1zf%qu5{My{nC2Cy*$%1",
+"uHn~{3{C{@eGT:bnZ-h:wq~C*Mw3f-;&EFEvJ+mO{.2,zh)A,:XC2?-Oz4Fy+zm1baeZ{J%pJ;*z/G!!{%ApWg)1]t1gq]u(,1uqt~Nvt:D&jjvnVl1NJ9qn",
+"u-4ZZ:n@tR~Hj3z$ZZGC:D;.,n~g~ONjzU!ynCR9H.nUfkFk:?)k..*T5F:Xk{%av{vb9Zf+eX-$Tn(m*pqw)2JGF%uuk%Oh@MTp?MDE:gl~Wl)g5@,X1]pT",
+"Ne4Wb;HT7,g9&(1C]?fWRjA)nYwR~?V/]mjz%?2k.,g?.v-(MymhZj%XT%9m+!g;DGZ:&$w1n!7MT,$RU?fw5V]UUN3-U9ZT5leVvVm)XJ1;F~NEH]JE2AY$",
+"%e-Z!C?wbYA5VTt]p1;97ZuV%5T-!n:4zXOnbfEE9zXF?uYMl1,N{:k,/z~T5m,%.(X&?+!Hv-h3tm{9MTeu31.q(({R%%!Nuu@],XA1DT~Y,*WH,e(~NEtk",
+"zCz+@EXw?HYmC4A;53WZ1.)tN*3Zy/TzYw]1(Dpt;UUw:1M%U!{/l/C7jj4e*!&G?5fwR.(jz{gRZwF$j4!@GN${a]5,fCC]gkT3CEfOJ3%pNm{q?51bVF;F",
+"HlpJvH1yp@aHeZaETXOROJvNVCvt1U,/2v(,g{W,l$f-U]2khZ:21v]znn~%Uzwe2h?WC&W{4UNl?:Zt5$Am!XW*OEX1@f@)Nz:/)TM@ARn@l7u.!,~.qhC&",
+"b]p$:7lRf]fm:ay(gl-{v3:j7JYhyz)AaZ3/5YV+D;NyXt!~YUHYZ]G9~gW?,1,;jX*;-9.zwwpNqF*O9M+%*]yjV)?.CJ!uH4bg{zv+?TDm!,UXZFae]ugw",
+")@+y:2wgX]@G531EjJ,yMAhk7@O2E-/fpF5*%2YRbpz+Y&jvmlC]4C7zy{*R@C;ZHAaFUH)j/p+%UU(7fX3*J@Emjp&h!v)WJ~&t@v$~q!z;Wz]XfT;)1l1@",
+"X$uFRnyWqyNM92TOaaD3]-:v2.E3{@4U;Hmm]-ev$5mMw?m%e?u5.4q]vgWkhuYhhjpa?&ypqW%,7MeJ&3Z!HV&]*a4kMXZT)?jHO!D4tNO~4vqhD1E%EUf7",
+"%?p/%kpRj$bjJjeH7uvvp2C~Jj)NMmmtb%Nqf{5CCzaTHnwnFf])@DXy/$wED!w.4-M+ZA]{(Y$H5wn].q(N(/U(Ab{e$V{ZJJhDm5a$f(99+b:/-&R+,Tpb",
+")&q{azaA$wVAu9ND4h!z,9Az(t2nRV5h54!TO.CF@$/4yG@13U9+XZ?U7t+7Hg7nXb.Tnz?;]k5FqpT;:,vlD3aaYMVVC-HHb?Th+t7Dv)OH4.ja4ayamlG@",
+"1fM(nF]l:$W%]XyF).gE-Z]XN4*?g5uYEw.E{!EN9jX!Y+.g9{E@1$2)wl)*2~gXnA14guZpq{wvM2O3+~gh+-R?u?:,]ObTX3bJHj{ve:Z/MgwpH9T*(yRF",
+")ktw%m%&Ohtf$uZYpCCv&paNfzM$Tz-aFe+5hqwf@t3G*(5gN;*%%M)WgOpEy]%A1k&,;UgND{WDlj%nJf4vY.hMJX+NN7)a53Y)h@9kYAup)?qGZOkDFW%J",
+":&UtMY&DmvY*hD?lHXDH;4fmfGuz!.n34V4lU]yae1*ZZ~aDM9nbv%Y~fbfCJROb9?MGzRA*qhgV.yh-1T4Aq,gX.(u!]RApmuAz+fAMpnNU-$!gJfn]~y3R",
+"Xl*q!lJ?1Z$]gGVN@n11(2lwejTaYG9Hankn.?5Aw(!)!Z@zYV{-3gO4htt1W{5!~~RO@tCHM9j{,*/DaEGN%GqWNnW3;Y$zlVzO;2nqHDJJDD2:?a2@byVG",
+")EZ,wv,b]j]Xu)2M{,CfR-C!WyWu~&155HRUX/4G!N*Ru%$hfmjh9Dt!!OYJp]/Z1pDhEu.+/WalpYUM!3NqaTmC,G?pugM,h;,J:3(F-*A$1!({l3A33jze",
+"!buEe.z2M*$OW;1/55]WE$%ZgHFk5(zU/eED!zqpG2VJHu9HG@.%NkvW@7y//F9qzFDVTf{yUm/Omp!q?O-b?D,p9+.e{*7q@,;]~R/-9~9A*5Aeuy%z]j%2",
+"$FF+gJ)7ATT&G1?CGyHR:kZWDbTb+Ht3b.l$RRbeGvOyHD5Rw5EaFD/tl/$$1AU]ejNuNE{kp%-?W;!$&hC2JaRm/XX5(9C%gq-;-5jE:G4eeJbqDGb-Jgk@",
+"9+WV7-EaRJ3YRTt{bRg@j$nZ4+XyJkWFY~t?E4bOymGW@a]jO!XX,u4n-Yj(3tfHY(1v2@uY7;Cw2vh$.CXb7e?7uWXMNfJunfAb5CA2AH&We&aN.Gaa%Ae]",
+"gD&Rf((G42;mJa$4M)k4NUHD+7.&pD@@junAylN.y?mY&:Ot:XTm$gkvbZEV$Nu;Ue7RHn.H2bCy%Hp7y9OaD3h3T{N:2p$wOatT5Og4U{X(n2/%V~lt@?R+",
+"v@{v{f:GzE-y)kpk]3g+UY:MT&*4zbgUX?].b&4tqOVZ2XGT~+V;VXG5,(efwnTXOy@,*VO-y-A!&vJH2)ZFZ~X%4v23OU9gnY!lEhG{~?R7C,G;wN1+bu(:",
+"z.9CuRzU~+C3,Xw4&-::DnZ&]$,9yaY(CY-+YuRb,Vp*j.M&ZXwXun;Xj{$t$(O;Z7wW!:RTDz&HjZX,*p@!yMy:u%e51A/)9fy?pYW7lCtOA7:Zft4%jmJ&",
+"Mw*]&]~U4O3M33:%7:,Eg]Okgvz2z9gWZqbW&*lRT],y;z!WqF1-z+Zz;41h;;J)/w3/4/;g]*-E!(bbpR*;%O+e.U@zT(3VwE3ZmThkUk..:UTkygvbnV?-",
+"%YV@CGvp$HlZD2vRbw4zARelq%Y9z2WCNM;A&X/n7V{ynv%gFy2F+qNHnaE{G&GDZwt~njyqMDXwT)T4U5RGg4]]H7ae**(!27hebGD-p;E&XC@&7YfZz~Rq",
+",V@5?w-fn-:9{FO&O$hGOOgO5]Mv;J*3qg2!y:)h4Xtup]DUXk]Fa{YTE$%Z,le&F9YwOCb{)2*@/ya]4hfZqp&qUT;]bpuHh3Z?Zzvh$X7,zDYDg.q~HqAg",
+"O-t94k7NmmlF2O@v.])YMVb$*1ap,)p]DDEFYhVt4kDqAq-UN/$3UE@aa;v9Hb5Flmp7?jUv:w~].:k%(RZ$pHn%pGHju1Fk{;H&&euE$DTGh73qh4)Y./EE",
+")]+uqF52vVm2vhzF2ZeW@?$b(Z*~!F!ua5,*h)h$&gYyeb9VNVEe1wH~h!wyVMXE]FVenhnAw]eJ1eqZmg.p7+VWa7Fut-k/)YJ]Y:!+%q49qb*kTGC&wVkh",
+"71-C2wH33Y7{a&7ZFC*)Z3WU{!ul/ZH].4HkNy+man1MTqUFen3z+?U;qMqw,)JwgU:J(XXY.h){ty&W(zn9t$7g5qv!y1?,Ezy9&9OaJmUbpW{@l*tNgW1q",
+"hl(G;G1mnMmjgw):&-w~]guEe53?:W2?TUpWHA7D5!N~$zb~2uaU(tgfw.:l:p5zw55~gX?&kN:H7Xw]$U4zggqf9h,{b&aVH5zV$@Tg:Xu(Z!g:Ymb&%*la",
+"tnE+qzD2v9RuWW*:hYv],GDTu4gT2C@9k?%54Dgpgum!e*lYA5;y:EWzt3Vgl.R,;zVa4hvFjO%&tO)g.;v9(m.DZ19-uV+N4V3,zzkF+22Twb7RAf@Cmm*Z",
+"pU*G*k1n]7&jy@*3-DD!ap&~bknvqOAamkR:t]9f(7T)T7yNvp*y&?;WFz%y+HyW(5M&;]5pXwAVp;9y!m-azj2m%y~a/mmVm~WpN1:;zFZU)MYVgeJyt4Gu",
+"XH&h7t~!&{gvDW@gl,1;:ntpC.qaj9hweD?u5wp$5{b4y-::mXt.71*yWbh)R1M+t%@E4+@,3g1h7+nu&h3YVufTyAW.hYawnp3X3;${.Aj.v+DG-X&pwJyk",
+"l5;7.2,EJOH;eNEj2CtEEYXuhMaE/$@*)%G!{9&;N9!Av-9N2]:.:4a/]Gq;$J7k:Xw:v&akVGjJ(]n%E~ha{&1v5GY@Xfgg:M]Yp?Z(qJ)4~y2$2u&k%u,g",
+"5ON;yjRJH/4Vby1z/b*uUWl9b,m-$E*~4$ON?$wbt;hlwbU4:jCC,!k@{/ah*FgRw/2aa4NVZmAvb{HWh7j!5+Z,5be.EMEzyyWJYvTW+&/4F+@&G4N!!2J;",
+"R%F/e$Z~*4YvFXG;~OqJqTN{17m~!)yak~yl;/u)@HZO&v(O,]C:1ZC:!j*f)7DV{nqHbl?X(E@l]7qFX-3?5AgnhH%t.@.9@+lWm2FFaM;7l;AZ!zhf5n&4",
+",WZ-;n9XVnh/?2Jz,kZ!Cnv*&]R*&aVC5Amg&D?+pVHhyVzzM%TT2VlgO)Xj+bC~y*VAy!Fzpy%ytCN*@fFFl$v7p?{mA~y2C?ly.O9Dbz2k~OEG%uWjY(T:",
+"ugt@zw()m1{9mG~;E/EV-GJwUWfGDEwkWzX/FXFk.nt)@2,y,h{Hm9DWplYqq{;WM?lT72CaO39z%,-Fj?pJ?U:yzvX2R,E5:m+!l:9O2Dv+/@~F$+Zv.qam",
+"YzYA/hW+,5mq);9njkkVkbT4HnkYztw~gta)nG,gmqGyn41eqDbH7m(&WzN59&&kR{klgynF!zAD{h3/j:T!$;Dftv/l+/RUJ!*T:z3GJM5k!*M:e{e3gDwE",
+"&bVCD7A!{RV2CFh:t]:p.%?mZ5{uyYjDmjWCO5$@2zk*Z9aXF.~-b*/z,1@zuO@-95Rf)f{wyA(ue/JDY?@lkpA,{!2]GzTC&~yng($7mWk$Z,wJ(*1?X{Nb",
+".ta;HUGC$7//vpX2.z~JVN{Agqe)n/g7a7{gnEM7mG3:+zu$.hnGAZ(fF;XF5n7A.,4Op-b7vOb*R/t]/2!bY)jtUg]*e!$CaH;&:Jjgw~z&yW/~j/bFN!Ny",
+"j~?95AaZH*%q;va@qnpT,RC;MRft5ja$&9Eb~Yvl?V,1TCG:~aHNY+bnzuqYTeOl$Z;k%W247NNApl3,7~?M?-npqM&g,nGOTDGl,R+9GY,O3q)aCmX+RHyC",
+"?qN7?Zu5eha7$en/J:a*j]&Hlu{5T$4)ZquJuY@hqUH%!*O,Z,;,jm(GtEzMgMG5hm)fOE5z{kD]%h+GVDXY!U);(e-DJ;$G*YE5Mm,9@UFeT4J7(2H&D@?.",
+"+v2UA/lgJHfk7a4)Zaj3(2!*:DAM])hMWTyf+RVat~9;ZMZ@$~2FO;;UqOO?CT9teu!].%OjAmf4.Z{uz;JykCt(-!Ff?7JeE:N9jW%F9:t)zn(~AE?*Amb,",
+"ywq54%t!JXh!ARA(+Ztw,Fn(?zh:$3Vf7~wb:5EfD%U@:32&,u{%.NRN({*9@eR(kH7tRN;DbqHq1C{mWzb&V-A)a-1(:vO(1JOEaW42Ye;.bbfukyv,A52%",
+"agZ@f7JT]1weZej5~]O,+GplkwpWDp)&X5]1%%n?$n(!bjR333H,wZ4$*?p%U7D&w:Xk2wW~F+yb!G@a-2NXwu$/G9ON%JpOfFt)]?1jz%Z2lN(ypRfh1ZTO",
+"V-afF*qu:X&-(]5znv5e3/*,ymU5~HTw(Z5f2GvWj?!%]uWaAY5*!Dlw3tHuy/9RZf1UN5~hO~vO(h.W3~p.whvw.2%)tF+a5U97:yF)uNZ2JWk!NR&);fk1",
+"TT$GVp,agA5Nv9RYa$$HqT(wg@W**$vw%ymh~?;@J]9&M]%lw-+DgD-9Ypu/*!*a2.M?9A!*,9AaMWNf;7~z(F.vAmA)C~-gq%;)Y{eCv1z$5bRfGHpT@$D/",
+"jD(*eGgz4Ag((q@j17&5pe({p7YDtF&jvV]:u5e&HaX4$Z-YEC*nW,*uW(Vu:Z)!+w3*Et**maY{E~p?vbbvTm7T4~eTZ:w)2H3z(OtyJeng1jHm;25g24!&",
+"F~.jn$!nHJ-2&+pgAhb2D,f2@NUbmqMYC*a*RZ:eb7gh%wW.f+4zH~H3]w:pAp5tT7zGuRfjW3%j57HUp1azGtwJCV,-f-UMM4,;7]z!f94Y$]Y.fkXhWMO)",
+"vtv1VRgzVe5A4ZNyXjH&2UU&aqJ/3::4$-/9b{{,.k(YCf@y3h4N2Dg;%gWFTTRa/7hJ/ka5bZN!]JC-F$gHXEb~@teeY7yA(%Du/GX]bgXZa2NeATV*pUwp",
+"nU59:l73MmnDJRDGYvpbW&9F%eC1(JGzuY,N?Jk]flC$](;G$;V(gu?jEv)aea3he2.j,A$/]2z9znpv2RYVRu(.p(.vYAGtw{fO,EH,9yh9u/{3ayEA{N],",
+"R?TbNb3g*4,*@MAOEuHZ:aY%hO(alujYWjmymRb{t*3XF$*kMG+zNM.*NJ~4?%;mV23JEC5DMl&2A1{@Gt+?M7Ou,XF&eEUz+]q]AOeTgAMt;T(,pV{{J$TN",
+",TnG{@$N+O/A4g.$1*Y~~$zZ,O~tmR]yqJADVG);W/-H9hF]OED@AtwleD(n$mF1M/b{b@Y{@:lv$RuweR?,@&&5UG;E9h.2y,(W,yhETVDlXu!!C:Ua{qYR",
+"HfUt1%h)VOqwuy,D/Df1CCE&(9$%R!pYWw+$a)3{j$heyukaw%@5N!T:]@(,leeC;M*h5~F;h?FqqG]WeFz5*Na{HuW$+z;+yT4{g5Gg(4Jf(4M9!?{%V%ej",
+"!wT3;uwA~y)E1.VugYhpUvmq%$ma)VgVU+YO:{R4~3Rg%m,Xl?+%{w/lwj?,tp3p/GqA(~C*CapYw~.l{kM/)-q*3*:qnF{ay2R&g%p)CWgh/ACl+3WzZCYz",
+"Ztm-f*(X+l@FAOwG.F,bnzykqj29ZwuCJ$.flVljTwg,$OC)!19yq5AFTvbJZzgnu/J{F1yCZk4v-Cg%3!+/wW?jUk,gMG)UVjh2f+9F/MNezNVMv:hh,@Dv",
+"a(-Jy2)Ff/jM@JY;A4eh-t1lX,.-%qz/7JOpwVwepl(kk*(&5GJNgAHJD/m%gTyuMm/TTm1M%wql/u:@y(F&7+/!qw(V%p(uz3p!p)TO(Wh7V7)(!*.!FOE3",
+"(~FJ!kYV.t/2?FAty,;h!@3wF{e3h-~Tw{~/HaqMO:zat)7ul2g,vt-q)N-fN:b-@,he{V&{,D3+MkR-W43pRf;Rt7!$?-HXY&-2jDOX,J5{C3RXX4A+7a7;",
+"Uh:Ug:m3C@%Y&(zW{l7:*{9ny]?F9gJh2bH%m~G;.p)Zm.X@OGm.z(OJ4wEy$azt4Tn9A@(,GyCFF@3jFn$H:V9R;4eanECOnzR9l,3REh)$D3;M:$l:GbpG",
+"kDOE7NjzkE!2Z@EENG35J?nT1*(uaC$U/G7nCyv-wG,7?(HnaX${l$q@gt,]]WuVv$!t7J.ZH*)h()zXJ115+4.CZ+VRb{+)2@+7p]D*WNVWbqVu2X$5v*mz",
+"*b,Tmb%Xb&n-hl.nVku3aHeAF],3;{$t*ZWH2Ej(Hhfe:fV]lOFvCRVawTw@Hnk&H/jV%TO!tp1bjpe-HC(m/tOlN)kG!4pW){])l2zya(DNzqNC/]9YZ;;j",
+"Duqmbgzb]m/(VWGD&!AVCJ!bM%j?zA5+wqlR,@y/YOYX/NY]mDvO$N1F2;Z-jzRkzevYN]3Tj/%3eeG&z.wF2R,OYnWnJpfMWu{Nz-py29-]g;ww:Umk*G!N",
+"**M-DzOY+~uCVENDJU~h.k2@v3neOZy55nFHu*FZ*23HJUw@nRHHyDFypVG9&R7%Zbt{y5qOW(+;!b!!;3NAeAV1)Vgbu4;!kme4Uwkw&Hwk&(7+5(Me1%mh",
+"apC~H?aD]Z;l1AuaRTR:@-DT;*E(R:C]V!Y5@uuqVeyHv~{Y3ez7!O$4;;NGnyJ4eZG!**f),!n(2?Ybn57$Uqe.%l%H~jTGqu74GW*?CuWGqbXg1FJa+:/2",
+"Y/]FvY!mZ9(?797tl?Fl/C59HGmH?a+$3%Rm?@+CfaAmZD/$V{YM*:RJhuG/O$lEl(C;n;~9ke~j.%~/nm.yEOMJWZfw47Oa~%HuyuH3AzU.pbE{RZ$ae++9",
+"U1VT:@XRew$GzVD7z1AUR1vX{zjZHObXR*a!tRHX;f!{(gU(11(GFAp7*&D{vW*5gF7C9+TW2kNN3eT.lNmpDZHT+*OYnq{,.GEWTAh%RVWT22F/f{+~2/zg",
+"1hpw?,ZV5&Vj;H%DDY;w?kZZb,9wW*Rv+k+1C.AYNj!ktt,wEChVwX-ak:-Dn!fTfkg]k5&Yh;uH%Fwvk3qjn~XE3hkj)kfbX:u+{jqq2!mm52J$GjaFun7,",
+"VA!$f~TWhM3y{wh+]yD13&/feajCVZag%A9(t]GW2J4b9{U5OMAqRM!TqOww,+5)W*{O9)M3w74yATN1lht]gDTA!3zZkz1m%FXMY3MD)VT;/%p3WDhCluTY",
+"Rm-X!1jn/F,2M,Oz9J-4!C%N5/?UNY?kwEzGv~,N{5CZtGFYpXy-FRJn/%,&n&hh4WY.t{Z*E9?NC%(MC!W:9g@DFYz1JO!b.7@enET,ghO:RThyJ59q~,FO",
+"!Zh3-?AqR:we/RN{a:+TTj4X5FCHjG;TYbJh{lzUvt/wz!?15z%uwwXkGk7Ht7up9laFG&~H;A@5f~FuEJX(5,XW7ytXR~gya]:keEk7!$en,G,$4?2fT%tD",
+"pEq5A/?ta5jRO!m2G35(b4~p79q3jDO(U{q(X]{]MGRZ3.Xz/4h~(O:j,:fv12Y(2Yh-v5YZ14C1D5JM$O{nv@2lwWzhCYXHqWlHbhAT1h57Z,)*;Of%W.Gk",
+"RUUf+wf$:)7mphWu:5pUbw2,jVt7u:H!%!D~(V!!OG@f9$f*Yp,%FqYAv$@Xjjy]q17HG*)t-:?tm]+;52)1mOObF)gGwN?$DCbh%F*1v(b1uC]J2TYqYv/9",
+"qRT*Tn!eRM7Hpq!X:yfv3q,v1JlhH5l&TC~9Nbt+*h~~AAwqb5){5:akGw1y+T77EwaFj,YNObkgVXzV.,e.mn)H~.F$Nb]!O5?ma;!X2g{zT9ybJ+UaMEJ~",
+"1m*HEt*,UGtftuahjza!FXEkzX5?(e1+2mHuH,*e:+C,ynk]vbw&?NT+~VfzXk3nRa3+!V475]%2e~v$1V]u?/M]eavyRHUvpn()M+qa2Rpzh:9lY:G(?F.y",
+"neYCCq%9+hj-+Y~%?)XwYtV(){ReOT%bngqflF%,C]jY]DO-nu*5nDzO.OEFU2ayZ{G+Zf$e-+h5n@4X{)q;HD9/VfY2DAg1hJ~Y$NDgOp-(pphZN%94DvTv",
+"Mv7XJ]bY?42ZAJHpZ,h3fhOHCG/EOAGMpeVOagk{?aCZUwFyM~TF]M+k{!-M5u$CvEtl,7MXW.wvVw!Wn7(9//Gt%jfv.%MGmfnD(VZ,@E/9CTGa:!Ofp2UO",
+"mpt,/m5$ETOTC,(;b~Rf*&5,FgzW7N2:vJXDpt:b*v:mf*C?/uH5,j/RA:MX4Upy3CWaR{NNVT5pa9Vy&4pytN%YevT*wpR;4tC:tT:!hM:Tl9C:1$e9ROM~",
+"@?-+aM2(+]eJYnfJG:O!%TF/b,D{*tuUkw9q*Y(4F{-J!11)+5(kH5jM.WJ{]zfA{+Z$3@:*+NqX]Cp:~u?J24nz,35.Wq$DC-D57v.{Rp7Xq?MDuq.;5Z]$",
+"(OJ)EN])17.@9W%CE@UF.qw/CTvJA]GElaXYy-m!tH5k2-bq(,*@+$UAqFJmJFM:5VggDuq51;zlgNCJC1Yj*y47-jA1D7yn9GG(1k2~-:,w@v.4Zu-Gnljz",
+"9DybuE-e7U%w,%wq-w.hwjz(fjN!C~V+?UZ%(3Ca~%2CH]{CJH-b.CqY1bVl)/eg(.e!2Z9Z!z4Uu&mX/;U?na2Z!.a*mM1TVlO;21YA.pn@5AH*)eFZ@pg7",
+"Jb4Xt+lmvJ$7Z)hpgtj~)]WFg)&4v5tvDFqtl~yz,-*E,tR79Fn1;YmH$?N9G)Y*lwe!!e%Uh9W?O~NuuT.f,mzAZ*:nnwC2?Xawh1+V@*wz:jA~N+lZqCOH",
+"nUWY%+JAN,@5bbn{2H.+FfZ:nw.Zq2~$)/m@2EM,,gmfb!4wDH:vC5FfX{tUt*hj)*(@&phkFRXj3qJ/TYJJGE?W~*4$qVe/lJ,$C.bXGp5l&Y?qnVOnm~ZG",
+"zfmny@&2//fa.C*bgYDp/{G(3UHe.a?.hhjXkj9ugEYf,f&%/WN7T!fbHRZ7~mbHpHnZ!pYA+GaW5nY3;lVzn/$)qAT+hE;]9Ul~;;O.zVhua2ej!-UtJNn@",
+";9R~j]$A!Rz,A,?C%1v]teYem!5vUw,NUYU)zhRe.UZ+v-&].kVRX?Uw$vkvGDO$&3aj~Cq:jE27wDnWUvRe2qRWeXA]V1/JCkb?$]/T3Jp~a!O@2!h,%TGN",
+"CpXZ$pfnAm{qqkv{Mn~3ehlN,Az]qFDf%WbfR?;)R?nz5vu@)Yq2UJ2,uv*zHg@em?4CC!j5(eX9wUV7Nlel4MCh;E95@&2NTFMlU(uzhgA{?Cq.epG@D$nu",
+"XHa;gHw+,C]]Z5u42tkF~2DaT5vq.!TDY9?@wMZMJ*?vm//V3VWnY,2!wyF;)(*!4JWh((p~J+AZ)v{(~+NV,U&{umC::%Umf:+&Tn.jMe~&@ZM?Gku2Y5Xq",
+"Tq4-J2!Dl-M;W17?p3Xz:g%wHJR3(hq.3X(jH/]7F7.tfT]H$)ft(Dz.+RvJy.%qjO&:DAp@VF1q$O5g?g]vY2N2Wj9ZGulkRAFDUfwT$p;D4W!!R~;+t&/-",
+"-?-9n3T4NT$?hTFu3.&9Jbkw,UwHDWzJfAye1p(JbU1{b,].;F14&*n5pm.X]{24EA*%4+$T?ha9Ny,fTap2fbM~m5l;9+&&GUk$.y%?X;Mf9+y{C/7k&.CN",
+"T/@g.NH5DJR]+F/!GM9y1zVM~2?n.~?Z-(]WN$T7t,kRD)4?lgH@wFMgzTz2tF@5wX,Cu;O2-3Z*&%C)k:9mv?Z3b-yE&+tJ-w;V7J@-b-bf/.@kW;Jtl{Wm",
+"pn~A2H,m](@1vNH1XeqRvF{3zvHw{{j9Tn)u/.{49FlqF+Y@ZgktXTl1W*kT+a,t4v%Dbaj)wMRvvmyhXX+HCtF1GFw$lF/XH$*9]b.WVew%-afm2uRR1(3k",
+")Th,ZOJJXm2y*~!,n?e+~H,u2HEpt~l7gnEUORD]n+*9.-h$f)2~NkWGqH%.f+,Nt?&lyaA!GZgfaumTGEV2]?gnON&NYt/(,MM%M+~Y~-(lbjfZRR1OW3Ok",
+";VX-XhWpJa%3Un@zZJDml%Y4Ep47epHZ*l?5YAHfuf/2R2MnVHuyTaqzq*D~JH-1+hV(Hah)Vq+%ekz~OCbekVmWqR;th+j~qC3A3v3:y(/jf;j!m$pz+vl@",
+"Y:DbJRvFkJOvOpv7{HybDpO?~V{pHJJ%q{&uq-*O]g;Z%MM2eVg1-hWtjfa3a%{3(E];q~aTX7Ot~U*AhC)$zNEEFTn&@.m3~,U*T4R&.-F,2gEZ%y~**l{?",
+"Fb]k3$&2:u!lN&,+@)?p(u!M]HVg!Z@OznE]{/$y9/z,4qGU$R-{(G1eu{X*yz:2ga5?3(VX-:ZkOM2.*-OWAq;G41pv3l/GhY!z(9+&@**V2?nb!:;f7*/*",
+"*N;gbM{:%ZF-e7v-)XtG,gjMCTOJ??ZfMXf,2&b,W]-t.7fpY1YW.(2)q-hFXwCF4ZWyp4j.ab/Cb9JZv@.,gEzlk);?JkXeEw$g@AaHt7l4MC-~Mp]gF:bh",
+"H%w)@3.4bNm(ayv;1G!XEzk;@nzHqn17*$@4hhXNOhMC/m!15bj&]Hk*m,135DpRC,l*4]a;WX4vA4&3k$qAOap*XgMD:T(nWaV,9UHFa-a,l%Y9]F~jhpY:",
+"5t9%pg7km(hfq*@Ue7hquW4qDnj];;uf3Cw2Y4wtzkTD]~u.l%Wvqfqnzb1Y9RhkVFU(3a!.w&91.J5Ok!HMuHmYZVYa,ZA4uWCj/C7Gm,Zpj2Ah;@Fn&U9X",
+"AvbkpR7&z?/%!44*/E%5(4w1-U5&~A.A/MGHq,~?$X:f+NlYOZmhe:*E5*ZEp,Fq)q$3Cv~H*Jaj&AU/k7Tj53g?z),WhfT%./,71t-MZ7,~@)&hl:jZCg-M",
+"uygfRHj3~5JY3hXwM*v)NY;YNYjet~~glJU$/71g$geM/.N1{+3&FEv2?4ahyyj5CqA&!hZ4m]q-gF2a!we/@jp)a.vb)-5)tkueNw&)p;tuh.Y%Gw)9H+:&",
+"N-:EXh+Wbea(?G;lpnklZjR{&VgAE;?vetD$.Rz-yAynA{4j?YZpDeJymyfZ-H$%T-+H75u45e);aVVf/lNeUfej9)*{@pEEu@N4b)%@4h{k*$$zaz$Zn)N7",
+"t54Z,a4f4jv{NZ&vXWh(yf,,Muubbn)U)qRF]UG9:mzmvf+]eMwlXm$mJCZpMbmj&,M&AEn@-$p{v,~OA@9hN3aau-;R/@)C4Y.NVnD{nF*png,nU(aMXv]Y",
+"1R{nGaR]Mu5t.fXJ,3(zlMf{lt(Dl@bp%3yaqjHE{)Gl+zTzH9l$?VNqCuRYjZ+&9D11ap7!mJakzy;jFNu4WY5RYMy/OJ~am+/wZl/Fa,awGY~3A?HtzO;X",
+"NX{yAJ;NuDDbOfR/CZZaJqbb;%H)7R1q2/uYz{&Dn)-))M$Gb%e*&q!yFqfj+uw9g~~72&2;UlAw-Jp)-94AC;3E-((uD(n.?UwjnZezYF,4F!ZZ?ZCk:tYY",
+"E/g3!?($%eR{7f,2DkFXm!apD5F]AU:Zuzbe.1RU:N{R:MaDFt-2y:*A;jF@e*5A7:]uGyVqa/w%He/4Vuhk:pw{u;g]uVNXym*V:ab?/Dj4JGFN7??~TE%j",
+"M:tab$gYnH99*Fhe+?-wp~fhXmJbY+N2+Df&9%YfC+zmTUO9,zH4&5A+Fz%5ma].$+9M.paE9VMAqaOWD2lVpwwG5lGOG]G(h1bupEHh.OD+akEA%1g&f@.z",
+"O+A(NH?byp;AtRZN%1m%V,,A:5)?$9Ak(k;@@v?z!uuH{nyOnWp~VhmlE9?zqlJ3npTZH:m7&uu)We!Y,Y.?NwJu*ME7wgCJDfz5U9p1]F4O1yY&n$G?W(?1",
+"Z$pu&7-GfN~Fu/EW&W!OfmzJn2+(zfl,m;/Ez.DnqbM*vn42Z7E]-UhbetelzAy%GT]M3:w5Mk!k%J*{z:%)u*C:%zb/GYT&,/kG(?e*u~mU9NjzGlHm*y$A",
+"4&huCfY7/7UtD*TFYzkTA]+@a7):?;,1kAO%%w2eC/l&/$M~aCG*Z*.&FWA;Xvvetg]ZVb(N.Zv&(&t;f3,!AaNX:w?]Gw]kh{5qUtyFj%:%ne@:Xz7W)z!v",
+"b7;ga@:Hl)R%/MVTG:/&2*yy]2OpRW*tg5mg9?tO+awC);1,vvk)*~m2Hp:lvualXp@hp21).3-DHuq*@C]]4FaHt1T(/g+:.$9Agy{Jb2WN+4eakbJa,1O2",
+"G+VhFg!MhuenhYJCTD]XClz(Mk;q3Et;Z:Um3Dt/{y42ale4)fHb%uMje3$(;7M5y@XweVbhjh]:9k%*77jOk{5MbMt5Hw9WWJ2yu,F~+/fH4Z&HWb?wNql)",
+"NJ*%:!hlqhl-YMwTlCE]GZ?nTyu/G%&yY5W~1GXAma;1UjVV~X(!p~.542y$$/?*M@21uN%]C:pmql{Hn?M)v(4FX~1!3TaYJ(:t7U{;XqT%4NyXV+H3]t.:",
+"&mT!$flF$k~-RR*t(Ew;&UMT;Fq2XOwA!vbR)(:~?tU13;-{tp{kGFYV?(Nm2.D%]a.DfDn.fpZ&y{%]gEn@7bMw)aM7VbJ995kEn/ZUa-~ma-%N~OtWyXAa",
+"m.G7C)(!.{e7vvg$a,CC&pM5!/;T3zlq7ZW!:~avy:1-+@U-fm~WfFuN~13MF,Z&%z%G2pOjO;5YHqUG5l59ngyg%Em*qWOv&!Wf{4AYDhM3:VT]:C~EkNU-",
+"-,Y/a~-(+Wp,*C.:;m3GH.-!pJ7g]fb:X*@)!h~jufnn9jq&+Yej]3EwYw4JgkyOA+T)3(CjfHWj9Rf2Tp9jpXZt1qhv?u?%*/{W-JM)mMj2e55$Z.?T2W9E",
+"(5R4%k7ug9:Dvq]yh~zn1alM3J?5279kp3q*hZ,2EZAV&w&Elhb];f&RAphehR&C1V~9fU:vH(JzblHh-lGq$fgk)7t*q)X3*-%hO?h9E~Z+wM$g9vY?qAh5",
+";wh]F)wh9]vl*jCf1AhmTw*M]ykR94(Y$5/hb+nE2.!(&&p~M,,p/{p1/&C1hk(E,/&$F$:?)AlwU3R-Zkj+XT$EeUt+YpCmvt/Mn-M7Zj&EW*DbubV3:+/H",
+"f/JMD,YO9f!l(f/.&]{JC5!2V@$Fg~7@k:A.&/]DH&D!MX]NXUuRF{m]V@W$)1hA{@?!a$9:D~V)D,GE]1J&,:FgTCY:fqkbp+,DJU:$2UDNhVluu4%?;;)C",
+"RlE45zz9W3vY-Jg]tzpVM,U9H,A!]*kD%F.O+%(u!&TE)HNE(MWelHVT]4YZNm$TUvZ4g)9OT{-be:YWODmXECz]-Cl{(Y*NvV352NZ.9Omq%N25,E5NNDt-",
+"p+p&aUzF4b4{ayje3Ub,R@l1mj?OtJUAjyb2G-751mGtH%y;af-:p,q$C?@kXb~43Z]v-U2qOFF%+M(+M2]l~l-qwy2&p13:y]hk-?,CW-XfC4R+7T3$jv5O",
+"T{m&2*yfzMWHl:+n/Eg~J&gT(+/pZ.wh$jU]yEH9C3{Ef1$n!nvz9&RgY{fG2;$@n~9%RkAz$F~:ZJ%tAjHE.&:$y;A(U34jkEWn@m3U)u7/Cf!Jb!VZ)3.7",
+"-:@:/mev~(3Y?1a*-3.p??WwNC,ea!/j-3vR@Uf,YVAywTJ2)A]MjV2Am%.%-%?92z@&-NDvTq-llZ2D*1wN:UM%)/FH2aD3R/aegvaT?WF9yRMN?Dm?RYz%",
+"YVR+](Hf{&GR)gnlff,jgJlh-bpnA]h(59.FJ%Dwj3OY~;gY&$7CmGDv9h,VGkz(tJa&,YC)aDtaz?/j]Y(~JlN$XM{1m7b1{;f%.HNDNGD:pu2ub/zl4n1R",
+"n+NV+JO2/wNnpm9e4y-Dbn%{q3btblN@pZv+weWA+1zA%.vZ)zyq*Em9Opp]b*$k*D-q3(+T*HZ2,zGt1z-p?:&+CJmk@fVN7N7J]F!Aq7UN*TfNCmMDwCUq",
+"v/lE-)$T7RYUCea*4A5vkAG9g(Ha$4v!vRA?5qTamg(ZD1h]WZ&vzn3NujbC~wgjgzfV+(+/g7%ak*9.1V&!V9OWJq!DUy2hyCO%hMvDYkf4MCZUh!mFXu!n",
+"A$tq1Nm.j+.gwj%pW~)2T3uj2U91?w,&.F9a@]1?Oj$CJv2Cv!{*?e(AMuwYY{;1Y(RD!&gvD$apM2:7Y7yeJ~bEvF?m7wY9W1:1H$A?b!N1-qX)~jy1WVyf",
+"wt/XzOlE.VqFFnCmu.wA/G?H?T:)@:G9.X2Unnj2MA*,1$A-{tmn/JeFybZq:5z$,FG-{bqAM2w&hJT;!a{hC9/)k;yZ99,ueh4n5qhF5(ynfgn-R~1%Oa;@",
+"Dp2kXu1(w4JO]Tj%bZX(RVmXfJ&Yl;OHuX/@{]kW5.gMOT@?VXn,4WYTq$fUtvmh4,%R@Ta)~tGf-b%j{{p5&C*wXDb2YZ1FDH,7Z!]n!2w93Rfgb15~4+*R",
+":M)G]CmjR@{2g/aM~Vbh5%R!WpWqC~3yV1T2wV-Yq:2fkXMt)Aw)?$.wpjz:7ne9RYy!)V!-NgWgRA1!!3Ap5ua9UfAFbj(N*M~ygh(l-e7&afCAFzV5${2T",
+"9jX,4~.f+uq,y3*-;CAFNl+fNn;F+vz3,a.;9bTHDaOO$bD,p5Zqzmm:H42VkqWFEm]GZbM;F5G-WW-TERTmE:Y5b.*?$7EZu@R?J&qlM5.Nu2-]lD(X-UX)",
+"A4EJlp$;3Tq!eRU%yR43U?5zCny7+/w?(J,+f5~f;Rhb7Ut;1EfM3VGFyykN7$15w:4a9qtb3MCbj{OERD,z%k+j/U@hlVYtNw2U-MZ]ZAM,uv{&ZyH7t;pD",
+"uEnU?9Y~-:AR1%WF$@.GzT{!Z2)*HNAVw9H:zE3b(+5g%ze3ORG{pYD1!!y1$mqWm1ffAVzwlt5X1jzDuDkwDpkeVw45lN%gbYYg-{CvF;T@k/44;vDCpTC(",
+"M%)NF$-p7:-qMZ~-F(zvUTqZmbMZ!A9@REp,*uw??]avX~.vuXWR1FUqNEFaAmYJDC&M*O$;15f9z:Uy+hMnNpfJyeh~%D]F&l+1q*E.VZY+:Rpy3.eDT2kH",
+"@JD2]b1XVyVnHwal.jqYwvpa(CV%vF7e*eA!%GhRWCRYwJW%j!5!EF]vU~JNXn+~wyzYzN&:*:vGJpw%bGFf%W~n-q]42tW{yOZ,.!W3YRy,zEazmjFF;nDX",
+"D~ag;eGzw]2.&5-UM1DuqkWXf~!!zNjE,?Ap1Ea3pzEy]F54qM!4Z(!jj(G?W1AUJ]h4OW::4)2:*~V)AeFWn:3R$EZ+/!?OMj;25-t,A{teC3vNYhJM7FgN",
+")$*vtFej(lV]uz(392),-NmM{gXD4emC9URM)]A?fAkp$GXFmuEw]WJN2paG.:kp@kj(/Y~@ZpN))!{MHa2)Wj5lOVD2;5wY*N?*Dt{W-*jCwMgZWT){aDvy",
+"/-2TDR%z$f:/W,:A+zk{A]9W1F@/lNp*AG4T{!JZWFGTn:A7fW*F]na]]khUyXl{+Z+uhevGzh~-/DeWWz*]@*/uFJ@4V~2/+hV,$AZewu{H2hZ(vD!App${",
+"Zbpth32mDT;OV2Y,]Dp4;X5f:!gFhE(5$YG9XuHX$bpFMU12J:.-UJm:9m.:1hDj.g.F5?@?b9+5-$/DbJXOmXpUmfW/%(.hhT{;k,23j?3)OTaJ?{9,$u5N",
+"1%hDFfJu*XfRe,U?Y9{u(lWm3nH*1u7-GXN-t2.X1e*GmUg)JuG!h.*3k7Yz:*vH$g9TwZb&an*(y?X{GjH3ak&z:)2*,7N5a{fWH,4/+z@l2&fElH-zGGA&",
+"%@7-/C;;fFhVVDwhv17X/eAvEa,&1;]O.*DW-eHAUGZRj*zlMD&q+Awb3WV4~e?mGaAwz5pm:lmDNwAa3@-@9JE!.ngEEaTOJJwO%qN525l,m7fYj9V@3m+Z",
+"bCGYF~vY~N&$-TU(/j.@R!?Dy4W57H{jvMH+ZqY*Xkt*eJ&;FFF(FhNyJv;yvz1F.)M?;/UUuj21eO{ZZVyTb(.gzgU+(hZfzO&+%k!%Tf*A9A3q/,V(w/31",
+"mG4/%5G!aDAO;!5f@uhU]9~-74GvHtF@mk*y5&JN+V!NJa)qW+p:2,9Vf*lVFWk1WZz&natn!{M+z$zNCRw~Tpa!9?~]nTa,zNvN$w5n&%1AvNlM$2JOp$Nu",
+"J$5A!eq/WDpe%]HyC)t7;&Ge*+7NbqJJ{He{qvRR+HuGlg~2/tNAG@M.*kbj@ag2{?Mk$g-$)F@22;pD~.ye!kaVbC&DEZa/mJ!1ZYhRy,7g{4*&(-z4@{qy",
+",.GN9pGj5hz!U29{Nt5)A+faW-&ORy@?23&;@)!Cwuz(ze?mmYj2D*XNVAMe4kYEJu/gwZ7~1l!GVnyE&41&FWDmERw/ElHt,uTFD1(C7$,G;hE]vEn$$]qj",
+"3y{Jw9N)GCk:C-+:$pWZMfzA2!&*z.?EWE;:.pX%tg7/zA9e%n*vmFV;/&tm--u~Mzp$jqGy;m)7)fnz.D)w3gF1Z~w$5eT1OHGeG3yGCD$79XjR;%%@Hh,~",
+"zy)-mu1ltf(GNm-GwAMZuJH%GD3YgV((&pJUMg;9e29CuX*-@3R$u/VthN)9y2+2E~/7Nq/Amv/T:)&J(yw.a1RXGDZF?/]gpq)@aATt4R7:Xm]gVqa;U%TD",
+"a-e@TjmRaME/E2,y.wAJ]z3lyX57b;RJDgJNj~~V@+b(yJR+?HTpJO{HJAlDFwWXJl{EZ5w)a?O*R?%u449:1M/fR)mll9V*RMhz{+EN*X34UkHX::JMXmj2",
+"ZO{g*m/3wMt:*Oz-yeY72Tg{)21*!JF(-/(!VauD+Hu]U$Vv]&4awa/pU35H&yYM1?zf7]OW;$u:Rtn]:.jg%1q;Af;7z(.FJ&gY(?y+m52@hnwRvR4T!~Gm",
+"uv{k$wm$U~fpJq+*Tl1X/W%/3fvnY2?Hwh-g%ZUkXh?Ukj(thh5f)p3wmt*YU@kz%@mtA*X~%v.nf?e4/5VDvat4/ye%zU$%bhZTJfy4V]Z9{p,b1],m.TAm",
+"-U4wCw~q.Z*E/*u.?O)bjt23$/J/4:?W2(XVR(!jHA&;Jje4v$-&5pF9zWtp35vXwaA?MvW{/EenAn@fnt1aF%C:CYM(,jN(@F%hfTwz~AaW@$NHvZ32fX1D",
+"lEz.(3w&.k/.1h%(/WwgDO+t*+GGq.k:%E)(a]YU33eY7WvpThaE(5&Z+k{qwCnu?)q9lMA)ne/?uhF@Mphv2H-p1M7j:Gq]AbyT@?A+WA.%,3(:/!(w&m9h",
+"UU--ju2Cz,b,N7j%+)vkX33y1(nRFp&vf/)y)D&U2y{~Zf]$-nhJN*G7FqFNO4AYvl4M]G&:TTlh(!?NtD-]]mHq~3)O2%JW(-WMuDWpWaT&nU-3~k;Ot5)J",
+"VG,qlU:jUwNGJm&M)Mh-A(;?laV-1e]JvWg/%uWZ!kOz&b.Mq-@M$JpV!1.nFN3v?%4;7U:]F4JpGnXnkZbRTbGb9z**4]!(.t%U7kYM%lvyZ3D7U9wTgZ~{",
+"(YDZ%Nv/g$V2/1zOGR3.gWvOaNX*?Jk-nU,~k3zayE-kmht,lR!J)m+XNjRC+pO.Cw~(kND!aZkY,Z949%72Z@YJln5bpwzDEZ)hk3,vJnf.yE/AghOVCH)g",
+"kqztet$@:?D;OuMZ4tq7aXvGq*2;g4~CtC]HNz%:Df,?$F3h)W3+v$?Vlj~jwz2zO${5AXR/vhU-y7lvl5p/g~$(YuRU]*m?F*jyX4+G)u&&EF7X3fb7R@u-",
+"E4jpTN7HYMO7D+-1G3E?)OU.9uRTvW?Wku1.gV~A,&(O+mU3!bvllwONWzMD43k,VFavU/!-RYpWuFT9yTXHmRD@R!@nW53*:W3,2TmeF,AXkntC;5GzwjC4",
+"&wAh:p/CN:N2)+WmU/@U-wY3-]2N%h@5((&Nwb{yw/wXM?*.kuOh!Tw&.X)bjU]MhCAXv,Y/{779jVFZ!/mhgz/TlR:N:t4,&~]9E1VJ@hCOA+De!?ZX?/tG",
+"pg,$fw,fV%;aJ-A9(pRFZOh;fu5R$!uWz&wO9j.7&n-q.Cjw3e9GjD)))?eC2jXY%Rw.$Jph,)VDaU9jMHNuRknFf)Ga/5.H*9qf@Rz$m/pAv]@f2$A1.Ejf",
+"*@t@UD&YgwHW:Wfpu@JqMGCC*DM7wRRZ:$.9GO]1bX;U~G%~fNG?UD;79M115kF?2Mv.(kp{yz)VawO*/~45RWh,UZ~U%WWMERhl]?CV5VAtfl!ze/q(pF?{",
+"-($mC(JpEUa)O+$2e93N&VvgMfwt)*Rvey!m]Wmh9t)ghw/e-E.9(NlDggO(Gm2(q-w]yq!lpJ)qJaX?9@zf-m+MG2-*/bzaOpZ7Dwewm;k-NER.OD1vk?:.",
+"Ye(p.!.uOv49e.@U%4%f5jEX4+!k+17VkkmU+XT1vb::{2]fEOzt9pk(ftTa9TzYR%vTpWu1$-5k!Jv3Weavm9lZ~t(-VOYA,F+Ay,4-FT~7WO292kApYM!p",
+"E!fazW@h/zaUTJlzjDWAJTyAVzD:CE@fjXM/mCnU?N&a1,(Ufv1E9qjqU/h:b.u~ECYOHMeGpw9%haHp,{a,2]DCGwYXXTp(TGgW:AHRnOT:FN*W;GVRg;3,",
+"YGkY)-uW@/?gkv1pV+5aAp*yOF{g+TV~w5G3{j(nCwq@9u)*)u{X$bqb(;!(CZm2yXRJmVNg,y1)kEkkT]YV.g.*~w(G7NFN3AH-e*9))at?:vXD,tRRte)H",
+"HvRu-&Xh]v.-f&jWD(Dl+Vn@k@N*99(JX]VMu(9q)UaJn4e%:q]VnNptzVuCg?9&(WZJ,wfv9R3GZAHG{5CF(kM(z,m-~4%z,a?qjhVAt!C4+2@aCk%ube+l",
+"~kHTURnzuWU7F*X%HC~2/WWWAalY3~,bFF1Z~9a2EaZ!jwhaGTu(AVy9uX]AV-@j.X!3Y9Z!$C+pa+,ERu;G-mMa!UDu{yTGq9GkR.!k*CRF%HD$,Ft~MpA9",
+"fe%n@:%yq:F{XvO5HT1g@TDNHEa@!?g.C(lJ:OvbaWawnY-@g9q+hV~7&@mm,-2-J5ntwMf27El:A%NJ]/(3]q&f93OTH1VmT*VuU~4w&~b,+aJ?E{hj.bWn",
+"Hlfk**X4/@lgCk~G*N5JkkAF/${w3:w-:2ZylV*N1.y!W2b3pCy)?mm~mT{%Y&,XwM7FV)9z@*aFJ9.+GwjJy]3!*Z/43R43uXb;]3+n5HzlaM2&OFNWRa.+",
+"w(tm&t3?CD7;EDJv$1lymq)+G~evb/TTzZJu/eE%MZX]z+]EnO,*HA].UO+!)AMR!$%JFb..mM~MgVw2RCYOTZW$ev.]b&*5k9JWneW*A!3.n*)n,&hJZE%,",
+"Uf34h-vYUb:/-Ov9qUZe9A+G$N@(hmUD?ttZRpF1u4?A-AW]G%$;]qkHFe)lfOnn2)z4{1j2WHguNEb?XbtF.(t$Z{%.&7@j;&z@5nmD5(m.2R?.z4nl,9W~",
+"EMaREhfpN1*HZ]7CkY(/q9tX{%.4TN77;:gOUZRFM5{7NvV*ku5%fV]Dph:z@NhwOTe5.Nl/NaGR.@:{{/ENN/G~%nFvvf$Uq.%7%O~{E,EX,qF3g9a~tz$n",
+"1eEAyl?VF!2Y:wg%Zm@!n7],:m(yVtl/*)%ZZGW1!*,tpn,DJk{%D,XMtO!*7VVp$u-2W1uvUaCazg@.aqywR;ue-kmfqXRHpfl@.pZYZk.a5Mpk)TWNZt$b",
+"NO&&NWVYT$j!f$:C{9wwFX)-435D//2D~7k*h.A5qa9]5g49$/+RJthJnAUVamb.Z]!k:N2gYz4z(4V1n&3uJ$:&+uA{hT:hqffgYvhyNy$?(OOHeH5m//yw",
+"+9W1*+?+7enf4p5D(My&m9Te~%b2Gv$JgT]tJ;,{h:R;!44jX@A/:XvkX3WNWT;54@tAGjmRY]1w)*h+nX,MVYut3Mh+n?]tZ1y.%Uh]pk!kWjG(T!z5RCNh",
+"COj$W%ZZw?2U.ww);yTzZTzyptm).;A)W{FFNN3wvm&l+W]@+OqtJm1hbXM*Tp;ND&3b(&AU5+5O32fA9VG7pX:;2(?hGy$T;9GHvHW!RTD++OH!/U5@m+y:",
+"vOt2$;lgpGJ%)u&R$.7DO4hf{m7JTkTh,%4JvO@,9~W,(9Z2@GhHRubY,(~qEe]ehWENq+eYuqyU@YM&%ZGRhG]3+$Tpb]~uYA/z{zl.jb/nu2DjzuZuX)qR",
+"?{&1u?RW$MHw!:z&mq&!@a&*t41yF3m:zz{:Jz/(q{&W%la7Wv1!@gb]J;J.{Am!/Z,@Ogh,{/EhA%m+jaACH:U):*9j@kvO7za7AM;2]&R7yV?CpqT/nwjH",
+"g1E?an-Jy4vatt!7Tb2h&@O,X!Jaevgn/ne4XD-egn:/%7,!V1Uw~bjX.7vA,XM~kj9nlAN)]gqqNCaZyU1wgt43vf9j9(]t~.47Z@bAMyVTtewDC.?AhW]!",
+"55&1$vCJ3WHD{VR%ulGCnFN2qECb1F)pa)@XvN-5R?D(z3F9Vjm;3p$J2$gtOtWtjA5Ve(AZp!hF%JM@g$bfTZheZ4zeAZeOkDYb9p/vaU;]R/ZY&*!mD({%",
+"ey(;DkCHRF-V/z~jG;q:vhJyCl1@p/a3G2/gk*jw:YZ)E&U-%$J:tl?V)mW)3ZHTlYh1C&qC1)ny42gWpeY@9nk:n(F33~H~Fh%/@MY]%y,t{/]!gD*D&m~n",
+"F/Z&,wAXJe1VAT/794UjM?1$AnNyE.ZwODbwUGDUhYG~1{1$J,:{?)b9~wXJ~)nY1kC?mt-uaME!Y7U];hUy~f;mO?tNC+H/%Fkh9twe~T,(~.$@z7HDtV?%",
+"F{Gm@F))V{*!{Z]vbU+j*!{zTWlWu+pgG%+,a)zbl]NETwOm3XU)Yl+bJC.a)%vMY2aT/k44ARXh2YuagCNv)+w!?5WvwR$+T@$~Hn23;b%uhp)XNmUW5kAj",
+".g%AZN%DR{ZD!2eTf!RT3(Jh:An/Z%5wtYNeFCg)C@JY,3lTVwWqfq&J*Zl@HZbFCF~me2hA5j:1l!RTTHU):&7YlaT,hWlT@MOp-7~ETWYwD-+{;/]-CRzG",
+"23!4%Y?7!1$nFb;GC~VRj{qn)buA-hT$!v:!T@9HfHzOf?DtM1Juz2C9juv5gu{aWln;C*4*1!tt:Ch1Tq,@A)9/JYh5vaAlH.VJDO2ACR!R:Zu.ETfEb5mA",
+"aX.1R;@el2fj~JDvC+kUNHRC/jl%%tG1Wp:aaH:,p9)G!X5h?1$&Rk~N!N7;fV7D7vWGF(E;V-:aJH@Z~lW{/galf;%q5X:U{g{VAJm~tT4XeYOGhW(fV@MD",
+"(HwyW1(j5*l217quUCZpuWb7wXCk5E;MHNAF5Ul{UGwa~w*{,kHkC%]l,9.U~E7?O~G/)*Hf7V!pp@O)]5D{nvHy2%92M?*w?k4O1H%+@t3~)+;)pl*pEJDZ",
+"J]!CTflehlF@5:2$NVFl;{tN(R5nk!4bN.~AngT.79wyl))y7k]R7*A)5X@:lut)/qv1FnX3DZFkpX!Ylb?Rtp@NGWezZHF3VF*Jn3b{(~m7ZbvH-U1b:Gmq",
+"Rj~R9(WYCDV{fu!-fZZ4a@O@)?$44H~4{Al/tfv~;Y$TkhfZap)jWO;W{+7eYmt!{Rp5~Ju-H+p1,?eq]??EDlX!z@&/gp!DnV2HqN{R@&{FhGVq?e,45Wt$",
+")a)*$.jjDyUEXONM?7]va~{3?tU+;(T3.RH&f)p&DqVmZY,1$yC+~+.jfRJA!n9%1A]yg9Mw%+e{1GU34U@Znnu(uC*?;2Y;f5k:-f//)4M&-93Z?g~$72Hj",
+"HU9Tg&+?TmH$71*7tW@{/12GANDt@Hq&;7;l3A%e?]3mjuH/nz11Wg4]X9tzDZnZU2&)(etG,DzeVE9uvkf~V%&g%uTbX7U5TWuF9A$(2?CfA]9j*,*n!J7R",
+":wJWw(-VEMN9{1~mDTTC.H:/O/Z+M)1JA)lpF*?UUnO,t2gy/lE,!WWCGYa{WGq+7?n]GN:DC)!2G$~+]V713T:HTO%;)pzl~?n%h-U*y.H&)(]OA:&hfD2)",
+"nffJ(g%91FFZ--(/vw.9a&.U;!C&u&7eWtt)nOh@wG::CGye,H.%MG-Jm~~%W&eW1Ybe!vwa1apgk2GJ5GY:~Ckl3*,uE:gaC~3U9qnCO?%!7DfHz*5EXER)",
+"+gNW)XZw{J3uwlwyU+N1fjh$Y4mTY~4MDkOhCOg/ZE)5hz)]uJ,%j!:~~~g!+yt,p&2DE:E,X9-~OVbC:(@9t9TUmGj?;2a~O&!V?hD;/1$RNFy%3h!1p3]*",
+"tC+DtmNlA{JzmZCmh9Yp*~bez,E(h?AY,Da:UN&7.5/-;Hlp&AGE{R3qJ{RE-Glp/:JnHV:b!UUyhZE4m~3A51Fku.nDJJ%kbCm4&gw&z5XhOUE9Eu:].Teb",
+"1C3uqU7$!4~%;gJa.?Ou:YY2D&&bykAya-Ha++y;7ue/;WuH(ZCZy7%.?maD)4D3!Jj?vEU-/Xl7-$j7:/3pak5C@)7t;Fv%,C/OY~$eNffm,n!vzk~h3&aM",
+"/2gT??wXO]XeCpp2R!m!C&Yh:p*79Rqw7Y(Yen9,YpChy4bF2!3Mv.hGef%vmjhmMyj&{+a/tF%2jkf]&Ntg1b/FmCX{&@?{F)?he5/+;b;Jj$$-eqj]7pAa",
+"4Am7hy%WzH3]aja7~Y&h$pjCql,@zbRU$u1hm9$H{,R)4E;OW,VmfG/JH+:?wvq,ty4*NO!,FhXYa.Gq&f4j~MDq3E/q4YtJ{TMMwwCv$?j/7{CgM:e;F*?&",
+"Gtg(lMnW!-2hgZvXRYa7?!NVY]j?h]CH5%;mAyj&).H)@+.;Dwhp,J*TTEY)/k;D(qgew57(Mnm(jy*!uY@9gbe-~?D%&TDW7Fab/~2bvk?]uGZf92ND{.Cl",
+"t,z;*@+H$bF2:!3NMM3mX?)F-93*pD/(Gw9bEwkvG{ZwWbEbyag$R4e.5*qgJw3UVmnDUuHYkv).,&AVgJm%mY7Uq:l3yJNvma7*wq+X&u!ym(.wU(T4EX@{",
+".3@19)ug+b;pO)nGJ?~)ma!Nw+,J4OwM@N*/uz{1DJbnfVn-HnWElEAkpFp/%a:&3mGb2DR*)D/D/%1:j,JUC$T&?4tt/{zRlJyz&q]T)9+b?52g$,D-UMq{",
+"yCfY;FTVGN5D:O.3HvYTljF@4U(t&1G9:WGj;Ayl~wuZ1O~GmuYwkO;-T!f$%~UD,y)e&qJFgkfb7U{q*TXW)U;~UlAOyN%YCAfZtn9HH!l,!9A]XOtn3~z(",
+"uyeekC:E+Z/hTDbC9J.hz~W$M*(X]l9wqVFONbC&M~l1Xn5X)@$a2*mU?UYEtH4ZDw*RXR9*kM;~&pj4X5F({2M.)DG7:W-$yf]uU:)9UTCD]7)-gR*zewf]",
+"*Yeuh+h:@Z!NF:eW];@)b1En:qz5;%ujYO{$*?{mFgeC3Z2fFnaz@)lRyR/2j17enn{b&yTmAk@AaO:UlOH9bt$9OTF?W7Dy,wnN*{J7,wR;!COpbA.+p5nA",
+"C@muv1uUT)XygU;ypbm~NEWZHtmFu&E~{k~*X:jeEjzf,vvD!?HETN34@wFH!k:9b.XW(]J9A]*%/1qU34z!eZ~](Zn!4aw!g&+hf:;yYYZ+~(9-q.-n79]W",
+"jHwFtJUk7VjJ{me;-X3$Npf!.u*..@!O!zJCf7v:&Oql/jHYu%$]?@JRzvRaTm)E59q({V~Y$t$.FV@DVeyU1Ahe?$;2$)&vO]T;J%Ru!Zfy(3{~:F$qT;kY",
+"h*h.(@hTObt5E$pu(UvnZOvVGf:+g~)g.CEE{*h!+Agf1F-,4y*$2V,zyV5+M.;ljA2f2en?]9+Z.G+]tn]j)b7@)w5e9v;.VZ1Yz~@,TwuukWHbweu7C9!&",
+"?aFtD2T/J{T]+XleF~?qCn(Dmu)aUEHW9n1.HH5jYFbwD,h:?alEF{5(vA/)u?(?MJ@21Wykwf+mZ$n(9eyD2n~HHE!7/p-YD427%k!*(ahelzWZp5ZWt7wZ",
+"9CwN)]?wU]/D/y2-y!+R+A.t497.Ce(?5:jp]NgNMt(tnkOq5-5;RJ/CAjXhAUGAlTWNVv7{;,..J~e@U.]aC&{H)UD1E+C))TVuhH&UF*qV)l.F$]Y;vMVk",
+"E1:JJFpNFt~!veg@~C1t,y);FA!A57hCFRpA$;jZ9/wtyh;nOf,;9EzkyfaA3FMA12aaJ9CHG)n3]OGyv:CFh&f(lT1uV(9NX./A4~l~fl~*abl75+pXVREa",
+"ke(X&WWVGH73U!uGbU@4nGuA@Yl?Dp4zEhJOqY{{)1TN(,*aN7wwUR:gg;eUqz@Hfm~/O-O7Ejmj{5kEbXt+,q{ER?tJ+JOWWj.Owl*Ot9f?($NvD@{jFjJ@",
+"knl+?aW%jnU$1{&)MM(9**j)z]M{Emb$@-7AHt9%q*]mbq*{nqa:4gbD-tTue3.C7Ek9m32Rl/7@UC5(hu9%nh]Rg?,W??@)Y*4l3XtHXmE/9gwRW)gYz4m.",
+"l/Ne!5{?;?1pCjW)lu9$9yj&.Azklue*q~?V3!(CeqNOUW*ZJq:g,{!HtaYjM3,k(g!aE+)qe4ww51JCmg.U@vj)g)M~7!@WVJ2@C&.UNt]Vf9jkaU7ve&w/",
+"UukNM*R4w])%{Y$g.%!W;:(O4Tgv%UUez!Dz{FR.)D@]pZ$uVn*WG;)fht-Va(C/U$A+Ybpk)qHM{atDZ)M+mYY.qT9Xy3{FW!$zA4]())hNN7&5HOyN@kA/",
+"A@RV(mFbWf;bj-)*CE+e-H)tt5G/l&en,!tX@UuJba~1t!7+(Yq7N-m:)4fy+mF]@u+4uWabNW9UY7MDvaYjh.ERXY25EeFk.p1V.:p1U(Xme%w:A?3j4gDh",
+"*@?Xwp&vV{1ta4/FOWAW3un(!zY+aX@?]V~b,J:**H?n?EZ@f{kqG3Ot3~X]@NA$W&fbR35tmE+{wwH2Yy$Z:TO.7z(mAu4Z~(@/WqjAgTA?2bZ%YzE2&XwX",
+"9{1@k&!RffNOqRf-&D*HZ~AXeGk.9&gv:yy%vJUZ4!5aVmuWRGEp(l?92Y,(tup/u]E2n&?7etR,fw:A:%nb)~YF/Xy,N(%fvlOWa@Y+e9$DlZG9M,+C(gpe",
+"X{~C/kY~9Fq)YCb(%,l7mt.C5D]t+FD{%]+.MzNO9N43?yw2~kF-~-X@!f?+zZmwf2Rv+7AX]v5??y%bXpD(4h]wt@f-w-NhWq~gF$j.3HJm%1T{bUwv-9-A",
+"w)ON3NYT;Ej:ehA?;%3l5%)1kjVU{eOpCCvw@YN%wu.9///l-bG.y(AjW)Y5&bGV*!3y9Mtf~My1nf5tZFh4]u3{(?-R~GaXYJ;t-CyH~*JWf(JmGl/{7NmF",
+"@u4tG4&9vGM)Z!4]T;bt{;a,:3W5AR2-zO:myH$VhT7y2n3&.$!HthXX!f2u,(/a~ywy;zHt!/$*9ayRa:(JWfujRYZE9(!D/WA,nFk99-UO?:fZv{meqjv(",
+"vuA9D5!(T7k(~agg!vAm//-j/n2XA!{AeD5EF&WnyFD+*1TOF&$$Xb]j;(-UEk?-t$O!l3Cuv1Uqg2b5qC(VZtWY&qway9gC]e4aqRX~$.FE2fT/q~1w.@k!",
+"R*Jt$(m-NCh3UX122!&aDN92G!pOyGH*mz-]q9(R(;TY:7HVZzj?g7MUC1/Dz)ee&Du;~~hF!J/2.2UnF*a&7%mbjRb79g]aJeyzu*2V293~h.w;nk%/{?yq",
+"w/Xk/bAe{H2EN5j!G]2j+4Y3tg&D:yng@mO/{-:%p/YFTgT)GEa.,*pRG,fe(&7tg*JO3l+H)e1/vZO(Gg3NJ/&(a.9ZJ5T733Oq3kUDhuT2:&mlf%1]f7A;",
+"Tb!4NHR!jW.1&9+5]ZUY2(3RN&E9Xa%4~bO]Hqb(pC2VX;4@?(w;]%qGA:-Gg2(VZ.kAqDftj@@.kwH%VfAz+/ZmNOOE+!f5-XeXFlFfE&5{&p,NN*J]zN9)",
+"v~qeZ.4@W:1t?Y7tgZn&M,)(]Xun9bpeGeG-1MFE(jnX-VlDVZT5F:jOXf(k2tH{~OXn4.nUMNEpTR1DH1VJDp-225pbTFCy4tU1F!zMw%@)YT7W/4*;g3$e",
+")/;J?$GCw*MlRZpeEg/G1wOgw@DTCnFM:2Gv5Um5)EFkt/WMeqVzz7MbwX5wX5,f1nVa%&b$4M1!.p7bfh)zM&R&/WZyETylk/CeMj9JZ].mE@V?+fbhZG.k",
+"EleG2MTM:Dn!1&eRO3.5CFtTyn7Vb*]eDmv,5b(?V3vm*uy2Uj7~zmThOfUC@y]-WkhCVJhz9U14)H..9lGgX{,EGu{C-EUX2YRkMJOAV3wVN.WkWA:hg@ul",
+"7p?DVWuG4Z~q5uJ+fYhX/gp]T{FtFqkvq@XC2w%fnMu2+:b,{g4!9EXV*]/]%+)AY//:279a3Num3AnA+?Y9]Wa!H&9NAytbNV@(Nua-UVDeH*C%X5/kju)D",
+"245?H!p;]/Nj%G{-9a]jF)3m:E$WF1]]eF:)w5g9w]TaZ2H/2N;AgGDh]9@G,tahl(,VzwRJhj/59*?mN9FMW~AT1?NU;]qNO9eC2@/TV:WkjGEF$e9GfAe9",
+"q1f19*Z;]eW?VM9*V~5JWZ2hOHM:kADF/m4&qv/&G,1gA$Y4D3Y./bCwNG;&Zl494*7]93Yh7v,1%p3&ZOn+CCtt*nm&ht?p,utl.Y+UZzCba7p7.4@uWj&j",
+"D)j9RN~$Ujvym?aWHmp2a9vZD@myk,Jh@JAC:CJ)Onz9/Z~F*1N7.+JVAN(;n)W!3{@?zAWy/bejCaW*{UCREgj3Z&9CC3,b+J4h]X@TfNDXRRO5JzC)vJg:",
+"Ygb*$kF1yNM74OzE~avTRVml{W!hgT,abkY@:v+n:%m&khhZ+:%FqGe/AU5NyG1vGzTzmHTg(%Vq*k2YH9E!-~.Y4R$WvWO2bGzN,W;W~y(t?&y:lytz2E2j",
+"JX2?+h;?,l.ZDka(nJ):f(h]9tAjwlCEn1*!Nq:*ZEz.~upf$l&y4@1z+&UE5?gf1D?$vyO&U5A!~RvUgU*kqN)t+wu-zZHTAE:UwqTWO?HH?V!uAVJ]:Tzp",
+"eYWR{.)Jtq:GqmM&F.WuChq1k]N7t.R]&ml@Wy{bqTpT,!]UfHp4!HOE(2fVR-fZT($f~y2N9NGGgMk,CWaH3Xn9ZbMeMXjq%uUmRZg~;E!*-RNzzNl2Uk].",
+"D-tW~hX)e@Nq%)jk&,/&tFjv*TvyWb:wUG7HV:m~wuuMAl&%~n$:FMtUEk,&Ah7aHVbG,@tmZuzX+W2?]VbORbnvwv]vl.p/apOEp34HvOOk9)lteUTge!b,",
+"Wj:1+nAJ3Yv4tpeHngGn/@3ZMplwY!O$2:UtYeh*,F:hF+F%VG9*+n/!V(G&Gh:RODUtHj)qMGY9t~CwE7wX?]:@b;+H*D,k]~AeHE1UfeG{:Y7/2k4Gf-t*",
+"k-NwV;WFjZjD@{~)mXku$X1F*4:?qjN+9,?kqw/R.3;gOOJefaCMueG:2)O9N7Gk$Nb&+]D@an9+,:&mT+1R3-YRtCH.hjvp2;{{Gz/9RZq%,C5;$yJqNk/Z",
+"yRn*mXMYOG-y!{5e$h1h(e@@,VC//wZC!M@Ft3fRHTO2;ZfC9*4af*J$py/@C1$:;GDOw.Y!H9M3e((EE;j.kJ~Mgl*3&*OyC)j;C+&ljyaqMT(;gAYEp2Jf",
+"jMfzhZy,5w@b3~.?EV%e]V;nJR4tw$M4*b]$+YgEkt-/:yR@$O)JGtO{ymDkyq!+:(yy]O(Yq-g+1lqjT/{)RZ*5Ov5lun7tRvww&Zpmw@T+Um/G,O.vE4/.",
+"X)h-yEhV%-{)((l&)Z&:.k!nte*;mEw]TT@VW$AF?OVART~2.*&?FM{WuF-TytT/)Uh&eYM721RzE7wm!UR~jHTy?-;Wv5HGzkFHMR@e]uCb/l~g1-REqfjU",
+":fp724CuJ4nN4y.-:!$z]D7nhfUA35kH5VtZn?{~j&l2jw93Y%h,Gw)(?jaVhv*WC3]bf.FZh{7;7WaCl$$2y(.NYZYTe/+epH)2FJ$G;3DRetUR){tg)/f@",
+"pX*.eff1!XVDb7z1TW?COH;O&4fkw]7l19qOb:+a19g9VN,m2lbN:*C9{Ve3~&On;h)Y!&+fegF5,/F%4HW.2(*~ta{CJ,p-j+ut)f%pZ;DTM5wfzj7)p@.3",
+"wZCq.M,/m,;F,Uyl(pVUt%JT@aan,-X1Ubh97t@/j$!Ft/zw(/D{bqwmu4@lC]pU,jG%!]EJpZ1zlA5l]7JzG]34T?bg5*)&lW%q{Jj,j3A%GH%wkp2.hZu(",
+"22&?leD%&GH{7Zt-3TfgeJZ!]M3R7!~FW~-qZC,,uYFzeZg:u;!+{N;-aw*5ue)2~%;MAUHgf32YpqMgN%(Y/Ye!+?MN,kngh;mywj!,4D.*Rk]?Mhn3%9w9",
+"!A&GDmp:DetU:EEkbO;qz%:gN@(Z)l9ZO{aE12mg@wOtjw.~Fjb%1!peXk--apNty&:Dglz7Am%7+HvXM7*Cu(at,]?t@mTau-Vq@&a.hJ9(FTM+lvgHR/CV",
+"4*T(ke),ZgN-jv57~{/Y;{5Dy{w?W(eCZ$GO)M$(X~X5jbny*27aaFaT4+w&aHe3FYw@T@5NT9;eDap?O(z1Na%a5./fgWRqlyW:b~fgnNJ?f33.meFg4@&e",
+"2WJl(%u/M]a,v~-W?kknmHe..tp!a5)J%7wU(fV.4jH!@RYp~A&~TWk&w7:g)NplfHNv37ppYA@&7u%j+ahGDuMFahH{~,OYUD7m],hwDtbkE]gvU%z;uFWT",
+"fNtpj--,?:!.:]${:E+(9XneT4E,MU4&:vyz4]pR{CD/1YuTMm5-CGFu&3$b-&3avHu)UNGqn&O3Nye{@W*Y?GYRfqhejfgCN2%wYe{fT.{hAO?wNy~$5.$?",
+"1V&7DyM4n@9eaZfH+eknwa,kXR!1h1(vWZyUVVF~4AyJ,;%1zDAO{9pwNkjnv~W!MU%aXH4A:p.2l)eE{:j&Day-Hngk-)jA+&$z@~9zC-?ntg)2H$GwFmf$",
+"k(tp:vVOJ+XbpG$HJeum+2(N;aXmq%~YUNO,eT51qz4n&/t2Da(!g+pA]Z3)!2J13(;hn5!Hga,jAEJA,y(ETknCG9hXAvjDl,tY*bC?,n]/gUZ(JfJae/yb",
+"gDUD+VTM1ONt$zWf(p@g/Hf7&%;z;F-.hA./yM/+VMN2EH4C:twGGfCU;3;JHYTRg;]4DhpkZ/75zE:*!{,!FfvM%!U4Dm2OYtCy?{@M5b-t(2lk]EzjM7AU",
+"nNkupg,)?HCp*:!]VTpM2R;u9hp;9yzqT,X-2$a/vN7E?;%Fhf,/phz;w1&lHkw1O7@;C!.3zh/bY!AV(MDZDje.YV]j/@+]@92Gguu$%E1?X{2$uGmFkk73",
+"q4epF,&V-:7G@(v,*)a+MwVgJJa4pbU)wl{N-7nUlYzeTThmq2y!nMjUkURJ7uT({TvpJ1-DTqW!(j.e{?W9DEV.;Mgfutqfbm*N*7AAYVE!+XFqh$VG+a2e",
+"AG7uyM-Z~Jt(7W5HeazgjGlemE$)Am+T9)~H/b4ykgYt3jDDJ].U-,Ejlan%1JqUuT*;*V{Vm-%~C&!RO({j1-7&lG:RyaJb4TEkNMN;UZY//$N+bCeWREMC",
+"q!mkl.CVzhaAXyJbl%Dlyl3az4M{pqD*n,XY*D95RAh?{hlX52aM2n+k%,H{q$l/;V!@W]7f;w]%?T;qlj2@{w],1-TwG4-Ma:)zCw~5w1%)nkh1t~Meh2w3",
+"JjRyCvWOFnj*mE)DF)5HW@2pYj&.R$?mXZbET;g+7lTlkGC?eFj.XWjk]jbXE~yq@G&FtGnT$N7f1:bajZbh-lu&Entkh+ea9(WfO-9%a?@VUNYA9D/{Hta3",
+"v,:MF5]9w])UvYyjM7tuJ/bl{nGf9@m72V@X?%2:.jR!N(vbk%]CnzM:]Y7u4Cn)nq(vNk)f&(W,pJ4X{1M1D3./.7UzG%pbOwVz9H3uwk5]@v$hz~aD@pvN",
+"b5J2Ow1X(Jv$-&-:{myX{eW3wN~Cpa?5v/5*GyAWqZNA~E3@m::V{UphN9/-/EWYY/wW/E*UXaZFekNXR(vAJ/Hb2-1gpMyG{ah,Mzy!,j]vNv,:etj9!~XE",
+"/-TRUlCtVfya:O-m+.t!E&+e!5F3/-RYUD(mNlDV1ue7Mk]mgNEXEGHC&Xp@7J31%jzt*&9Ufh;O7fpnm3G2EhFC{h/Za{*C7+GRZ{wUR!ZgU!jXg/(Zqu~J",
+"9TT1fjuu4q.NO44C4ZNu(H]/5jMGGn(${)v,W%aqn!{:VkWJNw&v7Jmm*]fNF?-;4VDRCyRFh]/bXD2:XvhlpN~Gw:l?59e7!ZUmGt(h{4D?wAZ5mn;,&e.(",
+"tg9Nj{GRT1h)%A1/wUqTz4XTAA)Xwl(g~a?~bg~;FMtOzTu-JOv2@Xm!akVV&%!*g.3mHjMTDfkj@zkH.!Z$wR-h?FVMU,y(bhG:E:DYv2O4V%7z15FH7.21",
+"]).RyG]@XkN!{4G3TU*.DjA7FGj,U+717DY~@H%y!k.jvt.MbXykUXu-MW+;TNpV&mtD3%%vjFHqqqGnUNVXu7WU*vEbGpu*gZEe(!.aAX@ha(AG{UnvD5Ul",
+"3TqyY*XaUyf7,k)z!JW$9~{GmHNXOFzJU4vD:(]W&zMgVA//Nh/nND5{4NTFtqjJz*e3:,1auu3l4y(klH{Xtu,E]b@Jb7{elT!]]mD)ZMpZy{3$*EO7uW3l",
+"+]DT:a7eMgjekYM@;-MeR;HT+nluD;DfY5,zw2pkTMba~~wwW.!3OY/%AZ):1GV1&mMJjXyCYjv+:hje%~]Z&HDhk)j)UJVJm3!$uyzR)lATVCNbW~)zu~X2",
+"Cw-?H~yGD~!Ny1ft?@21FnGk/UU*1tOfunj72+1EH]&tD5nV.Xt)k3::*uMMw-VEkaDD%E(lUDAf5O;+@2E*MpXn4:eY*99lbmj?5)WwtN*D3ltM!Jq/)a*7",
+"kqYy.J&@Tj*mnef3h7p@m-T~W:ZAHjTWfAtJ{(vyX*.m:!Zub31Ft{G)5Yp!w)7-1j!UJlYf)+:gktHHz;M]?uOJnAFRT!,q/Eb*f99u-m/Y!E%pRDl.1?J&",
+"twXj;jJ(?zwgH]OOkGvCNFG9?2yu.V3tu9Y$N%vGq(H4T-5-WE)nzV+?NwmMq:gH]U?{&$hTwuX&waFD+%3;(k@3.gnDnfCj-E.,~?~fC&3k/hh(?VEMGNG?",
+"y;Ze?U&Dk3Vp$U5Ot,fH(4Y7]ZCfnHmATH)R?{C~&G]*Y~Ujg/,?F]TUH:F~X7U-MGbXq5$J@Zu.2;;y*CCZ$]~2(7lNJv/fqph)e/(Mf-m{m;(%gN{DERYy",
+"EFb@MD,2T/l:tNRevTtgy@;qmGahqV1kZzG4AhbA-b/gT{F@RAY:JgnNbVwhJwWj?yC+)*U+$WM.D-:5.&FApGXN@,!Y,J!h*:7+:R?Of/).3e&T-y4J7Dq5",
+"{unJYR!t(J]WT&E~3{;(+XNT2qRA(,/eleVbGOwu1{W;%@pwk2VEG.:zzW$+R%lNJ27v{nv-/AA4JH1e-zU~:(lU2awn2MZ&9fH@nXmNw:A/ROw5V;R2.A*?",
+"Z)jl3:&MMg.]g219a+U7VCmpRv!?]&Y1+;b]e.HeF]X3EaAW]4jy)feVm5TG{hk:]H.R!@O;72pAq9zM55W*7q9!EE92M.(z!{,RRUJYAa!z(H4%1N97zG,;",
+",1a*&!yGZ~VjN7q(J@;+&G@Ohv5mVXF)4U(,*f:AUC:j1%~/]Hy{Fg-*mCMnD/NaF{(lOTl(pyY$(HH&J&D.]AV~Z2%ja1A+5h*y-W3nMEFCu&ka?g]3Hv@v",
+"vAY$7G)C$HJ+TZkuM$&.g&gATZvqOlTm9G3Z449-O]bb1%kv3Te1{NmTEhn;:]q2E5XA?WVGp!n&]DGy-@?yM&*g)ppN7Ct~EWaCl(tM$,bNeGYzCt~{uZ~f",
+"Vg-H{Ant&~v17(:l,@vntE~u+mwbe7wO,N&kfU-E,~Xu3zvMyDwA*~43-,a)wEa!]y%Y2/fq?j3:R!v)5Hzl3v,y@VV;f-MeluEqmTbq;*1p;X37&pZtfp5t",
+"w!wh$)7eUn9,TGy9JvOM)Mg{z:E7$m75:@kORq:yta4W:V.zq$t,Mvaq4:V(?z7ejl:-@4Ab43G+C:YtA$p4R7v~Ub$D$UWJ&NCFZ:aWA&*OkaM?&!p{!;UT",
+"v:tnu{;+@@wZ/D{@DVz7:h3F,uq$Z${k+t:qHXlupjhVfNmwezp]3pmg*T7e@Gvtu(F5/@AUO%Hu~!Zl3u&W]!wpgwMnVmNA2FA-XgWp4pFDaOAv4pY7Uw-n",
+"]a4m!Gzz5mWwZ&1)Tb{eaYJetV!/mF:ftT]]qR9jq{az~N2$fbRZ,t!f&ff]$+7,lR1,@9V]V]p(@%4ZY2*F:&GXN4n/OCjj{&eO1pRu@F*CTvH.9zl/fpJ2",
+".Eza74X-ypn-vu7F/!Ak:$y+D@M-HZkzn))yFq)3N/l7$:&ugZ!j)qwTe$qDjM(/:5gkg*(2~DplZ,5WMt4~-Zw:!ajVZW9VAz(.+wqA/tukmCN{kZ2MGXXF",
+"@C!2XY.j+&HlA!5e3-Yp55b4,qpnW.m&kzJ$XJ,%@wnZ;VeY~VY:JJ;k:zWYaXjYJhMHN(V2Je&*VaC/H4?wGy-@!2A]:yNj/C*3yeCGaugU.:l%YvR~1~V~",
+"H&4qfW(W]M2(]h5fya+ATfCYjWuyjz:Uk9;(f5Jkbb:&2k9p4{,+TXtHCNJ.?%7p)&y~FbDT1Z7pX7E5.GuvaM]z3OWb5l2X9p$$k3?qa9;R~zTzRW7j29+;",
+"%.zFup{-!jlFC$mz/k;Ny@qbh+.u-yy+jOaJWGl~FVh$7]XVz?Ut.hYh;uM@A5.k~VH3V(GAJ,~t!93.YO4g5qy*~4@t9XCUll/nOGp7v,,Em3X2gAh:Yehy",
+"zZgby?,RlM;;kUG]~*bVvFXjEO-t@Faf4]!%p-fzjkTp4fJpb)*4H3*W9-G9g)vO&v5XE+O~l1Yw)Jj.~GFm$m&Jb9&].Wm(h(mm{kX-3~X?&!!Xb&ZpE+RO",
+"$*)*wqflHFD7!Dkb4@.b,{@h)m.!CT!Vn$DzCN)y&V4lHkk{M%Z2Yyq.4!?;ht;(CMNhwaCN&12?z9kh*zM]OEbO(UknnZ$t-b27Y.(vaJ*wgD{VR4HVNRZ.",
+"fh4et9M%&(73]vMEMFCkY5uW-924ElFe!w5{%]b&knT{RDFwkWq3]4.ORH{2Z+)hfuU*kyJ:{X(j3V5Z4Rm2DGt-)HZ,zlYNa@Yt]*t3wh97e+E7U{C3;&.t",
+"J]{e7M]YaY9f-]wJ5yZz!Am4,$9XWVvF1]7+%2VUUDupUV3XOkqWEY..N.?O+ZTawO9,k~?DZlR,EWUpu@kvEt%Xe14,p!DjZG2XwUYA/1ljDCw+y)A-FWpH",
+"O+~aECqte.f%A3)fv3N/AF5lHZ-,ZqJa%{;]%4E+n/T-j2/etT:qmC5+2f&GnX5fhaCU1)MlZg5?jf+N/3f$9Gt$2/+jnh!tXO/+lH7eXht4%yjjT*V;1$G:",
+"CuqOTH1$YaXJahpX5h/-{bUD2CyE$/eT++Aeybbj$23hh3WaYfVG23)b~:.3/z(uFHUWvy3REg:YN(,pOXU&2tG+,E!42ObFN7Ohb&fCaATVy7-G1V%Z.-CN",
+"CWXOOAzEFjlNp444~O%uJ35HGw{waA~5XGt(k2)p?5;~%?bt]-Tnt5$E,/GhV.73{U2qON1Z~pyhq.J].NyXG+H$1@1$O!Wn+Cz~MXTD*YfkvXe]p:p)p{FZ",
+";%nMjwl3qJhUDAh,J*{tu-Mb7&/jMu$XpnNgE2&%JFU4Dg?%tW;GG-W(O3m(qAkAV%2+)5Oe-WH5~a+w991U])4wN?b.5/@zlF+EwzYp&k{2WFvy$A4NV4-7",
+"Zb{gfTg/H2E1*~72MmzCnuZq))(!lRqNZW1$@$&ytX.N;f22DpyyV9b5t(]F%1!VjywEaX21OGm4]gey{t,&nGhX~lnM*kef7*@g!]1mpkWjEkEZw,q]q{E?",
+"lZtONy(vHjwf.JeT3Ap,*ZvjMu{TmCt.C4~Tpy/fX&G~wzl*VDEDe1jvvkqqDTX(1/tnDE&FGEV]R7h1yy+gHG37:X%fe$Na-1n&pD${TNUu@f%HE:AE7nyp",
+"V%W2u.zZX/Wk)F-~]2Z%agChGD~/-!%@XJDtj4WA9Fum)T(V7JTV+N*:MYWMHvwmD&&3vvugOfZ{q?Nw2/%gEe(O7$OnV!4O7RbvNpYzkqJ~z*X9-v@n:-vh",
+"mhTR.1m$T*(X)wOF?$1HMl;:?A:W/)e(*ObH*(%MtH9t*n3?W&YZ)FMFZV1qu;MkHY/lH(-:3Wvu%${~CeW]NR/hUNFwGNumXlvh9hA~UJO~DAU.2;-ngefh",
+"!fZwmOkXEYmNyp2](T.-WVl1!aZk(/Jfj)uC!5A&9,u3.3h@/5CpkD]JVqRZOe!7:4Emt!UwkvEEq/VMa.{v.k1CO(]Zfv:f9fDJ4-?Jk4Tp~9ljqfb:J.+{",
+"U&5fC&9A.9,;h:5*~(G3yF;M~3u(NFl?R/!+qHOHMpYCYCU:~HMqZe,Mzg{a-aW9g!)]/C:Z/$gWyp2?h.Ou%J::mY3414/Ya&NVGN2XU{Mfqvk$zC.RhqRE",
+"HA3yYU.)vHtm+?1e{Y!p)$+AW,em{N$Ojw5zR?]n~w-*Yq+E)qYj?MXU%Z(-/alUpbz%J@&wUa7kt,YabXV+ZUY@n-haY@!2UG%X(Y*R2f%aT+/)kURR]E,~",
+"H/W4{a4O%R,a4YAjRZ1f]AtXt~,W.N)V.-mu7@Jwg7+j/nh*l,?O]j:+w7mUgOfn;tlA3J/5fJTvF7F!MaA55nkzG(bO,wH5hTO1+~F*q{N)e-WVE;%E?OGE",
+".7fAwmtXwOE.j/y52z4~?C~$VHXXARyT5yyy7X7:F?gM4Z2k55JkNG$k2y~1JWt-fkn)-f*&yj9DH&Z75D)YG({;qnCqE).9t.v&uWgZHTGE2pwA*4:F(Za!",
+"fgRXM%$3tYb%A]/ewzn1H7?-7vRz/hy&AMTU9j/Uf-lz,3/z{];]jlAY3)~z~RUtb)Y2:+A?!FY29Xj-CMtg{W{b)+?D-.D~W.D.NZ34{@O(Wpt,bHC~w/E*",
+"vEpX-.Y)m5(hFFFRNaCn):7+DJ2-O7Wy$;glyMWqMWg!)~jF,4pA%)7,ygwC3zfwz/bm33X(WY*Gp7]zHtyY!)YpG*F]uO(R~w:)%Ett4v+gW5HvYhy{-F:)",
+"eYCw-DYbaZ3y!Fu(7O9l%eXg,g.?VwHE9MO(3$VmyXUMgWM?af?-27{2A:%;uDYFmy7!DOC)!9t&nq3n/:Nlf5,aTRlqYkkMuEa~,;-!n.k7NZ;H4YyVE4pu",
+"M3N%+(.F.$@XT9b]+,.:upqEXYw1/tG*24J)*b$C~WwykW(kv/V-T:y-lk1;%%(uJ(Ylae1GZt]gM2J5vtE.)$u%CEDt5w,!H(OteW9?ZmnJ:NDW4Ye2-uH?",
+"T-%5D??NU;5njn3fj(W-*(wOh5fOEJRM:91+3G3H1FpbYFnM5N(y$%g!]5jWY+kN~k4ZF/DEfD%]wH.?7D-5!X9q&9%/AO2tJDe/fz3b*RtjYUDT?Zw{]!)X",
+"X?v.{~H41~/(l]?DeyW9MY-nV/eYq~{mgpvTeqyk%(GngReuDXUD({Cqt:ARRR4*?TVN/9?b,aVCYWp2;5]k{@zRMMz.35%h3)!-Dpj-*&znzvTbz*a4WG7n",
+"f$VVZpbv%$;(J{YY(*z(:,ju]&{tC,$5Dt.@@bANngqTwyW~)Rz;HCzU*pCpZb4D.(aCM2NE;/;9?t1N9hO4jWzM4zTf(y,qX*5fue5TA/b*:jF+Y:FJXCMM",
+"CetEz;OuO3FajU${@:~1uYqy(U)ub)(V-npvv;!)5M5l?F!Gm&f/O!RkA((2vy2?u43q&O99?FlYz,OE5(haR3](nA(Cq1Xb)/?]9RO,/vlR;w~4T@$h3)@M",
+"eA!,772ymlRG4M%F;.nV/h2Gf/(Tv*$J75?MEyMN~!kR@C!n2?MOOb(wa+]l3,J+ewCFf!eq*7!1XRZ],UAU$yz?HMzmm/pp]DkVtNC2u!ClhYXFbH]nt*UY",
+"*)U5*AaRwqw7-u,nZFm1/2JJ4pEUa/R3($lJnG]q?TvqXe?{]WYT]Up7-qv7Hjb;n$3tlEwpb)gUl2Mten;O~t22g3&wT%A~TaT.Nww*,g3vO3GXlVXe!{Z$",
+"h*:U%+gGaU/YlHDgHO4a,-twq?mq(.&!vTkFZ5{D:X.~gOF*WkV]tNlmWOhHf9?D3-DW~RzuXnv.(2C&:5GO2](?lVmZ/%~,%AC];ba&U7q]H{WU+5O*!nXO",
+".)DfU3b*vlekY4h.em5Tq{YFJ1w-C(FYk.:j?!?E$*;nED*F~]wXuh,-&33y3OZ5qt]Gnl-3fR!qO:uWl9VRwTnWf(*;4]MqEE(uWbT:DT:h2f!ly]~:wj)b",
+"2AWyt9Jp:Af;!C+,;~j/5ZhqTy)yl@gGy]RHROM5f&4q(ECn-vg%hR5)qg/XZWe%X~pEgwuXE$vJ2,OtRW5!lW!{v75k7/q{,-ORekmR)l,,E@.kWJzJbHFY",
+"hW;HAu+OWVu:yeAVXRWTHMYFg?-2{H!9eTfyt2-:;$TR,J;C)5Z&/:3.4k+k,3U9&.WeZWmD)5/$tw2AW,nqbkpAh.,9kD+TDwqqy?~kM+*Hzh+A~+*5EVO.",
+"aGOhTk$HE)kFX,/DWND/3:A+G2WbwhE;!YAuz;M/epqY-G)bJOqvp+59ZWl2~b&m{7%zRfg.kRXp&;wD),aM$7kmtpRykab;wg,]3,;EkH;bY/bYnD3qZ%(R",
+",%f7qD]p%Z5qTEgDh*p~*UGC)ZD7,hZWFbF4u%v)ANJ,H3*5nAn,$2u@q?u&/Y(G.7Z3)hhUJ!m(kfX!$y&N:V$,~~vaFAD5w%%W%~,?55F$vW53lv]UbW+X",
+"C@1H5.e;H{MqeeCyUHb&pX/2y(~{5O9*3;?5(AEX+amp.GvWG+?&+2)-F2]O(53CpZ!$?mFnF?4H),Y+*YjDOTUqUWaAO$H(mR3**Hw,7ZECOv&ne,OtXyO+",
+"Y2MVn)fnNvu!bv9y5@VY@4ew*hCm+j*4;-]HMg@{)3+Xl?,)){$+&;uDMe%Za5MzjW*XG/jR9qqW)Ef4zz3@$k@vF!/]t~;wye]49UGk?p%2y4!~@fwae29V",
+"F4@k]5@Th]p]fYgy4l@GX{.qCRVkWHtt+Et4]5aaw/bYzYVa3n3W~!*,T+7;U(2MvJJfmYF~bf&%/7nM+*?Nk;ORn;&/2(.Vj5HGyXGMYXv:?R,{1@?&)vhE",
+"H-eU]M{%N*XEy.{MXlZzb@HJ?qfX@)U]t.a;HHGmAg(wnV27EtqvG/+4FEy(/5t@uA)/plg!DDp%t$Z{@YWuMwgVX:!VlMqkpA4X+XaghmT!a1+p{RwOM$h7",
+"CMp4@vwARDZ]F%a,%;.V/MG.-WUDMU!;YCNWWTpn]!-%Fa&GmWOmXl7h-j4j4AF%.-7W&(?(%]4/N%EyN(H&:353*NR.7yW+t!kT){$bTOlkf2?J{Aqk@-$W",
+"9a@&O+mj3$/RFm.gm{2C5?5ZW(Fzv]OeAZfzWUMTbjw?t:Eg+3&WVG*l4MWDTE:5~;/~V4]Y-kU9kpwH.,.Mzv5Z9yG%&Vb9JNuXkE7n{$75Y2H?]GuvJHRM",
+"W!?eb]-l1p3bEvybNw25XWv]zH3GbH-tnppGq4yk@Mm4,n@h((9aZqTay.pmbmGJ%$%aAYu1Dyfll~-CCRW))ZD1Vh/vUeTA](9.NHpG!%Y!ZVX@y+jnMeb@",
+"v3VV&bu:$$fu4N!)tup3Y-+mw+5N-vRg7NYVj1E$4*t)F!?.7{g/m]7:C-hkm;]aVG.G)N.q~m@E,w-NOU~FU9O@&YhelOFu%~Tkb+Auh$Y9h7*@Dnu37,-q",
+"aWH1m~{l%X7(17XwtGY:eAJ(RU]Vn9-F1hfnE:gH~gOk&y$OM.t7fJ*my2jJb:wpm)4u5/1.k-F@V2:$RG]:1J@W~7W.{k*X%3y:t!b4v4{z)%~!jpnNvGw/",
+"(5MJw+Y~.UT2F,9Zgmz74/M3@w5HqhvjH:hlMNmHnpw4Wb:UwW:yCqTJg?Vv~7n3)WY-lOzO1lvm$9-Twq/M;DzwaHhTOu%v2@!{G)n!AG+V)1+Y3$b5$bt@",
+"l3@lAT*kk(J-zR{fTuj&@{aam+U@nOjWtN?aUn3+RfeNCmy,OpNyv.9e.C@/maq)%X9uH*CNC,z:4W~DNDtk(3-%+U;.!MOzXC2aO*lpg@Xgm@@:1Ubb7.Xf",
+"4;Uj(evDD.VD3J)!W~aNZ$ubVYNMhwkYe(Y%j*lz+RlAV,pYGlvH)mR+R+)M2,kfz]TXOXD;mHU!9ZJNz,-Du9N1kvbf)%-!21EV/,?hj;%y!jk~Zwb%T@C4",
+"-mY-DpR**X9g,qlR&!E4JfH.u]zj?nfhk]vaVVYX%F]2%@Xef,nZ1vahFpz)FZHWMH,D/~uUj)T4w1m*9(uba:NZDFE7tvt/@gJOk&f/t%v{V1/w5b/:&p(N",
+"J(1f-lZZ%+bX(zYh)v.~yg%/7@7q{MMTg;M,u7R~tk,m~:.%*1Z-!A)G@z/DV/DU,N;m:M-4X(2YGyVO73.yAAUGE5q@Thk.@:H&N]bk;@U4XUy-geV@JfRZ",
+"k$4{]?1]TfXRy1yGF{2(T(H:Ja@7a/%yY?@bmC7UEOgv9X32uzg1jH&OV!kNq]a{kG,@akwelfTj:2-Op*EN.yu2mMzT-Gy~Vytt~j*!Gw5;(WCAMuE7CXCb",
+"4DD,,zM@vD.yDmm+Y4-hZ*wq!AmN&z*lyZb3,D@A%&G5Cl$7pO9)UhEwRGYb-MJ+aw9$l{UNh7l&z@TbyMTkjzM:pp,!{,:,C&:f@l3yyOZ{e9)kZ~*5GA9;",
+"A*m+TNhy:Nuv~1aaYubROR1{$DHm+bRO+kw$%5wkDZ2Zz%jN;RVO,l*Ey5z-E74.bN9!u9ZEHw-weH%NAgyR/!lV&NYzAE7jYX%%R++7?~D$hYeg+UHXRA;&",
+"4C5*W1pZCl$Zk-n+fUA]g1NT&4U?A7zew+bX-+v5w@fgmbuOn*.7vC19V]E{NNaTqMg*W&]):X?Fvamaj77Yf!;WXZazVW:@v/qzA]+qfyWV9%y*+EvE$YD2",
+"ZEu(t:p/1-Zj.~Ag*&M$/CVj9eb(p:Xpp;TqCDq~nlku%&2Jh*A/7{XD3%E(Yw*hahf~nXuWfDTq~7Oppn7G,?F%7Rblfy%XW(gY@-g-W!!(,Zg4p:4+37l]",
+"O+blpJGe,)jJ%]eDGvwhDl~NZ2(:k+DRFUylnmhE@MJa~?9+aEy+NDz2+WwnwN-JkZ45H;f(V3.FYl.+uM-/!~a-n)~J,G.A&*ZetTg5zh@AFjXq2ywYnM.A",
+"*gVGW;]Hb2me:@4uullG(nhDNAEq7+bY/.AbF1,52Wfz**w4~&.,Gu4$Y3WaVfpu@..t.X7-p,gYWURllbT:ugC5VVtNV?qzj!aN;+JgwhbDAXJNAz$nX]5W",
+"Uy{gX(Awu!+3{lf)aJG3A3mn$~qHzO!AhEEDwZf9A1~7nX~?9jYNJf@k&DlY9N171)+Ea.M.b~qNu--J3Nt*k1HZUl;eWC5,*Z{({h3{TN1Jm%44vH/,7!aa",
+"GR2l,vlww?%JeT7lnWM5w{F)lyYM&-Y5z5$~TCyC!a?]?3lbRkD7ul:Yn?n!zHZCe]N*OYvfA*.JvMH~f{GvCp7VC+he3jNhDeU@ZHOpl*1k$219ehn3twZa",
+"/Z]yHF5G7wU%]hn{vj~TYg1n1y3W%AEFV-v!X*{Op/z75OZ@C~y5uG{/9{FW]A7G!t{Hk2J/?bf2aFhu2WDvGf1N)1GZ*!Z3)W-fwzM*g5ZRt$5AfwG5hwgR",
+"U-a,bf;Oz)YNHRV](hGH9wf!j-y;{j@Wu4jwyvT/3@N1HkJ&71+/HX&-1gVk)4E5?*XVUEWfR4vu]aa%yUG*4h&Y,eRU9nek{A5h*mFye]3*C~hmq9pywtXj",
+"v1h?M~W~:R,!w-an:)$!7Wq9yNA9w,bTUV/ttWHDfbtHY.n&T5p1kNTHE9:45{wgUJ7JgylE:u/()z!&nJGkU7ZyfA?ll%f(n&a!N%Fte/(qXY+pFz:b4m@G",
+"UU%bU{UvG@?!&gg~-uWY/RqZz1RHAvgGZ(N*7!Efl;/vDV?{/&V-Ht.D%HkjM-:J5kzyRwvbgJnzebT]JN.~F%nN1tW:9UnDaJevkz${MtTmYnt(:.{VZEvj",
+"~NqUE]NG7ZR-uy3-uV)Ob2tRG,fy%p@125h:7f4tuW;ytXfG@gne$?HteE((ylqm:!{R$!4/HCbuT5l7NzH32,Ae?G%v?:3ZMn-k@9&?**qupp*Mh]MMwm:b",
+"thtUUgyfg//,NG.4q:~GnbuF*EMw(lgUz3h%+/TFNtuJ3(2-$jRn:;evTl99w*73bRT//n&G;e+5U1TGR5zzt,bvmM];ftwGOh?%1(HvURCfC{+ONfOy(Dlj",
+"1H]@FXfE)~wR-5,u{t/w1CRCj.+W.(ptZT$l3q!GJE;W9$2aAOHR;;YMp&F23mMnH.a(WJVT7m*/b;zTnXG%/%:%w-u!F/9p-@;Om-WzXmR1,UOZXAf4VUaX",
+"AUlh/*q$D*V17t?nw$aGg-eX]9aeCf;2ffTubGbW!)JUbu7*5*h/O,fzw(kR3p4UD:&CECkVv35--h79!Z+q)*a+-yGJEn@A+k4HF*)y-52e,G@(MAnH(Tna",
+"Jt5&2GHMea,Jyq94ek~27XUA]G1D-2Ab$uO5b&-Th4g7?MJ4Nkj@bF)2%GMXv3%ZDq~4tU/D%khet~fm]AnAt;G2Rk%VAbq;7;j.v5-@g.whgTG2b&nOfg**",
+"]z+-RyOA$wqX;.wHjA{]@h%nnhz7k17CFRpNFve{@y3AgM9uR*DZlZY+lt%E+Z%$(EC?3&Cg@uX]?V$Zn+Gkfhmv.ppUZUk?;M!ag25gA1W%RHMA9b-2FRNh",
+"{4!y;3z+Rhu{E+tY3!GAC2wMe~;gMu(+F7XuvhtD9kw%:R5AU25HW$GDzyu/+bA!$Cw+e(E%?:pEyg7n(D3gputnp&X!3:A2!zR]A.yb37q{Hth{7qfU9k2J",
+"X@g52{+Uq3(,NNmk9/Ab-({+MbT9)XbY(AT%aGMjf/Y&&5Vqq%q*U$zJu,F92J2!:$w-A5NC4?~v99pGV/hbE;Z{tkFA5X(1%tzE!C$]l//yTj$Xzpn3Fb?;",
+"D-]NGnF+p?/.J)+1C4{@3WHj-~7]YTlE.Mh15g.!!t.m,N:~q$EA]{@W:/)Dhq.,tVYEm{@kN$4%/VYY?))T.M%/(1)3/z&-uffl.2hgpm(7tOw%TqC{F!-@",
+"39M)hJU.)b-]gZ4(+F${Y*Y7AZ57!O19.gwOp.u]XD;.VhREpNFq5mwf,Af;:{pF*3v5)j?D&gFY,n+C+W2Mk2Zq&y@!l&/Y(l{F%D-3G4ZRefbm;Dl!n(;b",
+"T~1-?n4T+y!515kAFh3t4)VAZM,YAnjw@{m{Y&A-%%;;h:nO/h*;w(v*5V~e%+t1+{NEEW11JY*MR--Hl4Jj.hhpt~@MFaz&+n+q*HA3A?!73*M)!q&O~33a",
+";Anjn],EE5U;nZbh/ER,v)1;1&a7O?;lZTta$lbv3~!Xj(+M9an7!3{H$UflY/WY,nYTR$p(Gh99g.]&t5)!he&RXC~39yCUN$VNF+Z~vYfT{vbTkmkXbyjH",
+"ej{&m5y4kGMqj4m:(F,nM%H)3YVZOy9NyzX~RO)NmZUag1;+)Fb@)T+&;z349&XwtkaU%$v-uY{a@A%TY@~1kq,.DmZf.;RE+O()N9%h?kYY!4pD,RNCq5fn",
+"*bkw-M9%Rmk~UO/&Z)]m)tv4?JNuYywVYjqmh%C&?1*-zV-phw,/bEnbFZM;YU]h?bC:nz/(mw@NuR9;jRReWZVO~22W1fNa@OO4]y/G(lnOm4t].G:W{gwD",
+"mbgfajzXT@jH;yvEOAqj@O+11/7$mEO!/3DDq,@V]U.9G:k4]2)VX29*)+C{f$7M7qeaHTww;4JE*y(:Ha%U4M/HgyGJzNy(3*m949*?/Fl&O!gHJyw4@+XG",
+"O&%RA+D1HeY({a~+wCTOR-]H+35gw@1EDD5J9p%p@2DYTeaR?kzEtFREz(1&Fvz@U$R;nCYp,&7pGAR77kTO.]g@f7OXyuv.Tqn!79Gk+]h:mY2gZ-(/$+)Z",
+":w4a,H)2T222D5glp+?j?:)+{Xu*JCJuMFJ%C3/E$UMCH-:f5CVRD;5AOa]aeWE2;Af*NE9DYzEkelfA,]@V%MTJR4C2p$T451G~;MjawZ%ZDZO3+,&:{D,*",
+"NkVMmkX$XtJ-(mX]*~W]2v,w1A1-:+5f,9*@.R{e%tC3f:zuNbE:(u.XNl112~J$w!f)2*T1fYZqZfNAj2+(;O5aZqwgnD441vX:2qM+YWu){Yw%hUgRy:7G",
+"UfkgFz&UhT)E1tDuvX~bu,e?+-7m@E47YWgNWw9:f1*e!/e]1@wH.@nUhWu;J3M*).kZn&bj$71VwJyaN%~2w;/pN!AX3m)aNb,7Y.k?F+:%~&WVl,AD.A$Z",
+"]FU;G!vaa3h$Wby4bbYAwguW$/z1HZO~Nzj9.?~Rg~gtyzy;45l5U3ZWwZ1*@zXh:7nXz9lnff5ujCD3:a$z5j~V-3)A,$M&kg;~lVh-akV1:23W3p$@!4pD",
+"f5%kAJ.~flwNY&j.X5Eb21?VkRk{4JC@mkD&D%qU2!f(TEhn-uH7{{km/k~$)X(~uT*Tnb%7tR]])Yj9,T)?l%e+$1jE%(-M@%jh!H+*hDz:7:.O)U5;wZfM",
+"XWgJElMXwU?kAt-(g]j4zY$;D1,b-Yb5,Ot7aYANb,a!!*m9&:kM%]E@Wq3D1&pMTtkft1pyq]H4@,9XYp~k)/G@2A(2Vy*Jn]%yF!n2X,e7{.qq9?HAV4]{",
+"m~.WjfO/Fyj57HDb)R*CtJGY.V,{av3Wt.-:;1]2D215,?!gaXu~$e&yEDn&lb1ajg~97/eZ//].n1@NT1ROv/7ejHb!nl7m4:GG%4g]pCmhk4Gn&!:T(,;.",
+"3FWEOA&!;?AOCmb3X/C@2R7ENaw()(zAy4wt47*O;$7:FOkyWw)f-Yb2Z(O1V%]Oqh%1h13bHX$Y3Z@hu,J$&HC?O&MEn52:{NFby.Rg1y:Y~Ck4?b,M)YJb",
+"(q]JeFEOG:Rem4Hf1w(1V{++w;Yp-gNN/v~J5;3)-*g+;w*t.pU-{OWHj@EZJJz7,VX9Y;:F+Vfqbf]{5(.p$ZOz.k$O?.j:u$Jla.1R1JkqkJ4;a+!E]Jep",
+"n~jmu1g{)Vl]YC@{zqC:pwUgw(pUw2tp&O3Fq{bUn$qglX+?Ab;@/JFON4.579VmG4nTERmZM/)hzqVl9A4a;(!hk9uDMtFzDO%-Tbh(wgp/TVHjqwj?X@y@",
+"Z*-~!*;mJCRzA-ZDAf,1%,Wp;)l{eN@MgAj?*NpUW59&!Uv@w7GWe]zOg)/Vp+GtOUD(JFM/a,g5@W(9&n@%Yne&N9Rphy%jJ9&NOAnTw~$+Tv55AhMl1,-7",
+"O-ZD4gwj{G2)H4!7~ZEnRU$3Oeeqfbz(vU,wf3uOeMf4pVe*y7.13g7X/p2GHETElm/zRtap9enbM{*t~OHg&hF{4g$N)z-m-];Z~v2gNDhOw)X+bl%MzgeH",
+"1)7M{*T-J;hDH~a,fF~V*v1af4,!{n.e%~ARt$F/1:b{lX+(X2CaVeFGYC5bU,,,+9@/k(FXJabETu.q5mp;vNRC~%MTa5mC$;~Z9hq&1qGu!,9{1q379-nl",
+"],Rw7v1bp/j%Ttt*wj5Mh?,2(~m2/uT{tT5~:a3pm3)uA{!WpuRW4Zty9m$w7?5WZXb]mC~C,h2tXDvZY1!MFb2@~+nF@U*Z!J23p(H/%!w?hZ7Ylk,tWa]E",
+"UYEg);.@9eW$zD]9Gaj!FwqnhU:g+A//@yqHOMTXXw!YpY%q?XD?9$n&CY4hhJ1gZv5JWHYAfq(4uefWkbZh/WG!&:+u2)5+h:F+UWDEW:-)mhM))GD]lh)h",
+"*);bG;wW+v{1~v+eUl;q1FnVWYDTM1Vvt)ufgOW.v+nzt12RhMTb?Zyl.mfMq1,9k{J4Of@%YY)mJbg3{bw$/z.n+*/?2C.(@k,Z.A1JNXJutM/k:-e&f!vY",
+"l(1]G7&MtkV?N$!Wg55J5eRz?~v%Ob1Hjn?%2{q.hJDq*EJ!V9wyTfglX5?{h1aO.eRXM1j5M,]e/y3X%Zv27W5UWR+u)bhGqg,;M.z,7Nyk2hX.*ER;z1(j",
+"1k!OgGDO4jRuwMp::ua4;+5+bDJngEut~XRWy5gZfZ*p4@uwyA+v!vmA9%2jMwYzq1VjG$OTWp.E./1)y&tln@JO;4k59w9EVGAF*/Jb!H/mq]tqj@!Cvg.h",
+"55~?hM)C-Mu;JObF-!O(45FeAU:W]Z,aWVZHYRb-%&5V5DTytl!MbJD*a]h)uq1ktb5$5~ghnq*bty!k$n$k~H$kYVz3!1JmGOJ$Dthv2zzC(Eg*anz/?CU)",
+"HC+,v4{5n,@%~O-k~$qjX+Jp/MT)$VR$9@/X]A)+zM?tlwMkE.jRuTXtgenh$wGW+DAYqq&f:We%%gATbOb:{mD$Vfg9eGjb~VGpUnl9Mz5G19glJ)(~Wyge",
+"X;@N59{HRNmE$f{*]]:h@q:!X5fRbYaemC%J~~!ffyp.)A5n2qpHq*lt{&$5TE@Gv73N(2q:7bhX4teD?@(z*//tp;:%bl:,.Cnk93b(ZU~F~V*-AtX4Hg19",
+"@7mX52VORtpN5wC)WeWAwlOepV7VkV~.W.e(fqYj)a%%$RfH&ue4,t//5HZf.fv%T/,1H,.bgV:ym)aa*T?{gWJja@uZln9OgkY7V-z]O4!Wvkm/UupTh~h4",
+";eAwmTlON,/g$?WE!@O3g2.@J++(THe)5eUpX{@53,VH+k(.T;mMnq{Z:ETO@(g.z$/%eD$b@4FjUZ$g{OH:yv-9haGaTW&p,@jbE]u(/+Gz7N/t4qXY2+:a",
+"Jy/f?U.?A?DN3XzMtME{@(DbAVmfFpk9~t(~kMl9VmX{U~ymv?Y%HaY~b@kO-Dm5%;zF41J(D5/{$hg~mF:+Uw3bM-yVOqyHE5Dt5/@TF1+5klv!OT1aFJWO",
+"n*1~wAC1y*(~3jRyzMgaZ7EjtvJ]jnh7nqXtkj!U42!p-~E:Ryk$227W**Z2JpYq($YnU@XCe~aM4aqCXvj?&777byNE{N%U9AGeyD2Oe!u;9;7?VNpAZh-T",
+"/h&b.q,Z5WnXU]1;ll2q?2)/gZzhR-U{NT&k+/mmt,C*1Fbl~jT$Hvw;zyDZJzzF(-Z7*MnW2RT/]HJz/qV-NYh~V(EmT!/)u3GH9O&+1GZ&kE79]UjmmUqR",
+"Je)9f+w2!D~]YYT$ezl4Djpyy.3ufU%~~l7A(7hn?z1k%AzueqlJCGY/keqz!jf+VUuvN(CCkt3F$D:jWJ7a*G2Eg%DzXA-).]RO5XAZAyfDN3NHUpg%e5m?",
+"3O$$.G~.l$JAWW&T~agaewu]Ez4]FjhXA3z(mA;RH72y$3..A?tb&C{UEv%w9fT{C+u(.&.E5qbO&7@4h+p94twRYN4FC5E72F:t)G%g~~4e4Z&~;J/-9U*V",
+"V/fFOC)G(k)gU~vh*Ob{J21D{9hty!22e3@!:f.UezvgDUAq?.gY(uqFpEg9{am$A)7aE,$hq44gR3*?m.z*]{]TJG-MZ7-k)5]fe{VX2w*yDgp:zNYA$e,u",
+"Xuug?zzbV{v;!H~n1nyRWk.yR:?C/YFZOTRVY9vDFh;@{RT7e:5kn)GNC(~z).W(@Et]g]:qaE..:Tp]vG)3a/+fCkC*WW34nh7](AtDC@2C+:-OnD;kD!X;",
+"Fjv-2n(qaXj9hzekA3kgEXf9:uj$zJ1$pyXC,tmGlF?G1~7$D+q?m3]h]e9?$TeNk(yN]lU1!w%jw4vhCMeO-~$.l&9hXCwZJnuO$b](/pgkT!ROvHnZlXlu",
+"7]v:9vhwlhR4X1tp]?&A4Xp:g)TXnGDmJA/tgzfuJ/{,{:a)e(NyD;GbX&b2*FeXD:WFqHW3h2vNug]%*J]~-N5gv/,f3w1l3wOm+?*tpY-&2MJ/-@vn~Yvq",
+"7&H;Cl/fN!{%leX&CTyzy-+3Y!]9E2VF$a;:!HkM,.q~llhyh!O7{tC1fDFYgYN7*jFRt&&;11F*UqRlu@WCX5&e2.C1?{gZj;TYlTypNqmW4/F,-uaUlYeM",
+"/umqFT4J4,@MEe5j$5:~C221$7J+/]D%qXzvf3lEp?)/9qf)Ap%,?l*z]2e-Wku{mOwAZf.-!*M7lNUjRYH4Vtf):tV)FHN&WW;@ObtY94yk!vJb5lJetY)h",
+"5O{e*.?m5X&;/V~m]aGpN1lvUaMC?9T%9f*-pu]C!?GyDTvAEq3bF?Vuf*ZMb&+h/{7j,,1AaC1GDu,2E~EYFae,lMzJgh()y&.R5WX4+/jqOtpb?{)OaYmj",
+"@(yjCe*ygVHYTmjp]]RfFh5;7RCt.ADRZ/M(9p:RU$A@FwH.?v-?@Ob)J/RWZV1/bf1pA5X,kwuRN;FY5Rn.lFC]D2t2evG]JXY.pn/fu(h*4JH&ZN+tVwZT",
+"/1?Mp*zMZlFeJ34Y(${:RWyDe)2-y:)/F5,yXhCAp/m@,N2RJUHlH&@4EyEZ.]1GC,;RnEjGWm+vkj{Fh1&R,uY(k{JHgm7l3.1lO?Ejamn&u7g9&D]a/zuG",
+"+e!h44:v(+uAnuAgO%34X(nO@.qJH,au$H)n(OfW1VNlt5Xh49)DCmAR.tCyVEq1f,R7&:D$(1+t)VfwA?X{j+E&.:V2,WEY%XFJpvfwAy1/~DX5.HZkYO:k",
+"uG-&X7Rmjf@@.Uev@Cm3q!OqWyz%UN:JXY7Hv*35@Jb?a{UYWnR7e7O;E!TyTeF:h1p9-79ZmlvYAjf7)(Eqw~Jh)z;j1RZ,hO.aO{]EfbwZE((h7kJ!Z/G*",
+"tvZZ@/+95H4A-eZM--+7W5]MhM7Y]eV3T~T%GkZ]VVlWX7mmAt4hX&+-a)N;:2G!Oz)C!WOe3G1*;$k1yGfG9]/&mVRpaHv7kEJF{TyN-{E*vvq+uuyM7AJ9",
+"9V@MF5*jM/VYm]44*U4A/R2p-)hG3-tOqURtt)MA4pMkt&A,$1;v23JaJH+9/&D)O-a3AnbqVjE4UZqu7TFWY43N~Ukjy,9pbb!Z(V3hn?/hAJ-:&+9)Y]Ey",
+"lfk.;2*%,FVR3,gjyWbCt3nbj.G.VOqE2uZ&]YUak47Ch;vt-Xh/y(M.{OXRZ:jGUy,;Rp?g)Hp!7f@,RNOCWR.1bmU$4VWy]u(,)qNbX4)3w2@va(meyl5+",
+"yt9k(Z44E]75TDl{;V{9%9YY2NA]TW*?]ebA$1J~uZp,wGh&345k7CU!MNznHefnXh)Xp3?@:R{1;lykVtz,-pqhkX?;XJ.$Z;.NpRah&Z%DbA2jJ+]tM&wE",
+"(~VJabTYGUzW!X@(?~v9~q(nYj]]NFf@Yky,%9mh$T5Z:Vk5f)bEZyuHkz53j,)ZH(Tw/n;mmJ3;%4.2)UFwCMpE]lCN9H$5v))$z!.11vu&3;]+,)FT~tY:",
+"-C(m$&E];wF;RAgkWq-Gz~?E/-@Dk$FFCavyvV-ht)T,!WHMaU5.VHNt+/5vV4f4-u~q@;{{,Ju&pCu?1&VeXhlg]$Z;bWn%C+t,+w{Y?beZ5/9YtkH59,7,",
+")7V$5?qRgY/g+4ttEh:glEt@V;DM-z+Vv/1g~Ntm7?,Nwuw,qY3@fUwz-(jv&-l5MZg@y2TZhEa/uTYf${?zDGae@-qfk:gN~/~4hy~tGzZ&3$T+9Eb1Y41R",
+"43O!@*-?gz$Tat%)ag!N*gZg.y@gh-&pUU;w%T512lRU:F%RGY9@H5!O.l53M,%)TD-M~NV,&AkRF@Xl)uCGy{),9U1u$5DN@7kN]vt]j5HH);m$$w{Vyf$?",
+"yhU@.y$~3Gp9;N(;AD7RjYE{;yF]W5X4.ThCkz/Y~3~eR:fU.?3C4Zw],:22CbT{/buMCAH;,Nm&yyTGUk4Fkw2Wje1bRlYkpRJJ@kNU5zhl1wXqlZb,)qW4",
+"N]9p3-%)fj]:D;;z4{E&5/lUN&/&E{)q-VNyUFGwTavOZg%1Je%--D!A@AVYuYam;R)j$C~UgG.WeaX!4-5A-OMOX/Amm$XF-RHX+2a4]eW).Ng4gg1f~12)",
+"!T@]gmfgXG,A9Z)zV~{%p2nwHez9v+M,(l7zO@1z)&~HpyOa1Mq5fjFRjtz.wGM3/ZHvFyX-9*y@:vCCkav2&5jn@yZ;]XJO]J1Wv?h-Ye.ZAF%z&G9lv,&H",
+"+lAFTHWwDyl?fyuWe?DmX:GXf.zMlj2%1W7E&4H1v.+RE/./W:/+Y2+{5lH4194D?H,X*N(3A%?T{5X]V&v.+.j)!]J;faNA5y+5$kpUHwh%7X:wyVR,+lpX",
+"JVmq@Z9;{z&*V~g:n9hlYFp&pFGZj&JwAa(45VG*ue$RRv(X@lYRG1%.pH9zEv%jN4Y%aj4!t:WV3wy7-)Cwy]DgM2aF(A-)9wR&RCAqTM.-7?NWFY/7RX?1",
+"+&pgM,?RgEX~l$bWk9]{*nJN1]M)@;1jX1q(9W;Z7mH2C1!MO)E,!eebNT+*Um+(EEMbh*)Z7z*(WlpZTm1gFD]hX.p+W*jZC&*)?AJ;z2Yp).;E)ApE]nHu",
+":)mkf)$WtW5,Y!{n*5W)]jJA:*E9V($b)n?Yyln]T!*73.,2qHWT]4!:pW!A,/2J-4Z&wTWuA&ah%%k4+(JA!pe@@gw%4p:fDV3b*Wu-W5]zaV$OJ+)9{W]&",
+"g,~yf]u9A!jFC4-uZ)q$!Zm],uZaNZ19ygWb5HyW]4;5kEt,l*zlpg@R:h;N?VpVj/$EfMDNagzz9HF,+tV{Wk5Yg,%hO*4Y{5z$UWTAjl]4j.nZ@Jhu&kq4",
+"~JvN..YMW.!(E9.O74he~u3GbD5RukJnX7kn&W$Tz44Hh@G]lnwN.,?$b%C-e7zn*3qCvYJ9l/j-n%GXjk2FZ{AE%v(VCD/:t%%&uMw%$R32z%~UvV@b2O+j",
+"F2meV:mgM%{j.N&n~(7Dq1@.z){ARu.N5EMvNmw1MUWg,vfOf$A-7/vJF;vaDVF?Wvg$,D.f/O*Zl%wWAUjVaWuM)yC:H(E.wt2DpWC:w~E(3Ot77G7G+CwX",
+"yT2%~E$z+w$b?!U4y?+y)y3,kg25+jq2;nnmbf:CN!p92U~$M*fz,77bzmmA9!O:X/41*/F2q&E]fCZ(mwu(j&WelWZuN%!YD9&A+$(zM@ajeN%Z!nqnHTXl",
+"emYvwT1u@Uh!/pY:yWk~),%&4n:v2+]@j1EEeRVYY?Dl{XRfeJ,TW;1~WU9M1lHyy:zw(YeFy9Y(:5tawXH{N~WJ5.qeA(*kebHa33~n2tH:k4Xq~H./j4ew",
+"aDmJm3%-Dw4UR47HOfezN,tly-~&/nN;n$ZWkAy);m3@5AZRplF:1Jl{A9N+nbGZ+bq~)75W(?twO@R5tlbaVu]Dnea*4uAlkR:p4RZu4yD$z5&~Zn%{5pjb",
+"tw-H(Y4N7W9+C!a+Dye(mR@ROG,)TfUf?W9$*DRN*M+U,hUTE1/7*A29zFn$y@,F7qwwup$z&]+XDW@jH3VT;wGq.Z&7mM5%)G3bM&?$?bk$1,knwqMVt/zw",
+"gv/$/Cyj;Zht,;MT-OU9AE/Zmgp]wX5UF2zO!W&WV93FNalZ4g+V9%jUTF9CwkqJDA(-9;Rm4;&:/b:;5jzAHA9WZRVYa3yY@,HwwOe$3(Wv~HN24E,2W-aH",
+"!z@:,%R~]Hmvm4VDVw,{WkT;13;zOR.1(DVJl{3p.ybpTDAFa$n{71Rhk$1&Z.tm4gZU12X!EjU]44hM7k5]~,73O-9/!~&-g)Zyz3AqhpF&G?(j9~%!Wblp",
+"uMa;a3~2OVh+;q(mZTCY1;1q&R9{n%ZT3kJXMA(J?N5Y@a!hOta+{)9bC@lUk?Xy3p)kOW)Mk;2/G%M/nElTGOMT+l~)lJ9(b3@(bnR(G2kOaEX9J&?D5%l?",
+"fpf)Rbg)hG):EONy7k.X?X{&;YGVel{umap9UfuuAH;k!X./wE5+RZl,JnbVpbywM{b?JCM,Hm&aJ7mF9k:ZM*/C&Xq%?VN$1;&-wzX(lgjl4w5{-m@@!{Fn",
+"Z%lRMj?Au*/kJzDUlF&XljO5-wH7;4w~aEVjT/?*$Z-.m;MCFF.lEH)-jlO1DOC&At)qTG/7qGnE*GE&yJ,:1Tb+uH;U,b-J7MZ?J7*J+jH:e~l*O{p~z,k4",
+"eARu$,kg7@!uC~WFg;pDgTj24(jt!u5+Mqw{w&,+neX?,luU($%;+:AbWmF5+;D,J1J-3-;9*vftw9$b/m;7lHnGawO)wO$ue;W/eHgYMkf52bOfX?/jbN9&",
+"ayjUak/?UH.4t7N~T1&@n3C!*M]m4Mn*yu,$4ZuY:1XFA7({:JbEUJl3WbbT&!NZ%J$Hb,;N~+JyNqa;&uAZHvgh.ph?-XZ99;{;27:9e7a1?2N+y:{gklg$",
+"!l*WhA5gt{eUF+OyhHy~-h7nvOyfCWv~;E@F9-JEC(Hj*(3Tg3;W$yfT%FRp3N5JT5?Mn,*Cv?.;];71U.!*{Jkku7WHlfM)-)kv2p:V,;ZFeRpgR%5qFp&R",
+"(.]@:h!.WlVnfZt1Nl.Xn:z5fzM.YC]Y]*?u4m.puT+pY,(N9N5kXvJybvY5$p3*NvH)et3-Hhy1~-9!uuh~OAZ@Gg9Fe~b:l+Xl%k(Ha$!O@tnmW*;w:vaJ",
+"TM{umRM5H{)%@%pqb?jRtb+ptZ3.D*pUg]TJfG&D!Jp~g(Hth*VMb?Vj3;:,U*a3Dv@9E+]XWC9CX+WF-]+qUyM;tv$$9Nf]!.N7lvh:bW+{+3z.@zA3ff!9",
+"/jhpN-?7M?;E3@XmG(TG4EJW2H?95eFTbT)HZR@y,;aV&~9mp%w-NVg/nENGJ951C]l)$Nm5!9C5kDYh-N;AV)$1gG5RO4Hw,g-j5]XZOV&z{kuzJ,%E]MU$",
+"/qagwNUEtqz7)VpD1V3z~n53*NGOq7gt9mb9yJCM-pYCwN+H,gUYnV2$JYy]O7A~wm5E(~p(HHNglWgTWTqf3kj:Fp-DT!/g{blT)njlOv(DpE5OG%M/Xf.Y",
+"pYeC5l+(mnV;CClA.uu5hXDZt*WUbl]J:7OAyOARM/N-lMafV/)MeeMj{%UWU$?/!N$Z!FAR,U;f2*f9WDf!]9UV2Eh;J]$Ya4leAU?,z5MyzlM;@:ONy1mH",
+"Ap+w~mu{-g{/(pF)MG]H+)Ot&RCTD5Yyj59myU,ENVX$:hfq1+E,eRn]wayMy:Z-.?2N)D19fW9Gq21h)1D9E!XpRfk,-F:W%D2z3$Dm?F/a9j!wHY!Agp+Z",
+"gkW,DJw%mgXG2&C9WEf)l@EEv/2fOnMzAW5TYfe7bWwaNb5$Gy(V,fgyR?WYvO:lEh;+ul&Fw?*w))tw1N::4HfYny%2teM-GhH11]DAN@w2CJhh2T$bw/GU",
+"Y~).zpE$ROFg?55CZ&lR@D94Y)z9,f5%thY$hN+TnnwkCWY.fE9hkG?D+R7Y+Yu?%JM-9p3Rhpum-V2XU{@lm@tt)z(Uw~&gA!W~TG];$ueOYV5m352D%+HH",
+"JJ9?3w]AbD{JmG@MyN@OG*C):/n?&&k?qN2ky@qkE%Y]);CAHRT$XeWDz$R5F;GR]aww@;O]Y9l1-DJ,$2mb{9zhNz.fh!vVVq%;(aVne(uZ*p/Chwt3!$1,",
+"!e5n.t!FE;WuCaqRE{uH499O3)b{paOM*@@nq,:-&;~huqM/;2kXf;;j/)2N??J~h5q%Wtafy215{u9pWTJ;/,14ypA*,)W{bmZAX){O@7u?W3!+JMugYew.",
+"y*mFzG!ZgbCWUH;u&Z;JqpnWwu%C$2JM.@:2hZT2p5G.HM,5M;h~Yq!9n@{Uv*GDFZpb7E?ZHyz~E@/ke((h$m%FwHYqX9:l7*XTgn3fzjH&:y2Un(!j1ZlZ",
+"g]5.*].Xv;av7;$)({(e3v?&NXW7qYON%?GYG$N14V~Ewaub*W?mpFq/aNMYlJDOgze?]2zHNt]R]$2nZD7*MyVk4jT({gURg%DEU%f2O7@WO4f@1~Na$~Up",
+"THq!Ng4/&Ut@tnRl]TNUbf1ZGMY!$Hn~*nG7m,)f~-&Ug]@XnVma9jq+aOAhEMEn.a)V9fhvDg%G;GR)%m+JMm((qve@$W%VR-2.a.Uh!TM27nT)V*4k7tH*",
+"**]u1TH5zJzG(3]:v$~Yt3J2zhwqgjuCCf5jfJtfJtz7:YW$1Dvy&1:G$kn,lj5g9vW]:n-vwpp{J25m]wG@uT?wy&lYHOb5OXAbeyHwk]bG:4%-1MgHCC5q",
+"F!w{t(+;)wwJ).fMVu~mYyAm?-jwww{4Zb7*y;vRDXfJbG1llj1pN,NlJ{Nuk*a*Hv(u3bOy-Un;D):54hnTF,]ZEXW:&EX:b)hN@fyZk.ww+Ub*]HE@J)un",
+"katF@&ugU];!%bu,;t5$t~eM~tHTW-q4a{-]Yn~YeN-y.!Rl!,4N9utlHVzjGRCb?kZ1X22M-DH$WeJzam3,,*:zmey,J*RaVJT%((HjtFt.Jey(m3@tX51&",
+"Eb]G;MDf%k/]Y*&31TN&weR~.V3zblt]9g1eDek4U1TD**FXH&O7fAVFb:&]%X3$q]kz{7Npl:?EWp&1MUty.7,T3VnRF{G2hRzfa@XZ)AlRhNhZ9q.Z]gzD",
+"@]Ff!9+fw!mfHa{h4JDwGwTkmCj9G$(!h+-t]Ykz3k%@M~72O)%2AOC,VVZRUYwH*~e@7O~{mX@l,W;@:gJh]qWk~9{&C79fn;lXR1M-)URTzNUw5f;Y7Cj]",
+"!vYk,VC,FZjNC9yt;uMm!@;wj()~14,Ejjh$]VvgJRpDt!&u-N(?(5]v5kF$vUC)kk{NVwq@MY54Oj79%]pmM1;*%eal:3p.Z:tmJO$;H{Dkp1URHEDyRylf",
+"*!@{Tmg~.t5]JVDnyq*uay!TmN+h3-w3)F.qt,/+b:(-m@3Xan]u~?U!A7b@b2,;RE&{AyT?(uquR.9]Za+&~FZZ%G.WfeVYAyThbzFul;(f]G.t/wj~Tw$J",
+"hjHO~R7@+Xq(w7/l2A3z%J%3q;VjDmE1-~luw%vf(aXAGAWUbA-*ECM@7.FT+mUFY.t/b;9$q1Y$yA]7lqXjATtWA,TH2hD,h&9O5A(XUkXVERaZ]bC)zbRG",
+"!ER934,GAvfD;vf&{vYGYZ-.uA%+m-w-n3J;J.RRN(t.l-Yja3CpkGq9G4zTh$HCnH/a~+,A-MY{,?(;y]OW3q5FF?y*ZYOW@3lE,@z4@e5nDmv!wTZYahwy",
+"1Jyv&a?+XWkJF-Vq]E-F;U)4O.17*EyCCnMAHwYW?H]T3{2ZWj@JpJ91!1T.!z9+u2t*Uma:*C,q,W1R(OFU.bYkwk/eGD3ne!kwYAXqV23/C).C29mTjHRV",
+"+5e/UtOTmen3W!g%f@eg(9yT/J)]m?Mp]Dk/q+u?Z]G@$Xe{@)tVh5p:Z1y(2pOE{JGnvk2$2mz5{vZmn/?kNlG+)U$-hM9:MW*?13zzZ4OXj:2N:TlV3Yyp",
+"gq-/A(V%EnMwwqOZ*a];gYglOb)(T$D9Rf9A5DEyf:*NX1Jp~:Xy!aun12?Ry~wnhbOw@zJ-nbYq%v+a{nAhZlFF/MlwZ@E?N/CVn);vh47b.Z!WHY49!D;:",
+"Z4W:;aDp%72(%z,AX+;2.@@Tl*bMybt1vW.jWX3{j@ylmja]WlN@Xy.U1tRA4NX!RN@9eOwOw9/4fNTU!@ME7tumOOeN)YJXhMVk%VmGfe-q~;AEC/FJq,$%",
+"5@g;aCCw{ygak;A/khHCZ/,,C7%,*,**M7WOgbw$jJE.5V%~1@XRM2&f**NA7A/*Cf,~epOgnU4Y1/!pv$TfEf)-,;5,,T$9-A2ghNNv!TmE*G;&OwNyJWDu",
+"Dy3;{X+*tDWJ@k.NYt(*!%$Wzz$OJ)Hng@,E($UMe3$:3DVz:.7uknwFlVY&{zEwae-Y-VeT);/mbHkHnHtaWA/(qyZV!gJJF5UUTC3lG%21vqflwt!OXTR:",
+"-W%{3lk!DO2tnzU/y2l4ghR;k!ZbZv9jRu*%/*33v+OU~,Av2Yn-F+XCZ:@*Me5ya4wt/G,b7ZN5{w)WHn:4+R2yWzpyR9H4/3p$&~)YFtOD3@pqOm:W!t?X",
+"U,9fl-&Up$U,GlCupezq$VzGVfnzbO:RZ?)Dk9j:Z)Ffpz?W5(&J5j@pkE.Yn1CYaRWXCA:.w*Xg,;ZDy!]2~:$Al%@(nZA9~zt*&%%l{3h@~Fn/&Mg2~N;j",
+"YG?Gg5OwZ*M9Ohw&Npqup7@gbOCGe]lmRkJhNMvwNVMu~U*tMX2]@.U@2A,luAC2?%:M5VV:{&2hWfFXHY)A.{l?2aE:@vvw1M)q)%aHEqZ*J~@+.%2h7g.U",
+"~z:*3wj15fCYnvAVtz9G,HgU1HkNkajuVGp!fZ)Rk(3*bWT3e@pY;k)1gj*Y$:FWW&*93FF(uubhy]nT?$~{v-)HwO(3!f&YeOUE+T,gjzkAA1D7NnvT@HDp",
+"]1)gOj3@aF7lRG%pE;.7H&tM;tEUfleXOl*mq;4F-kGZ$/??5RgGY,M;;WH(,b/--$O&;-T5;7YYgJ@emn,Y4vW{?M{(CFm]?&;zgfv-Dfj$52T,TX2Rj2y9",
+"vN-pyA-5CTEX%mfa1@@~VmFn5OA%]WV1h-YFN.hNgh+OEW.k$3Xj1n+vHOqf&u!];7Eqh,;!w7npb$pnO)X:X/F&F:Gg/5:*9?4u,,XJyl)9@FRgU:+3y~EJ",
+"WjkCC7,:vl&C&D54UwG.9Tn?@+e1hW@1jG9aMv{$5e?w]vEyFn&aDytYUCef4Ymu,.9@2k:u?quO~wJJ%+e$O*V),UlfU,X4e4jU2UWC(q]y%&tn~5Uzn4yb",
+"feJ9AY!Z@F&h9~{]Z)Z{)&2~HJX+hpVEN1tt!W;tnR2-Cq+Glz,JA~v*45Dey?pnN7)3!57mzA~Gvb*;599{:9C::-7z+MzX-3~!3M74{b*ma37/a)(NnTae",
+"-,$Nv7b%Y];)]]e{G:1v;~AHlC4mOlyZu?X;]Z:1vWfywG!C$GjF--wh5YCen%qp1,Ou,z5Enh@f*AV.7)1p(]wbtA]V2J*wY$.1RA3,NUgg1&MlkC?9f3)X",
+"3,(C%@WJ?HF2@?4qkRyG.C+9ytNR;4{3%,?{vF5a7H7{,RUtCUb7@RTXz;fNl1~qjF4e-bT~!9-f&N)eEm:4JmD:99NpCN:XM($9f]fUEVzOMZ$eC5Ukl(~.",
+"tJ7w3G.N;gekE]3l&,eu)2F.u?-a9bpV@FM.we3A:H&tH)qfE].b~D&GA4@!,Tlvq{yADmAa*MTNR33aY.kC/%C9pH+GJG(TyG(+~/He2gM%Gv+F7p)&!pnp",
+"e.wCZ)OFDYMOE.vZkn7vtTtAGWF$NJnFRvvzEg2Xp4qu~qX?U?&+4J9O:+t9mywy72FX%3W:&zp@Duanbmp4AtYnyHk?U)Mm9V*lj413f7UhZ:g;!/4?W$Yy",
+"V&J~:h3pjE/:a4g!@eRUJe2tD]TzN+~~haUe3w*l(;qaFp5v!&mWZ(zg5(tmNW4jMZ]y-%Ak:7?1OOV@$UvY9JCbFeZMMz%WjYFU4b3;G~uHFO)h-{FJuJT]",
+"p7T*/FM:bnameMmHDpVka3FOnb14ah,+::R1:vymU7O*g/@54H+5;nvf1V1G*M$lnNNR*J+-nmF3R.zfw]?+{l2jzjJgu1%:gFAT3uhytWzw9~+V/)Xa-u9f",
+"hJ?!yN.aO%$ZT@1qXG3v~$O/1RZA{unZH@yU{M:$eHzyyJHptTM!*zYvtkp-%;V;7zqR%tMZ~yjN4,gD&~FwTe&b+gY?U?.a{$~{pn:q5n741%YZW5:R3/9E",
+"kzZY{e{-W]mZTZ%]JH5qba*Ta)tO1W;NZn5nk)$YJ;$zgwf.nvG!G:@bGTC+{{tDA)YTjT.flOFTaO)bXz~%N!{w]~t$@R]w~tvl~+yg!W]]z]EHk]T++mgO",
+"bOu9vOw?+a%Gevn4pE4(AtR]&NMaplH]j+.,lb+MazZ+Te:b@wn@Gm7%g&RCh,7Ej*/1;!!b4&MaV%uOnlgMq/Tv$+5+$v3NOweJO,)jkwuD*t,EU44ye+V,",
+"/Fw$t{FwN~%w~NvHw?*9:,eEVYG1]Ululmm?h(D2zAtVAl1D)nUghk%9F)VZ.leuzV*(.z2:jy*$AO($nA;]VZ)e1~T7lG]1y9TM]7C9zkuuH@fl5ACvTCM)",
+"eFb4E3U/71w!gHXu,D{~MwlX&2(~zFb@3/q!NNC;t2Mlg9)@m&Z59q$2jY&ne/g&T@N4X.Tf5pXqA!z:Z!JVGmVYU:U(jJ,*Cq)l]F{NuA@ggN.vvyF&D{bh",
+"?&m1$$h${74p(@39nFDUXeZlOlUJU-3NahGw(4y)+&vjlylmVZz,~MfY?@tYuep/UMw/$u(-!?2,qHWM1n]aA4WwD~G3M]D:.{7bm*N+@u:Ra5hXZe+DD(.9",
+"-W?Cmh:;n]tzAk@X:+7eEYyT({)Zea~!fFl:D;q4UNk7~HYAGDC.~j-&na:DU9]$v~m-Y]RyWb959:m{!MXh!y)D~M;/qg+uWZ)g2fNgf$YVvg($$JF3~YvN",
+"*kO?*:;vU.Ck~bNnbAk+-vO!2%;jC*?.&~hJ&Y9?eTR/AGN~2n{?bu9hM$Hb3R%C@f!$y{YO%~w-]-RAl,(/+7X,2NbwE)ze]au9+5qypyu3hlW*&$E5ma!v",
+"?,eTj~N&W]ep{5aD@n~22ywG??+*.EH2CE(h3AjOa:zDfGbYOv5qCTG1AX+&kJO{Mtg*$t%33@:n72(He++)U+lOy21Dp-)u;p{v(UWF:%vEj%(4z&M15pFt",
+"b{w~bp&4vzjmYjh(N9ODRqV&E!%ZyjuG)]&%vn!HR*{OVE3:f3))@;{.HC3Znp-uZHn!g/11q*TMMC7E.JuYJYW{1hbz-Uq-)R@H7yHTqJDj2zTE!)q9gGVV",
+"ZYgHutzF9]~&X/Wnb:l/$FCh@)YGvA!Ym2D].N*X.FMlm:uwnCh,HGNUE-T4G19CDyRDYF;zmJRw1f1WFfq,@XeMA{aD{./Mvm@Jn1AyMA*1Wn2v+JHkYe%7",
+"eq~)Xl/%J$V,gR%,:Gn-2?@z&Z.gbYu)m4&,b)5E9a@J{OyjnR?HJV.WmHwMV5y5g+Rv3bt@*VenuwRYTT*a&z:3U1ykNp,G%n*ZAFt/w,$VT3Ok&%u$m.MD",
+"w@UngT&u!O(g;kpN?:!z*]4]9ONZ)DT,Rzmyqv4.wg5yZA)++gM)~@u,,AW9W;O7yXn]X7G2ZwM*1aFfjjM;C~3;A&U&7zh$*?$eU%Jkt:H)(2At!Zlzbj,3",
+"!!3CA%{vNukJtHmu@,-Yb2JlWG.wFZY$w.N&TYF5$(TUuR9e/@T]J&XUJu3ugbV~D;yqaH/W]Jfp]EF)9y5@*%CV&].Ag?RlTY(wp@mtA$En4Dalt.9O2)F7",
+"NF;+.wn+~q7)*G:MR25+@;w$U:k(z7DUTH4/Vh@D-/(bD@h/2X&h4?yE.M+]!wAbUv$u!w;*3DC@+l/tvz)TCgZ.j2UY~,X:9jwMMU:gzEEgbnF,HA,9j2V3",
+"ERW4JO@zJXn]R]:hE)eM;u&EV3DbU).,uJA*??Auy)z+b5/],VE)qDN4O9-aD+/f)h!]Hyh%GX2Cl,~{Ty7b%32bYV/-?!O*+-Z-k,lbHJv,+u*.EA2gMW;3",
+"D;;%YY/q1,p,N?j]2Fgu~YVzy~glnH@4F]p3m1,lGzXzX4juv,h.]MN2/tVe7H7Z&%GXhAV?pGk{5F+qyzw%*pO/H:D@W1RNeNvh{n{lg)n-pWjzZF{F?2ek",
+"qMmlVUFp:)+y?-5vezg@huy$HRv]F)({mj+E:uaN1{NV+E9G4jy+$OfbWj:f!{y3kA1XJWWZ){k3R~UH.+!ztC;YeHjwN%h:mCYX]7+b(HFtMfCW9@2,4GZ5",
+"G,/bgm9gmT4/W3H@F{l.3y1;b7Y2Yqen7X@UY{$%&v9fu-f!,)zXFw%{a+EfVyJ@zfTv,~V:?yt@ughR5jw!ElA;%pNVGh@Y2W&G~p~eA$)yf4GZ*:yO:3qe",
+")hf-bN1)b537bf!tezRO5ZU&VuwJ2!gh&-uF~fg,~F!l33F4.N,:TvV,,.+lp.ZgZuDlEu2.g+Wl,Ypb1@eOkOVyjZY!abX(W!,b&lGM.1REv1//R)Vmb&!2",
+"5H+~)(AD4F~/YHOHA2YhTN~NCthAl%5ju@Raz+2yzM.lFt:1VH$&OzmnpJ$vuu%.3t+$q)pM15HD,lh)q%bV4]W$fD.C/aZ{FC!G*-U3{H;1GkO7{!al,f@X",
+"nRk%11l:-v;y-/t$ANppqCzn%$k-O7C@bND)&langCRjVamlH-AJJa4WVh;9UOAyq3bgn)]Te,zmeDUYAYX~w(${.Tlf)b%U3t{%Ny2ybV1ZG{pzf1!$Ng-p",
+"u;Y@(C434~+.;4w43XuZJHN!mWv3RZb?Y/$3wyn/XWCn-!m*1]W+{4bFm4m!AvZ$HJT;~k1Xjkv4Cfwm-C1;yl-;(TwO~-{etUX4;WpwRmAae;1:O$]O;a@V",
+"W)y-TEeYj7UhG)bC7F+ywp:3NE-E5fZ?zqRE@//CY)gJ){.gZa%t21WJ%t:XV;y?!lNWVG{nNU+UmlEj7!AwqVYW;!+qU:%b&Y(%~(&-F%lV!4lERpC;CzDO",
+"Y:N3@k)uDY,;)/{WwEN3e1lTERFqUtf]!EF+~y:gT/yH@+UNgG*3j1Ek7UvmNCCev,aO,@)!)bfV9bU!tu*zp5JTmO+]~mAlYA@g&N:q/Tn7tu5+t:43~V+3",
+"-{tUe:;9/]R-X?GJ5O:4~yl(4p2U)Fkm4nh~ZW9FyE1)OVkqDh(1hmGHWVpb9.J.2YWJa2Cu]pv]U,.GJ9~O9FqF7pww,q/+;3eV)w%y$e)DU;1&AC@55HV&",
+"1WW@k*4Tl~lCh4qgmX&My/y,1*nj,Gfwn*@?NFT4.3yT:b%EVfwAEj!7&WfUU.kjlvyN?bkm@y~jl9jge7zEJF;EjfnG!%ZZVU@$H:(y$zXyD$%O2%O3(9y*",
+"XjMwM(M*WU{fl2qa]CDf47pC75YfJFk;{3mGNbGm7Z7e3HCqj{{;*GU(@HlaqyRtN]?@+fny~(HMf+vb-JybWG+h*mUJ.R,NhW%b5Uu;;b3vGA%&,?vN:MR(",
+"D.$p);!1($F+(yOeT7UuR1:~@ZUz@A@Z(WHnO99C3Dn)&kyfF-Eg&E/]vf%glE?&p{(~RT-RJXqO)Gj;Ot3OT.m%$z$n*@XX:FynWpbGNjt1(&Z*AR{TU:+%",
+"W5EEv,p/npGWXF%Jw94fE:E5/7quJglkp&WTXRw,!q!$vy1&29?:GYRea&nt4~y*aZhkFkO19vF3Dy(pGjUO?Rn,A4nj+EV:m.O(7D?l-$?.t,ZX@VkvqYY+",
+"VkJAhNvHYhjF*kkqE:@:Ue@(Nk,1a-{3Nba&XNTu7-7{@MJ2ty?eRVt;5~2Rk!h]9ngt%q,7/FW?n@&+V:AD?b5;T4:]T,7l*2UqfAWf:9mAq7un.yHzMhA?",
+"TWZUvlHAHUh/1jHN)@E](pwC;kO(:XnZ9Z?A-tRCT%ZFDTUjwJ%{Tvv*;1*A:N-HGqye$fH%Uw$%kU+Oa33kf)]Fhf35hWY,vyXtm.,/R]hwJ13?whlzNEY%",
+"Xelh4$5*D&M/W,:)9??2$.@~mRGZ/2ZnZml;X3F/UfqC:{5~z/4WWU-J?NMVyOO-XHN4y%w9&9591by$Z1Guj:Tvly3fMXTm&E7V9.akF2F9Dln9De-u(Wwn",
+"C?hAkGJgZHM395*wkm/b5e3:H!:;3h7aE]!GXle$RVOwq+vwhM]X?FFJbYg5e!p9:C%)qzUyf?/p:q$vTCt;)$?XEf)UVnVfVhFkvHEVg:CquDg]yWN7{X%n",
+"(WRDgY*ezCNuv1@.{nkYZ;:aE7Cag%e,.ak5UpEqvE/99)*Rg/wgyg7CCNO$e2)35$*!jteanT2JWj~@WfR$MHA*p;wTE/C.meq+k*4~Jaf-jJ7NEa1hy/j7",
+"/7TX7M;t:TVN@,*Cp*%JYtb?q9bYm@52vWj]v5a12h*%yk++..fyZ29F;(g42g~Y$~]!w~$*e.pTH?gM$wvAwF?v-Y*?Y7~nbY((@$X{Rqy3.:y;@;uJ1*u{",
+"1E$XR~Xy9e.pAHWp&Wv35JX4:7~4D1aleVw*tOvTbvN%mM+R)4jV&h&%laN+E*GujU{7ka]&tmwR-gqn%!TpMN.$Ay:JflUmOlYFyT{O]Nay:m!b{G$VlhAb",
+"&,Y3ZMmuN,OpMhzkAMY?h:k(e@~~UG4+R3JH],YCf?9w4Z19vpnEF$M(lMk-jg/C{&O9!;]FYl!eHgJ!b@h?Nuem95f!$EU?:t:1DD@v;lGmmWT~19~Tk5;:",
+"M1X@+%O%MRMv?XFN5e?h!w)zlewy@7b53wE,tUgqGnu*z41+*+y/M%-MMb4j9HOY-{2YYMO,nh,u)lR(g+hD1O3:!mMyY%FR9vO+]1%?bv$;~!O17N](hFXY",
+"WW!GR33nm!%?M.%1M22N//WRvnE3:*+n4fU!jmt*ZHAkvCwVv&bb$q*](RfNkRUleX-zTy)h32uph*;?J~zE~)4k&a@jvZ?OtW7!C-D(pG!tj9ew(ejUwYWW",
+"wkuTZwVgq99ef{%+.fFOvbF)WW+MweD7@{~eD3p(UNM--;Vv7!zCX:TG]jvDR1MeN].?V;OHDtOV/knvZ(TZ&w2*~?XO)kYq,+;yUbT{Xtwk+a%?bD3Vvtn.",
+"tZ7*h?&z~&kH)/(])YT9;%mbhhy~ZY{O;uN?V]WAT~jNMUR.?pF~jUm1qlAlY-~7XH.H)u5@Ja?4]{2,mj.]5yvq9VZ!j4/5~GHb/3O()3D3:v~3Nb4T!f4]",
+"q?GFnv;~CT-?YH/Fk1)bD:H~{,:;jb~3h)!47UY]kWZ)g(fuY@nuRYRO4Ve-)nbzu/9DT?A3ACy(gY7O.7AyU&z*2GGVN:fkbAUJj;5wnGEGf)72t{)k&H.W",
+"H*@nz7qkO%mzpba:mT;y2O3M?7$DHFED-TnT5a7NA-ONZ)7F!@Fpgp(2+2O(TO?nfzppECF.f!]b:p$?t?)&&WR]/C!RgfXfv{AkVpM(aYzFl5)E4w3W~Y4A",
+"m&2$;wXCqCv-&~(l+b2&*JZ&nMYGMyvDOZ?haEW!E*{V(GTVJja22&Uk7FEhb5/~@45nG)qlFyf9V*j(GWTy@U7,lFT,A,Ob7z/$G*2(@5wa~tmm!7/-{myg",
+"4H(y~4e.(yEXAf9Ta!j:V)1pEAJA$vj~+]F!WwztlOybZ{wjq,:)/O2zqh-hOA1X&Y(:q+Z:aHV$4{Nmw:3?;vT;wtO)h~7/;pYeCyV95v@tpDeXh&+T)t.l",
+"@v%U]Zvk,+~9,MHYUqfWgwhZ4ffC7A)Xv)5*~M$W~:Yv/l~:v],Agu)4FFEEw)zW)OAXtE]bGyUOl@?e~,mE&&y9-@9hHq%tuMenRDjZ!,C$gN@2XmUTmn+f",
+"E{~;{Ylp{%]R~@yFD+U+JAHD+(&J,2ube4a$J9eat?OGnX7)mj92pj9D)FM;3;)AWYu/EZT/tHyT-yR1p9U/1{l-Wa-A{J.eD-n.!:C/]e;-ey{!Yf)hOlYe",
+")X74t+5j1bb$Zu:m5Tb3{TJ$UzmOpf+Wq3{XwZfV-gFH)tnmlVZ3{,q!VupDkHE:tDNg/XRE7t2:zH33?7T{vE!C$CT%/z?jVqtXEFGbMA3!%@O!t!9b7/bl",
+"R*v+$GkObz9N;fb]5C,aw2myUDz;wgVtwtF4?2E94@aVFju@]~4+5R]U&bNAJm,&-49HF,$+DTY]e,1YDje%2@lmf,l/yV7-pWM%9b15Me47?Xv:/MwCwHF&",
+"qOp$Elz/!]/w2Hm,$WEj-ykf5T)UF/D:RU(w2u$U,yh5pDU,hpA3e&Zu.2OwNl7nvtON;4!,CtJ7h$;vf$qYn3!&C&AYFeg2*:%H(&DjOu(7fnA:23($yk1H",
+"q1aAwuU@Ftal/z1%uVg$kpNGm{Zh]XW.HCwZ?aUygbTOU3+!$MN)(GOvCU@,@+,btWnOMT/1DR3O!*D@+]*eT~le$4@mGTu)5*gwAHR?4Mt3F54.%TuU+?2H",
+"VCgFM+$$1jMy@3lhME3]],Y/&?NUv{1,*hO7%@ng;7uXH3Awe-$ujp5@DzXFA%5D%-/ZzN.$ONj)q3GfDEXz&1O1FNAX*UlAl(7{y*~-9.,mZe&M(F53;aN~",
+"9yqVEkt:OVg;v.YD*RqAY,A2hGay!Ob*@5{%HJ3CA]DOT]Ej/-m/Vkek5]WJ)V:bk??WX;99;Va:?Mml-@v]wGFee/4JX44ZADDn~]+u*9%y?2492GWtFubF",
+"F:tu+@.*UV@~V/uFn+z;:wlq-bDGpjZejl!7~alh~9(Z.q;vyqz/tY*hVZ-*Z.gJ1&VueN%(])VyX)XMAWy,%,H*!Zw{Nv/9~1E]-&kh22a(@Ahq~@Z;vM;a",
+"bw7,Oq]2-W7CAe5@.pH+qmZ,q;,v~Xj?C{hyE$V3nN+N/Al?lm-f37mwf@$@]u!+eJm1f$E.1)H{ug(Rnu?{jNp;;v%R-Gv9g+yF4p*%e*UV@ENe~9jluny5",
+"Zhzb5Gg(kufXveA{9l;h$(3-/gO!)jm%ka-1a(ql;h9mVv3u32b7NgY1TM4e];FtVMeg{3wGMqkT;&t3mpjVn!Unef/$7a7@7+Y:,HhVOXV{HTZ!.+*efYqH",
+",,@;eAuhR1e5Tjn*YZqb3;:aaam)4V7a?&jXMODXh]F3%Xn1Dz%Y*mDb29ew.@a?3t-Fnu)l?Ff*{FXG9T]~)Xm]4Vp*mZzHTGEGb*.]%,:tvgyllen(hh{E",
+"/9C?hFhD+fGe.,t]!T+!,&9$7Jve1ynkwf]WXg2N37hpp/gF).CEM9+MNGAh4.2Gg%Ov~%5?RZf@$On,JaJ%bMkf*Rt!kH@G.v*Gav?y{YwuWGnj;9p.@vR3",
+"FYVbfYZt3fq4&D+m7qjwD.E@4DVa(VDufG-]/Rzk:@y!Ue3*):n@4T:z4DnODkpCqM&+3/2/@5:kjGn.tHyE1-m7,?vf;mt@X?!g!?DNjky/9@OmY?EJTn/O",
+"NAtnG1C2F$YaEflkh/Gg;m)35259T+R7tU.f?9?m%J@9(Ez,7uHt]q7jXkOJCFm1UffM/?F.%X]yqz&+GNz%,a~9tHn$Aj2X7y5jtDt:4&;F?H.{5hh;3YA9",
+"{fbA12uJM-eX;!,aAuEU*q+1.JlEW/MtwtX+hXG+!qqT@UMOfON*~V35NA*W57%)qltyu*HheZfaY.GuZ{vR]3,Xh5;NJ@f~@*4y4b)(]3%,{-~!$fq/w(&:",
+"wnD4qjT,FH4~?9h&:&/e*@Mb+*+,W)R;:)bvJ2M:/&55p*(k%/@hkJauH!/kT?pJgyp9YUUv1CC,e.@;pG7DzgJv9lz.puvt-H/9EH&eY:mv+D{weJ-A9AX)",
+"U)4wgvqgG24G7pT)@1mk75O@~.@Dp,Gqz7Na$&~uC:Uy-FuYp]MFu3Z94gqa+ZmYfTgk+J4A5ECNUD.z5%2(V1Mn~g9]:F:VF{j!jb&yG?NZ7EX/3y5qC&zj",
+",;C4j%@Epapwv*Ueaq/5-eh1kE(9ZnZ?al/@1RHE5%Y3:e7M&FJJtbm+,2A&]wOl?eXwq$fR@2lg$VvX5O?%nZ!Ok33*zb1;au{jOaFpE+%eN({]ltJUvNVm",
+"f!XjhvW;-Yne?:@U.ayUHkG7e/kU4D/vmRye2!1F4khj:m;zkh7g{&p](;D9FYaVz%13hTW@3n$)VAqg.{j*Y1&k4VVqJ]A~~lA+t*TYbwfAatz3U,~kWHv]",
+"uT3yH!lg{JjDj7{a]u:(zH)/+v?gwRyAAf-&vUknOn:GfbUq.Rm,F*Hw!YvyFOZ~~tuzbk]bbwD&+JXgeY4W.9@A@yZO1a~+(Y2YT9!+(jNnT%gn(lC-/HJ,",
+"fw&wz))D$NAyje{:wCJ:h,NvOq;wa](y*nHCOHVXGFVve]{)f,5ppCUj3)-ObMm!{/~Czvaz;OFWaJ7+$J5Y@7@!$~*TeFt-2zTmaEMfZ47;,,5*D;;h{tly",
+"neDW9.:%fk?1]*T(a@Y3~t@vevJeeyUqJ:9h*U])-;-YY(g)Fm%Y...)(DO$n7EMgRUuJ{VRV3VNwVMu$eMnZ&]5ZHjp&2(+U94bzGq${q;nkM,TF?n+WAy4",
+"3VW53+T%3TO$Jf)-&REeD45y~afnegfZz]@;V*a1A9,4:w@/?b3]*F&TU1GDj{j1W-mEeDe$9,n@9?!+OwtXeDb:3u+v/W53y9WulX{%YFNGJE/D-f&?k4X]",
+"Dfy,l?3z1nFjzqaklJ;!D*qHzZuZk(yC]H+jefuD17wOl9:&N;?9a@U3~-5N!-kqzH]FOFu)hW~hGjb(+/m*-$hevbX?F!(w1J;YMVHv3b@3*t;4!3]!FXJO",
+"]nM3],;?%/Yn*wq$M%~.3Ue@FG5-Vy5eny.Jp;W)n{!f?FH~D%bh&)Uf9b73Au,fbyGD!lYvHnG;TRW1(k?ECF+MFjae&q.D1:/3F9nzgC2$-({b@p3jZp*:",
+"Xze?e,D&O*fTp/h$JEeN)EgC?7hOh7Vb(XE%+t:vz(qaetRRT5Ngy*/-g:yYg)4l$*yghh5Tj7AkRvCqU;vjNz..jgTh]n:9Z1?)1f&pRpnla2qG2%G5vpA*",
+"vvq1.G&Uy7Tt~Akak&2UfXg:Dk3g/+zU&H5?]A7pzEOO]X!k{k]MpgHqkHwRY!R+t&2OJw54uE,uN!:W%++4E!YwaFkq.eXgw(ERMlUW3.Uma]kRYC+R@/w]",
+"UGO;+!kuyXyDb?(gHO.n:;f/WkY)RD*2;AbW2HWUpND/*kURj)F~g@O)XY)5*tUmYmYUU):u-N,fqhA.;4VC1l*vm;wGXz)4mGj7pA4-+bFw{?pfUT$4b4Az",
+"G(R@f3/;khk3:],*AZ9?/Xv{2)uvqkRGfy&N@Mwy%Otn](T/]%Cm:z~(-F1~bYm?;7FgJRvqe]RX:9%Cm3hv)(VkvkXzk*(,z32.l@U2~lkWk,?Ta*X-&;Xv",
+"9glk1(--@t/w{v9Th7(Y(Xh~3RXuhw~kHMUVYzF9JRHDjV-@(~77AM&Mw.{J@Z!hHa/Z*FV-+vl*bp9DnOg-J,u$,Hj]-5jWyb$@X$-W,9yw7-Y:9JO:mvy;",
+"+OC(93?JhFFe-mWw)VMV3my2wp5b&)Ulzh$.DYJ?EhAXD~l~wGXDRhe;*fkW93bZWAm$j(XAfWqmVqwZTX,MuW73kfJgZk*y)y9eu,1u?,akvyNH/n?;CGaA",
+"Wu%N*F:GemJ*DM%k&qE;&yahaG,&Ja{7e;.k%J&%{bZq/b5ub(vq$uH(Vp]h{A]@2&X9{FXWgR:((1lMfzkw4aCH;a~.wYm/1y&W&e?,@DzfhT9?7u7?-vWg",
+"HO,RUT4yH$.]]]Zj-!G{nfbqnD9/k4YYepMez(V,A31tuRYND3:hlXw!GHH,t:f@Wnhgj1:$@G~9W@azqzTp:/NwyW:lDWbY,:)2Hna:V?zq@],kFM&ACbgu",
+"~@+DZaJAf-XN!g-My)$Ce+U41)at+f4-*.ClA{gT?VF&?u5Y@+5UMVf+3;]HfC${e${tpWln;&F%1Gv%?EyeM*ZzHD,bF$$3,@m3NDV{*C*;qAR]UkDavjy.",
+"?4A~e4pvff+]pp&$Aq2;,fJT.eGnYV!+g{A;nv9yfnfWY,l$)*?%O/h5mRb1)OmGjMe!%m{7,A&h3ywMkl/jYZY2Rb?XkDT~wOWgE5TM+m~wu(O!T*mqzbWA",
+".Vvk.&9DaTNVZUuEm2F.k33Tqp%4ea(a.2G(ARk.b+)GJ,F((AVC2.qakmn+5bW1E1{?+t&:n{]JvqNu&/Mk4@n(gfukG{C;v%77z&uFW4;G2n2)9hw7Ge(G",
+"F/;zAMW:)*tR&JF{(DVG(1$9@qG$aA&&Eh&3.a1jY/;Ya&7+tDD@w1AmytkeYC{t/tuTNu7NW-e;M($1GM(tNqtlz/w)M.:C/k2EVhWY.qX15nk!yvfJ5glD",
+",Zknu!FO-TV1wy-FURu2ONly!(Uz9OAEtm1/T;ztzVhMwWtG.e94T?u9{w73VC/T/4h]4$;fM.?jhO5$ju7:~{zX%9wyRg5t-k1:H.Ee%7Wtj%ewm(j{n&*G",
+"MZz,]CFJCRE?Ynfu:@(p;El/Ta@5%mH3+X/ljY{@g;C/2O(3,Fjl+&Dkbyqw1k)&yJYkYbM*Hn{tFWZw9g!Mb;vzRY1*?zg.2hC$a3U-C4yq~X@@:ZOz3:qU",
+"!W]mWAvgew2F%{f-b.G2W*l55(eUU!HftHZWbn2M1V4&YJ-wkl{,TDm~DVMW:fVk{eW2hvgH2$kGupN%AFjXa/O~])%aXvwa)1e]$&@a1mG2O/MlH;g*-@{3",
+"hD@9uCkzU5EUD@VwA97bHFzn(Egvjf$hm/lTe7H1(4qkVa(V;lkTvlwqzT*Tl;4zTbE2]ZhMg3l?Y]ke9;H/?.5Ub35laMqX;$UkhCW,UN1lF5;mR-X.wC/F",
+"WnJR*aN!1upenqyN+:l!Ogn{mMY)!@w(+fa-5O13F3g?$y24~yg.enEyfm:F-T:G.Y)]$gt*.7:hG.;ZOpJR+Me$5/WY]gqDZ+R1Un:.JTzYbyken$%w%uhj",
+"A@O1uCe.n5j(:Zlhw+;Rgy;2,&NJX*H.!$JN{kN%4]:74gqlA/kJC+$GJg?13t&{C]@RHaffJtV*aMYhaZ+Mv-H9hOj?GEmvFfqe{knEuuV:NR-MnUA(X+h:",
+"T~O;&(UN;?9T7Wv!]X]?Ot2~y!T1fO,A*C%A,pg3%,N@4VfGj)9t+&!N,M~?4bwJb?gGmlAbX-]DVfzbpV{(Vh(F?:3u4;z~7U)Hu)9Z:G)WU2!m.bf(!a.5",
+"4{JRFuV@]bNeyZtUkuW9aX1N,&]+2l-9$-TF;k:+5D-4jqD7n3&g,:F$Je;kE/bu)lE$Ckem9JGqtg).$Fhk-CZ5tVT*MkE$/Jgp(]{E77fXE?,;{YWD)N3]",
+"p..A*hD($nCeT9TZT7GRUll($M)TZm9YE!J3l14Fh!%{M;R14zE&4y3JEC&MM.qG2HjGET$EHVmX-f/Y%f?qRe@UH;U?!hk3J.{D]+T97nk,29T4UR-O!z2j",
+"jt3/$T+zEt1;qHlaF95)FDtmEC,:zHpfn-j%tF:j.7h$*VW/H9bvl]ab$,T17A*F1hGJfv;thZ{p]N,zwC9m$J(jF1!n:eW,@UFC2;(]E&mT+G4vmvMNu3qA",
+"z:7jC1;qzu%DO{52UwDkv+Gn9hf2.w53XqDtV/AgY1F9uYfhjVMhv*F{Y2Dp5;Jq**p.Fv1p**e(.-H,GJ/+y,f7;;twf.C@lvJ7DVJ%Tj(uX)Fua$f:l@F&",
+"jOh+2?CW+qlk3b3Vp-mtm:$:(g%+q{C3%T.ua5f{Cl-nHJqT+~wTu:Hbz.gOHN.bv:;jq41/V:+~!Nzf.wkTht@Hqw?:X2JRF4Vg+5{NhzDj*)1w!vVMH-v&",
+"Vb]74ZT(h(2VT,T3;qu9;R-9p9M((yG33h@bM2bTV:puh!n)Gz+yDW;R@!lZE.XnaZb)DCvm]D$FOUM7jg]C!MU;3wzGW(z7!.),j3uE.51,3Uu(C1vTTfE,",
+"vlwhu1WyD*:U4N.-Awkg;g:a)jyzTfmq+TJOqnCJFyFlNWkwg;Jl21(7O(-Mwp5y!k7HG-Yw/v,-bUeyO,hN:-mtVZ:k*kYht?*b:TNJth)ggfRpJ3q5mjgf",
+"X.X.k?YGgGVFa?.WAOawaMu!);:~,z:k+qt,tjJZk$z{kjHT+b*yb](..bl2*al-gg*T1vYny4m@TJ?YZaFtGpH,E57;((..55eG~,9/2RJwb1]?f.~Ebb]z",
+"ZYW!,:uYaJjV:z3e-NjXADG;EY]Uju~/uwfy29G%WGW-1j99Uvt)na3gqZ(a1yZ]~{O%nnw2TD~q%!zZgazu3b2{Ha@N-CRCybh4g7JgT+JC3?bwg9G%vH!G",
+"vq5lj;/bM~Jg;AZ(UXm:aF,a$R3(RT;&y,XA/U~-Gf$ER@J-?fhqp{CVG$/D.1HEzv;XE2T{(T~$,CHf2Dj]zY$v.)j~AeapNb?GhAN5~!W@l;f@zJG)%7GZ",
+"A&+(Mw?Y73yyJn(]1p:nJh,bFtF31t4U;!9J!?AN]3aU5ua7YR9wU)~gV%tzm]jH3/5WM!5Eu/F]v:9p5q&1{w%en+:FYRyG3kmqN4k%m]NUn~Y-W2hJGHu4",
+"tf;7A4lv+CV&RCV+h5RGU$DDDq2Vkb.w1(n2!]hfne:yk(T7)F{Eee:M-z7%:3guM-we7tG7:{eJn/j{W4;uMaRpGV-p1lOauJbhJMmj9hCutMAjRMV4M3h&",
+"-J;vR;5G2?Av?y,~5ZEka(~wq]jD$b$2+AZXj2(*e;%(&l*n5{egu1XT/j+).ZvWanMqA:+T7g.]&jNfjTH!lnHJ-NNCyC/-:&VwpklJ1kXJ;Tvmz*GMf5/+",
+"%D7w!;X-,2q4{5;gp&93{f:*&CWqfk{V?y/{.%J-7-Za%FZNek/7fE+;TOlq4.+@wb(/wZ&Zvug1kg)CFl$+;hT*7g/~2FzkA4*E;k4anO4WDq))wn&T)3k*",
+"Af{Fuv3]RT;Xuaj/]D{O{upuXzf73,$.*-+H{{AYYyn9wZ&Y+XD(!Em5FbWR&5:/]YpN]+TN.FZt+kv!H!m{GgVaf4pqt/1~q&Z:N%t%EO]VYRyze!w2RGH/",
+"zlVY7t~-n*;HF/A:]R&D4Ew~gutjg$mu/m-RUjA(XjffeAv:1b(FCJ(A-*3p]q,?bCm%tnmXb&hRUuuTFX@V-1qZ;-J(Om%wm&!al;~G/Ag~q.)T/,jbyzTY",
+"gt5:?+m*@4O13,Nwb*V,)t!UV!Fw:qYY,9{Ue@(y(l9n&~vMfJfm~2yT4HAkjCaV.RDy+.~uYZenv954N%wOTfVD.A-&]DEj+Nl/qDwFD2YXuWb@GFUUa]q!",
+"(431H(q@m$(;v1aU]]CO;{Z.,M;a+bVumn:O5O.V9Y/.{e~a.w,+~k~~;ZTGCWNqZkptgO4q2&+a&@HhXfW-F5W:FAW.w&)XV&y@NXb+Fq,.W~2m?:DYuw;h",
+"4;)F9uaH:k.7f!@CwC{;vzaE],k9DXAqmyXXR]+R9,&,?;7]]On,JpEJzjwn7Z13;+zye)nHhT$ADG/1.hN;RH?()tzOtu~49JNUgeO92?%/N@nN44M*$h-*",
+"Xp(Xn]9-;V?vpmfH$zq{qMkN!m!CV!7-N?R?R$2@?F{ah-537*z3.q?Y3{7;V{h2;:j{Y:ze:euE1VT),M]wg);4e~YV!Y!u&l]4,mZzN!l](fRF3$DhqvMF",
+"Omu(Th25E1-vtt!mAAN{-yeafaRHRa2R.TOh1bV(MVMg9CC%?9%H*:f7w&J*2U/geDV)+?hM:k9w4A%9;(ht&+%Y(33J4j+Z-DZTTFlD1T.Fpz@gTh9+j?GE",
+"@q*$Z1-OE)X1HXkJU)):5.{hM5kGlaCMRMq315ZNg7+mj3.h@y9aA%;Da.?Az$9Uq(GUlYH5N]m4DnFpn1zRqX]O+!4j.5D)lhqlF{j?9FmHhXv]t]mORDZU",
+"%yDGXnHV/~]a9)C{.-mYt9C.JJ3JhlXGl*2AYhW%h]/JGJe53NfOD5$Ca,eOf+gHFZ)MwZm5e/1)nCM)vg15u4.W@C{-.HRzM(OWt7&g4+Wp@{g;@FCh1~2p",
+":OUt9)q@%@pMZX@RaU5($:NW-Uw{:h:V.&WT?3g~g5&-tZ$&94-)W&4g2Oq(;@&JWkV-~:+f+j@Mk3%CzeR9~)+J]/JAEyf+R;u1vY{Mu%{U?l?Tm*g,;qZF",
+"ADb;M+fZ;Zb5b$m9J)X.httY%k2@-9(O*Y1C;/$h;:.$%qjp17uVjpfG].EvTla!)Et9Z~A?EO:F.U9u3Ww%2V377q2f@Y]{5Vvkw1RVZX$.()&WgjlGEHtG",
+"t3q/7g9hMfwgO.%VmUD{lzXN*Ejm)H$X?U(Jv{H7zj~f+qk.w;aEyy!q@*wwyWqWu;!U*fj;mVUG{*aqRD2$EmqlbOVTm?V%O1,th:f]Tul?T,1v$Nw5h%H{",
+"lj(2l7Y@;MnX%+jl1E~N3gO%h,.ZJkn-mO+Jqg5V.FN{!jX5q/@N9F@m3{q95pby!Yh]vppg:R;HVD/+v@2)ETE-OJ+zMEG/+JN4GO;Du*p?U5lth1Ybw*EV",
+";NM]Wm/M33tZDFkNT(?{k]4;:.eOjjNl+U.Jn)R]mkzJy2%;-,7$Vfkg4:Ma*4Z3Y5gwh.F(WHVH-n+-*H29kMH-Re+f.Oq:w-UzNpOv/FObkV3:Cn@gv]Yq",
+"7MDZH/XT1wJpHv!;UAljt(J)l%-7]G${qGy:g+T5)tWG{ejlpG75(gHy{+RWHyvmn33&zwM5kg$zDmwFzju3G+pa?2WMb3v+]21Z.f1jWMkVR,NM24(-/ay&",
+"v;p2!{Xq/1D2l$kljXt1~5?fYh$/+~47.5OhGEWwR3lD1WOp.yWM57!$3fX4RmE7j]w1+4NXg@mymfp4q1qVU,(7gAeJyagWhTEAZzj4?GA{]v~G?TYEqTgY",
+"Rk2YvHD!bO9n;lOtjUl7)4a.nDeXR4q{ARE,N&qenO?q?,fzV$Ch%/p2%gNZHNlnhDN%M;W!:jhTVHV/,zFO:1-Rva(;{AD,J%]vaW.3efe1)hCCNk/Ew42]",
+"+v~qbG,ZZh5n1XM:yD1(OZC4&DCyv:?hG+29+()WDgw+RzTXlkmElyV4,MV$zzl492eYhu/RGtRt%qD])(b*HUH2+%*4!WT:pefg%5,m,TCj~?O@hp:-!)%A",
+",Om3aOf%fU&7{4:Hq%-4JAg{%h4ewE3(4A~k)2XZ&-?b]e3yhtb?%tV]ukj59y:v~Uq]efM+l$)qO;.RZ&MpA-@p@y%@$3$%g;+e4.O?5;.!!k?-G(3.WX5T",
+"5lXmvu;GFnHG,)$-W%&CZ3J@*vb3]R5{e$.-mWt?4F9g)5$mTJEmw{7gnV*!V!+@lO?f2l)Fe5D~)z{23w:W73X9:hlRR2?+:!J]VC$z!J/1JF7gkEX](tvA",
+"]nTuRGGeqMwhyqEYE5Zlzpj&k%z/jWu-!k?X$mjCaW!F]A?&DH%2(N/)G]~5(+H*Fn1q+/l*bmHyuA~]Fnk-Y*7A2jfA4yT9pDH9!tq&COlvO2U!b92Ge./4",
+"?V41Y9Au9]w/O(DyO-Cke*5,Nf;qe*zmNf7m;aFwb24(z.:-Je4@{JwZ2f7?9DXUe;C1&k-]atNZ)H3*2YO/H,X{{C*~2-G;h7-+AN)+7F!)1GT]M)m1uGu:",
+"V~wAgh4/2g.fp?7;WNu-::wV:{VjG:yDUMNWR!31%nA~pvnWm~{h&.kwgmq$37a7~z{Ow/2@7Zj7%EN(AebGWG@VwTH47*3k7?Wp)M?b2tC5+{4?].;.-zU4",
+"p1mb1zC:@1C{-UCNT*ZkjX7O@;Mf$7mFyvm-7.7yH)q;kYFH&gaT:GF!7j4OGn$wH9@15z5m7b:%&mm:TETw-%:AlzWC@JR&V4ZkRtzMh&Mu$Aw]@@ED22@n",
+":2*]2:g~]qaW?(Of2)+!p1.%Mnp,?CbV1-@))$b+yA{OkCf*Fqzp5,fN@hNYZv,3-h,C+9+e-tZ@Wp]T;nqfTf:@t?CVAv{(DuAf@)4kbG~!ZE%l(uO(Ra,2",
+"!F+zfM!hFA5DC+hHmjW!$!]%V&pHNaVTGvgWn:(YTR!ez-9f]DD%hRGU4b5DHCTXCgu!jF@y-C1MGO]wzyu$%(-nW%YeW5FHY&$CV.NRA!b?1pjq;/ag.X.&",
+"q4%J+R@A2]$yhHeEw*C9G1V+wCw*/nNljkayn**zt@2?J9%Eq2@1vMeF!(Gn&F]UvOEh*:m?*2EYb&4e3Tpe~VMn*;-41{2!AEAMw7Nt5wUFA!%Zgk,2H?GC",
+"4%Dypz4G+1p)1w!9Yk1;OeY:4MqCXJfVq7n.&fhY~g!quq,NM%f;vm9R+vbZa,Oh~z@u;b%+@9eZ~DM3qUUv44$+l/UGX-CEh9HCX-q1.tH*/Yy]ZD)),e{3",
+"(CmD%&,eHHq);nG-;),hV(:k{Mt@?F41VDY2DhMwM9ZgVH%,wWq;nOm@vXG4&Fm{;kG9z{q?JD49MFk~9%(,yUUXglHFM;E+XVV!YUt1Gm5tq@*ehaT{V@:,",
+"v]4v?%mHm4f,FUNRf%Gj??MVwRF9Tg$v*vE7py*Tf)!*1jG&emVq2k9vgu5NR@XA)uGY%O4pGun5uw@/ej~R,$Nzkz-OO]t(2+Rtzy]ngnOm9j+uFwT/z$yX",
+"vG-]q].GUNpe22bJ(zFElb/3Tl@3G.YO(lHN-DXl1m.{7C!elmzUaaJfOjVJ*1m.M](VWuu4eTpgT]94qDb9Xb4A.X().Y-z,(zY%UGZXC-$7T~~pVheG:3&",
+"7&(9z*H3WwyU-ebqRT?eTuZZ.VVD+qZa(H&h,ug.hft29wVj1V$nC,p/zp4:Z4@:&zqVC)@GehE1kqJ.:mW/$UO?3zj9YTM*/+]DmgA$GX95*Ee7%nX+9w$3",
+"lNvV5D%pWe+5un&TX$U~.9D{32DfUu];uX?m.bHH1371!DY,fgWN:uXVJ{7FgfMlVw@t)g;!aVJ2{j*RZVpbn54Oav-bC/-A)G!m,@GM?enJqGzGy2y7U)gU",
+"/.GW$35]?@4YZ;CwDOC%ha(Y1t($C@FmjJV$@H7E&!fAtj~lRaY4/G{%;VM)~REttF{3];mN.jv37J)J.$1Y/pT;.b!z@$25,zh$1F:qGv-&HCM:wwM9N1ZG",
+"e{;/lYhFgVN?,]C77bX!1{F;a5GF-q.-WURfmagH(7gaz5n2TR3,N?tpY3Eq]FR@9tR-A;M.Gn~Cz]$lgzmqt.5.A.mYHpT%p/1Ewe@lJlkMgR57.!!OOk:Y",
+"YZ7.WN2F~~yH7nD)32z*]RZ.9N,W,1n?*Nf;,T*VFEzwfEu3gvm1l9*7UgbZgXMUZ+z)k@WR$a+D]u!eb5:AEmRNwa;4uTD~T!Yz/l9GUg&9:ktmkytVDmJR",
+"g7~,3WD@Tw?13O)*:@4ZA,pjX;EX71:k!%!W*CnTf9A-Zlb]~kOqTRU7k;Xh*,WaHZp:.Dz2bN2/5WR]V*Ty{JhH/EG@jaDA$f1pq4T)GE%TghwMv5%.ZU9.",
+"Zz@eg1H*3:pbV]gO{F.j9pFG{u1WMbkt&m(t5OTDE!;{uZqlgHh*7HM,YUa5DFRZGERF4,;{C&M7f@-fqyFN{-wJq&l(7pb,wpD(z-2,je%-fjnbH,%t${w&",
+".yk4Mqwm51H~m915/&4Am7Fk{aYCRT(CuUWq&{nt]ywfbG7/Wq9ht%zCWAj;&WME+aAmXuk5zMa(Za/;VW9)zT5:A]EE!GU$X&mm]a$z?+99%O-um9n*l)Xw",
+".Nh&w;hCJ&4~OENhRW*$N(gJH@;GX+eZ%llUuFW?vE7g&aauk!VeM]Owb+U34C4G~VkFtD{qW-q))zV5UEbp.D4.e{7]]!hyaH5y~%E3~n/-w+tGW+$MGkA3",
+"N/F9wk-%ZzYyMCMeb/w$NtY{q%j7J!14hqHe4k-Xa]FvFlX!4T3f:kkNuR%?Hym]YZ$%nhY-UEW]N2@({ZvO)nb~OUhuh.gf/9M2t,3mOC?{9$]%N-UR$ZR7",
+"Ogt,m2-ayF+jWGOt(-)]M(/MM;u,lte*ew?2Z/w@Vy$jE:9GpO.VFjRRu99{@~h!VU)kA;pG.21yeuh25+~2m7bCZ+$9?nwAZ@UC5J]hn/hzb.1!C.-1?*A1",
+"7JGXCU{.)4Vey5ZCD9mVbY!uaYTt%7FnWYmjy*~Re.M;qm3n)G4FHOVl@-C@t+yg;@2(yp2(g1y$%XA4uY1{X~Wgu]GGu)99)XOgp-]CG;Ut5W3Zy5zV:7.5",
+"E+%M3TGMCj%&35*Hvk&,f)5XN?pY$@pD~D/ytD::E(MYM/bX%u@]F&U5FjY!nGTunA9hJ3%DZhG(e3lu&p*YRbe~y!E9tm;1!Xa;JMDp~U;-qNe?;+gvO(m]",
+"!@*k/)Z]jT%X?771a~7CN~RFhlY]CU%)%:h~3~h+!fUDk3z&Xq2jz?3qC{l;vVhjV(&DwOqW?($,um/Z.:{MCWgCHkYY%VO+hyZlm7H,7t5$G/Xu43RXGhea",
+"AeRN11RpX.ezGbkY2laR(::~;JqVTk+XmlXnFG*ZR;zD&wYfafnG{1Dg%gM&lUM.)kl!!(J-%a-2:71qHE9-zbCHT:R.U$;wz$!~X!(-G$z$@Hk(U:HMCtTe",
+"TwXDbDyt(aq{T@Zb7v;4akO])(Duh&uw@jF%zy2G]%$$fJmm;p&U1HGOtkV?Ta4fppnYk]f$H5.?uZ/Dmb43jEvwtM..jE/(j@7jTA;?U;j{$v!v*m,(EZX*",
+"UgU55]*ah@E7gTm44UH@U!R:4FtzH.*HM1/9CuMwh;9n3~TVRvn&5,gVkk:Eg2T%~bVY+v.pb+9Cjz3J1nG~*(zA95GbO(OAhD,k5@h:{(U/T]m$RJtZ%Dk7",
+"l,@h5-?1V(meqFnkv14!3E7tf7Myy]%k+jzuuA@/eaD~uw*1mf1M~/W1*eU)(4A]9hg-*7UY3X~zq4&-~v*mD94CHJAYF?gf2E+nR,XE?zHl$UnJpt/CW*eq",
+"9HT@)anM2;1y;q&yp*7az75X3mWJ,H4eFNTp%&zWFJJ%GZD/+?]WnGJAG3yDG?!Nj1m@RbDXyNOp?m(j1Yqp$9,CMW73g7U/3:@~&w7@MN5%.R~%*(%afuZ)",
+"h+MG9labY&m3:NW/]fqZ?9WzT7W?jC7E.:)a]D1%mCwTW.4H)D%w/m@{Dvl1nN+w/b25@4)uT2;]HF.Z)ngq3Hka2+DqnuG95/){NU/qp7]zV2$X5tngUE)]",
+"z2:)GY1+j*g5{N$M$jt!5Afet9eeEZX;HYek)3jTA+!;gZ/q$h+tq@&%9hz-2Aa//g,(h9vWgG&l]991/Ae4ey{A{,pg)!2e7w;MYz-X@bXgl1!{$2kgagzy",
+"WkF7y-!lnFX+;M/G&;3)wllFyZjwv&y+?hzEg;J%%TFueAVF{,*VXtH,Eg2%AJq25O.3V:4$(aZY4{a1JmyH4*MRYZbR-wTTw1p+zNO*b1U5zjDp;WT7Olj!",
+"5hYNvvA)-h7aHRhJ2tv-Agfqy&4YUgzv]gZ3V7(J!{2FkVgU{5Mk7;T~v2Gf{U7NXDanl{!b;n3OjqewW5&)EqFR$z-J$VUAMYe.C+5nHCH%nTNwe2epE99F",
+"R(.)m!Xbyhf:&H.OTZTMV?m.Uyhg4Xe7Y?;$t{p9+%3m1Mg::fhJJ{RZ1*f]+jCwGWmkO.Og4y~,7nw34R]M,V]ZF:({.mE(AT!FXU.7CzC~R$a%GeZ:a$+{",
+"{;V?j%,FY%.MDm.:,YE$n,leCXjbH3y%w7EyR!:N&,yl{@.Wpg/OvFG@zC.$aUF;AXJ7hlUR{$?R4MgXj7HJ!;e%:D,J+fmgvC*CM~4&Z;{a54WM)XtT-MO!",
+"uXZMlHDH%]lhaYp!w)jG$G$MX54wkzU]eZFmhw;4pXj-+HRtR;j7D.lh*TuM*4)5OtC4k$@U;g-ZA::A]7AV;w&XY4n7!+{ffpYXjlaX52h4zyT93*7Gu,Yh",
+"-E]1tmUk5h*X!)Ybgwz:YN;W2z4*{J)2;fJgvb4eEO;7yAG-&4UjkkAfCw4wtuDM;G/Vq:/&4OA:-W?wmmC9JaXzwq4?:jA{!WW4ZZqztD7gb{*.]Y.atly1",
+")q5+ANVh:-b2-%4+!RVACzkTZGfp(-gO2YG7D)Y5tW]XtXqZ)qH(u@D5Nm!,HjpM,Tpvb%qNv+9EqW{aU!gJG(HGz,gw.+@U:)MkkJlGyTq(Ej5G5{u/+&*e",
+"avFtY-.)!vDyEWXJ.~%v%etnaU]1D%~.G{+7,h)t.2RFMZ@.E(2ON4@$ZDMe3*@:-tphje(53Y{t$+!!4?Fe)-tt32t?Ow5-3R,f~Za71b]+1A93*+!mt.,y",
+"XEz.?egRmk,A1+.C9kM&&FY93$%Wpv9O-E.*j-:3N;hwzeGT~f27Dv+C!?ANqw1bynj4,tyVatyX*z2$4R~URh@u@;Uul)5,Jq,UW]gZ.O+nT3eyZOfwt,vG",
+"2t]T:OC]m;yG~ujWZvE)3ATDG/Nva*/24%N{zefYqk7y!:&.a(;w(g;?3qeEC5Zj(n!Uw3RhVJ9)*vh/14Z]p$T/~2]a%(?%+&5W/VRJv*gJ&-4&HbvG&Hye",
+"O5;2e2lpO)FXvn@]CGD)e9C~9YXz39.~a:&f1a9Z,RmGh1F:5!-gn3-z@:TO:1y9h@15?nJ)GMOn,zqaJn7-(YOObp~&?T:ApO]W]m3RbAu&w43ZX%$/?NN5",
+"mguOH$.T+HZ)O(+(~XZR&{MTUkYVgGCDV7Ha3,Dz3YDgvE.{2yF+e$3:;~VGWaYY?z+j9-Uh2A4pqt/!4m&uCCJMFNY7+mJDggw@j9z:w(T2]aXpjE1Mp~mg",
+")jDm?%t1&Y&7Tu4ee,@gfY9]kqEM+)z){.~NN:CAHhG~b$qgUXAtn@1{FvJq]1/RGt?&499YlkN,Z$XVp]1GqR!?/1MNYkWZzX@RA]%bjyDDmO9~mMpg]fy-",
+";v-mHA,,YmlDyq4)D1J]~uwC?.Gy?h~,tH3)RauG94pj]R~WEaO7/O:22&&+GaURD@@7j54n-TJalWEVlDmM1t.]MMpX%Y*Jwuv/@(veX3FfOO/Rvnb/1$t(",
+"5+Z%g(:D4Z&~Xu4*Ehe~uH1u5N+vJ%H]f?ny+veg{Jy4Rh2Ntf&gNyGWe:CjHA*z.;h&n+&V,G%,Eg)HeC4VYM(NCM?)Z73fh27!/v{(U%?Ww{V!D,D42Gmb",
+"lqnpp~yZ{&ukk)V&X5E%~7%&l%W~*3l9v]bDOlpn1HZ{{eHG/!kt/tAUM9;w,eG9-NOqt7&]7E,+Z%e2%OY!*5DXAj4(a7AZ-5vUz7j.&*aCEGN9C)?f/b4T",
+"DU2*m1!j5k$A&tZ9kaj21lqXa+CThE+ymF2E57~E/1JFb@.G5CYuCVeX+*-Rt2t9R75u:)7t&tVzVClwAR:zg.+Ejmk@;]W*1JjgDzFp9TOCv7T?Z4C2ZuF)",
+"DF2{a)TfggpX)WyUJ,w]4~aw+{ZE,f1?pW:Hm2wv7gu;1{t~5:$nq.O5Z3%;n:.J4k)&D.Gp;N-2!WwFRvenYO&WZ.)E{gRfe+wk&Mq+aY%FX*guX2pO~@fW",
+"jl-p.wA;O3YOb7&J+4fMFY]v]j?CRuz;/&XnD7WNqjUEZ/5R~pX+gg7+fD~lJb,2Rq-a&pnyU)ypwYfkCeE:{jEavf;1~%)HN/@yJOeJ:Z1F.Hlf{1fvVhZA",
+"Xk/Zj$C+.%e(ZbV4Wj.z4q,(F11{/Je3C{.twRk+~42THO/;R;mOv?244MeOCyApt%m+flAm4p{2yv9F?V3~Uzh!qj{yGy-3tu:nGDlf~JfCqmHg,1+D1?1A",
+".?zm!Y7$V9fkU,.n+9{GtyJ-N3(WFtA+tV@Da)1{3n1wNG+vEU&Mh*.(9~l42g%$.5mq)5@1pT*{ff,.tGetO!jzea2%fuh;EV@z7*eDGFnG+X~jw{-Vqyby",
+"{Eh23yvOw*He99U2TempU;.:U:1w1b?:y@,+5:XbMG+;!p?~a!z%Rvq{/,MVOpZjX9.N7mkvlvl(w~.bb]GZh,FR:u*g)7MG?;kky(3v{]Oejv?A1Xpa(tMD",
+".4q9ht-m]-.2!?E/gX3)w*eH?zA;,@C)+;Dpvq*pO,)pbNZCTF]b/gw?tv@C@7N5E7R-OOUY;9ORzDZfR4&{:7{+7UO7E9$lWV$NTE?ZXkqY3ep7HHwkj{vq",
+"@bnz.O:)bF%Y&Xk3:N.C-FvH9;D&fF2$Mbk%1Tp&HYeDtt@e@CF4p$MClH-q.zmM]*7HUyk@w@;A9!z;Vb.9n$lFO@RJ-ZVkU.12NAzzkuXFf~TlzC*kMZ2j",
+"n,mN:3l3-{Z%7jCtUqRTRmz@O9DOmApMzvY.YT1f%9nYGT&4&;/jlRp~G7OT&;W?93Ck2A*bag&&)fG(mU5)Mb@74myT2tVW/*v1@$j$4gmRW+Cb!D4ub(49",
+"DDgmWwVE?h7aZAE&AFZRV)]Fm+H*O:vX*7&eVZyzf-R$:eRlflj97.-HT:VWU%h1e9?X!2.h7!W{V1t2%q)T4f%G]5Ch:$+,wEa:+UqM7@uN!!Yt&H2El~O:",
+"wJYWeFg?()y+7t(TET/)YEy{f:DRyl?FAyGq@~j;wZtp-.H5O2U/AZv+OhJ5A!bw4vpGb,;CgOn3J-W(]mTw)%DWRtN1*7jq1A(WJ+!.h)Z$e%7-(5Wvpg2)",
+"-:ya.]l:@NeMqh$k5M%yNulu+q-7F3Y&uNh9yX{**ptRJweDUj+?Yw;5OkZu;7:pea(heC*9:-n:zfO]M/fXk,Y-C5-ue~tMfg,RpZfy9N*ThTmy(RA?DpJJ",
+"ke2b+n/!~-~HFG&gu9tntzZy@2kRH-tCh5n{(naR7phmY{GG*$pGG7%m]&p7{Ey1j+lp-Z9@htw%]w:Ua$b]qDnRWZX1/2D%YGl$N9yZap~l/3(VYJ4vAj-h",
+"Npl+aWy%1y@3Df,!R&z{zAYX-CWNbC7+u@F3z%Ut@NfyAf+Tv&9h+f,a2Yh?1*77t7&b]yk(?T9Oa//G-@a?y,?a&,{J{RFwvp)@--:X:?DAMW1:&nRuR;b7",
+"(bwjY2Ep*vYN;2gMe{w/f$&~y2%y;nDE7q1F-${j/bjND7EYpn/t:Yk&Rb{ykvu({v7eWajnWbpt7UVtu@RFbk]q{TjH%H34j)MVe.tEz;1lTn57yFnkh$w]",
+"*4UU(FRVF!&RWn1EN*)!gz%-HugfY2XhAW/W)knaYgRt1V(RE2&H{,9A:Dt]XwGbhZD,HGJ{*,gv%EG/33-jm3$*?g{fF$]UpY3$J*z9Y*&@v9N()Flk7uja",
+"mwDjk)MjCfG+$Tf7%X$ewqfZGY?9{?FH~.{1E2CAj;2OO4pT!n.&z,t-fH&%nt]apfT{Ja)AVFg)w49CX(Ep(D2l;/ma1;!R;N&fUF7DR.3($bph:!TwgM1J",
+"FT{y+vu.EWymD$ym;tb,?3/URyCZkZ!v--{Ap9mE2.X~JY{g:JqDTvzn?+%!A~hN3%v5E2*?lw!?bOMUZAV/2(Guv2WWmA;~!VyW%E)m@guGJJ+q~!/q3wee",
+"(&y$w-)*)ubqpXz$N:t:VTv$JUuUyjWNO7hGf/JyFY;h2@7%V]C)e&Xm!bC+F&k74!F2ETEg-Mn$EwYyfR{e{H$j;DH3Hk%ek~Hz(gk5evu(Rlv~pN.V:$.5",
+"M]R{!:l5e~bTq{MYRNAgA%U(pM-yzf.v;(/q?O5b~@be3b;YW/fW5OJhwpnY!3fM,aJ7wR:@Mp.XqqOU1V,-M@TWw]F,)HbU7-%gCD9UekfH:n,3V29M3Ng$",
+":1XNX/;{UHAp.YWfmE)geF.O,+zMyE-wqq{X7/@CznA&DGyWk~CE]+a~jmY+?ln*y@lq%z$)VJnFuT9tT;5pNjm,M3CW2Hb:n]2qJkh%:W5Vy2;kVO;Mnf4*",
+".Dl)*XCD~F@9Hmh(T*2kJ;R&Gw,TeEuw793$O]@gn3E+~U/zD1-T]YuHm3R52~jwwOM/~)*EH!1~RUX;n&CY2Yz~V:*$4;EG?+-XAl4m+gqUEUn3{DhN$;l7",
+"@m)F;;a!D-/u11*wTE)n/.Te+5{NnDp*42$uDwTYnYC17gz4&~-V5*@Rf/Y1T$3lg$aaGZVAeZUG;bRwMhWj{F!Fj)~nD%jOaHnt&$T),,(zY]3D$:!j-JRq",
+":@vW2b?uFj(9./fHu&Jg:*2:Hk,h{@?tR)YbAFy-l4R?(*?RqD2%v7eM?eeagN-bV$%O%]nC:@zN2fW/EME4,@mYq-q*GM1H%ZuDm3yF,AaFRfU{lg{wOj&?",
+"{WmD3mA+GW)p*WhC9(:X4X-hD]~!~~WlvNWay:tyF$GCVGu!/WwM3@1AvFb*ep4ajOV9]h/.l)p:WXD:ZV.t;N35VCtUUkD@UUb:9.5XR3Wy)Y/.a%~$!l/?",
+"23N]]z1aY~.({?7+k;ev4;X$D1RF~FHlWGg)fgEw+fht92zaj,7qwhvN-mY:H94@9,-5+nT&5j.1&Ytb5X+Tz3v]A5v+RXD:flU+m1k&{VnhtJv*~3V;y?qw",
+".zY@m))-Jb,,@v1,FWf$aAn$W3C,Uz*,9Vv3GlDU:{9z(ZN,yRW3-;n]zgq!3h1y;hfpy2ZG+qnDtye]2Y&,Tb(:*)zp9+W5-JW2j/,vT]?zCb+]9@v]kfe~",
+"*@!7?&GAU239?Eb1%V-4k4-C;.ub%bM1Nhh(-/4;&pDVk9)pR]!]1Hg!5wue1AyVT9G!nDt~MNua$l{~zf45ayXG;{bauqgg-U)1RTy,qz/XMFk12TG/p]U?",
+"bg99G1NG-F24,5Ub!~{/MENhDAZW2q$;&9]g)*eF+(jGjghfj~m*F7,aVj/D94mZ(&AO,*]VTh&%w2kM%te7GWyJg%M3w/mWfyCummT*yl+9fnuz(-y?eURE",
+"aguteCTAAJ)!u5h{UmjUvVTuO@mv]q+un2(u~mWWHbf~?Dzul-v~myw1uDh]Y,Y?)u]{9gm.{WAO5*E!.aaNfY,(V@4!DJ2zM2N%jqm%7!m33&v+:-:-zg%H",
+"5Uw9*aaD]hZTeM?t*CMqD/q-;jq!),CvC2vV/-bZnFvF{yzbz545w;qGqb%$5XbF@XTm+m725Dk]V:Oquy(!NWD)nwavz+{C)*.T/:vn;nEDCNWFaOupDMqq",
+"!(k,vVN12HhTn(AXzZ-*-eXU)G1U7HG(4U&9UZUAZR)%g1T*Vf/vY;2bT/E5zm%Oh:j.mta$T&R&p;bj$wYbetvz9.Rv$DzXYUp.3e,mt~E~3;v$z&?E3+jJ",
+"Rhmm;XbfaA!MW7q$@$&993O:&Eej5a%91D4Op@u$/Mh$tNF$2WbX~U9pWC$RY/Ea{X?3)*Z!ab;u](2(@2%J4Y@D{{)7yjVb)Vq7.uY&yNwRlvh/3{;3z-.3",
+"9OXnyguYp.F2qNq5&*4bEN3F:kUu/Fa4b.OVkfUvA77/H]5bY;)A)@$gaT.t43%;R4yqZFJvW/?Rp;vnUyY7tk.uzmkGW%;%EjYyyVqy932mA$GCEGalj1~2",
+"9!:uwub4T$Al3;M~F4CHR%Hbpg4!:fW4Ga2-]ngTA4WV3uO+9*YHz%/qvAR,:9%WwMp7F79(Nb,VY7Z4N%yMgFUwbVq*HlCF(3]2J7a-1(F3g9mk!Xy]@ab!",
+"lU!]y3~A(.NT;$-/t+D!DEGfyT)fz/.fDCh-uZ&XW;DnZ?f(YufR@$+JpJYEb(5%A3&q~2A7k,:z~&Y*7D*MlXRg1&WOW]5:7jqN.,2gXH(52GM/)qTJ9/Z3",
+"w1CuC?-n&G5!ZzC5vNZ~],lF/(FMk(Ot9*/3f;%FzR9U:Gj)V]z-vzO&q*H$azkqW%zYXyj7]1C2CZU3l~UutO+3b+%l3YT/UMnjG35?g2]11]9Y7$hWj5zW",
+"t$U1CW5jEk&+C/,yukU.jZ)N)1F3Mw/*3pm%VJ)7FF11q9ZEGluJJE,,@Rq@5&Ammq1/JHEEyCf3gmp?R1X)zZM7$:Wp?gnDlU725e7OMhTqk~Gw7?:DaXyh",
+"p:lyJv3G,2hHMFG-*mqlA.ae3pz2gUpgpw5(n+XZ+*vy9!l);,?tYn:A!u(CX~jp(RE$X$lae!D-kG(VD4U,bt]~TN]hFO,pGw;Ch~(gll(({:)~G2W%V;w:",
+"RWjWtJU.M2/VwllVy3(f7lY9;A:?elfEg&Rtna+$C{-hfng]hq-@hGWNNZ9M:9F2ZAhV2-/Zq9DX*hk%WuMjqU!mAa?Z7~MCyGZGnAg1)l]RAA5u3WqOwW-h",
+"+fGY)vVqu:79F9Hjy+hv5Jbk$z%4&hUW]kUON/*gJv+pW]lT)jZ;&tafXNE)]YEvA]l2-h((5JVz5bmm*/3bYwC&1taT%]OG?Hzf-(OAF/ynCn*mk4Yy53RU",
+"flu&*T]&N.byYZ+vNJtlY;%O:uG-ae-2GD&A,5WH~g*3(keAl7ba$4U%.FqA~9Gm;h(j;Z$wR~y7;Dhkpf;WeNV)l,AwkHg&33]n@(yHeaC4(:uC14)nWXV-",
+"Y{/$;g3;OG/:?;5!]FWU1,H2Dg(nX;XMa3*)2z,Y,;O9hA3@-+ODznn5]FyCtufU4h~YYFwg-Df*b,1yep/9%W1m.+;q4Tnw9mg:1JU{mkEEq+F7t3f.wWYA",
+"e)YD47Oy;7@+uGt7X,T{3)z54vG!qObl*eH/eT3p9Dh(7?yzuk2hk&:tNlkZ5nXEqCgj3+/t$;H{vmU1CvvF$Z~g1~UJ/7EuRV-ejaZzUpgk9(T2q/+TJXA%",
+":zDfRNM/V(AyyVZGw11E?1q2u/w;!&Z..5U!-k!O3{nEEXDJN35V(;,9V5C(z7T.Rvq{G:Rz)!F&$fgHMUUgCN@RX);wgjb7D%Y25mA&~eXlJ%ZHJFtl;k2/",
+"nt!%ZlgCWJAXbqD~hyVVtnf7ZT,n:NkRe.V:nW]thh5CfCg/79ONeaAm{TC4VmzH?qu3?-Ju&CZyn3)Dpv.EW7:M$.T%OG){Y-5gEVln.k4TO-zJ{.,F+gzV",
+"Mh*gA]4qfZ9XpUhWFg4enlm./DYN9/lND$HTTU;NqfGMfba{abRFaD(H%t%kT*&?3yD**p,Y(mTqHMq?9.~p{~9?HT!yyZX?/V@FwEn5T%j+,27ll/gZ)GEZ",
+"f+$Wf&u-F5py]g{y&)-5*WEZn**?2jjty3$~tj?MV]Rh2ga~R-nuJ&Wz!zmR&MfU*!J@E.nNngv@v]*R:lDFORuZky@A+/N-?%7WX1TU9X4XF9j-1ujTW-zE",
+"zgbFyj+nEqV-.g7~g,5GYqHgHU]k74zG,jy4mklW.Z?5?a.5y:M:@Ug.mV]OMe-2j%;geE?k7paRgX:;*t+!jNa3@T@YbpeF!HVVz/1Xn~qvw).R?tf/]RD?",
+"H.D$&u$m2.jhFRntUh+F?XGb,EZ*NJ.4OYh;2%HDCFmYw/YMXq-VE9fCG3UUv5:.RvHRaaeZ?!j)RJy-!HlaZ)kJmbgve)]?nyj-):D/CJ197k+.,mz].mqD",
+"@VaOgp7UWf,!mYe,G]D;f%5RgY.,:;]wawFv(eguaZNNwzDOX&5V,5fv%DU,((@$Wflq4q${lVel+-E5H$%]TUC;qw%za.qV9Cj{z{W;JpgkNhXgwyuD+?yb",
+"9@wRe@)h(1vea2;:lh,$uyVvgZ1?@1%aN?7W*!Z5AzCqEY4g$-k()e,m&$J~4N{JFtF;v*OyqHzER,Ul!Fly*:CTXN{)yV&VuE-Ohy3{4*yzjaJpaA;NTF-t",
+")DE@!?q.C(hm(aRE,/-)Jj]:mG*.Y$z*l@-f.pzUg)g?&tWzp(-3HAhwJk{HfgkEn~U.l4XfD.V5X!bAhl;bN$WW4,3eWNFYTzW:@U37N)p?ZTYOXNyn9j%W",
+"TeyCv*+Ou@J3J+/-gG%Y!3v1&M&{a~,%W(.yAa4m~O]Gh;)H9&5&@OU*bT*3vwN{$+&%?4kO@~keD*3tZCzV;9$4wgekeC-W!pGw.q&NN:,%1z3let;F5~+:",
+"9&l!Ng9h15,NmunyObbMt;*Xa1$UNfW&VH15kT~-?RmfWE){,45(!~Tev,w3uFvAW2uDzNpv-7:Xf72v(:F@)Hpq9.UwA]Uzha73yjNu)u~DJ(Y~5W@upzq$",
+"pf*A4eZN(!:k3],,%*2epawpFYT:pkk:&)5j!&V:Z-VUR:7:V4T;t7]y$R2C5:T%-~hY2Fb2UhFWAM~@v+C,)+w]Jpz,GUMn/9zt?DgyaXl1%@JJHb*M/*7v",
+"l.7!zghXCT(?g?@mOGk~bO$kO,5lj&g)l.+vMm{fU2-u)bpv1.NHYwWVzMMa@CkYfh$bAAJ$(U&fm*;CDE+4WH,pOz~$FRw,E-vhf!3fT.fC(~y.9XGt4(?]",
+"t&khDpFO/;WE{,ZHpXet/1X@NCR?nv7%/T3;A{4;gzW71qq2!M&&%D@%bG{q9q+Wy~z(%Fj%(2JN4@!p3U7AbXZhYn?~7YkeHCt-YTZl2?WmR5~~l,:etAu;",
+")pR:)yf,j$l/!~Y(UY%]OYqZf,fCk{!OOwNZ2MW4ZHgy*$X4%EXA7-n~E@yO~$g:]4tbCnYXXkzD9FJkC&jjh5Y/?X4Cz-U3fDN7fu9MnkZ9$kTJqu?:31fp",
+";G]!bX,mkY@Dl;y$u;9-Z/V!E/,WYJ(EA*g(b,N{aMt$nOj3E$DC.3pR@eb])nh?!5v,FJbbVfnyFe?C@N?9A&JO:,bH/h&V4,b%MCf?.m@qAFM-Mn2AO+G(",
+"Yb5ZDuv{{h{gE(7XGV:{*MNm,EyFz$+1U+X~F/n4k;DyY~]%ED@Hg.~vyf@~AwWp/ZH5ZmuA(${bVYfeZ$ju$O?jV$2Ae%@U+{~&W!Az;g*q@yfqf/5T9@GD",
+"]w3b2vNT4mM,hV*9%Y:F]]u.!+ZHMz7]qbf-E!XbMU$;,?;htHMO-YJ%yOZECy~DnuGb/eeMmt;&F9YYqRy9EEkjy;9Ub)&p-pE*uZJ7v71A@JNj4;Ukpy?T",
+"3~pC$M5fEHZUbzMnh/..WM+;gnftVOA?lZC(4D*WR&yaztHa7fUZTH]~p.NA5juX.TgTEzl@:zO&~lp7G,z%!4j/;M/kFm7M+,X7@aFAt+vk@OX%l@/G9.*q",
+":17{~3TD)ZH{knj,,t4-{?!Tuw2e{Ayuve)uMhn+:OEEW7z*A(Y5VGav41/]m%*Mg&3lpX7e3,fOkM-e@E3UZt5N3UCFUT?59mpH/CVXG/f!NRnepHmA,k2H",
+"wH7+N.nmXT%22235&@RnnpJ,/pplO-&X/Tu?ZCb&G9b-Zg{uUD3!+~,nCA$Ea9e1z7CW,unt!7Rj2X4UjYU2yRVfONUG&Fz2{~5htaZNv]v.N;wF:m~vObm%",
+"]wnwVD:q{JCa!);1uCyaHy.MGGH7q2Mgjj).9n*+p{TZ2:~~!RnpvaZRY&]z(aaDRy%vtvbhH)(:V*YfuJpV9ew/zFOl/{-ty7MM?4fwz&;A2fNnG:ff5%j1",
+"!~zT2DEAN&+w&C~ku(:ulqUWgTGl{wuU]9Vh2q@kJ4hOHte-E)1a9*JGjWU3DO*3T%M/):ql:$eCY@ypg~.q(@un+E+3.(:*RF9Z{h(;~U@yJeXt@4@Xj:g(",
+"H]FpU@1Ohf3!OjRMn]].g3]fG*J)9EaC$%/@E72-qD1$Jaq1%CUnY@tupRG5M)-]X2gjj]!!Y?{!4HnXFU!:%hMEG?qhp5CT,VeE?YknFlZD@,*pCYYqt2lZ",
+"YlOG)Mz:M15FJ~j%2a2kH!X4q!A~u+/EaD~nU1Mqe{.+,q&)lnYFVTnl,J)/2H)gR@D$3XjO]haUC49VZN(NuRR%FXCV]q!?-M.%T4]%VwDm;)R]2;ufOwX@",
+"OT:MF/W(J{Y2G,vU)2-Av$a-OfTD3M.)mRJUMU.1pF%M$fzm&1vl::~W?k$OFX$GbNCEa?3FTT*zaGhNl3V{C~gGD-a2%n{gE/:b?D]/:A/VHq1FgVt:(UZ-",
+".O)t.G{Z7Vv/al*N-GVDbX?!$*FCXV*7eD(/jqu/-G7X:$:2wO)a?v@A93W%kWZRe)!7aX@F{3wE74pb!y,9v@V))?$EgJ~M&&ymqN?+bMb23vOHq;!Ct.D!",
+"/$:Nv/&fl1kv3pw!*TGXuzhqwYk]EJ!k4qwv3y,ZgTw;yvF9tf/)7n?(GyEJ*j2Y+*+f7tFX2Nm$Hut1R{N{M!4-4zl@Z+T@!t+qh~k~?3:$G{Whg{/jW-3y",
+"w,&h;XgFAj?3N{EAa+h%NF2C2znX.Wq):9f(pC+bv/OJ2(1Ga]/YDR4(7/D*Z@1?,Z;Z-HFpC+T]{jk9.4j3e(ka5m%Nh@F2nEN;lA:~En9J:aMtW(3fj&,e",
+"v@9t%$:ZUF4J;:7-DDqCNkbuhf{{z-g7gf,u7nmelCFh7($?VfMJH*.jF/ARO2*u!AYfZA9pJ5%NC$.H4kn+2$,4$.{R&Ul,?/g1~-M+qCERu*Fq74NVk)JM",
+",mm~,Z5;w-5@by~M3a,?e9g&*?AX!a%a3-VON]DCq$puHtaggh2v;:NJ{J?u~$CTmNqCzy@2)+F*RpqfVeeUga1N$~M%kV*F@Wl!bW*1p*jfEquTn4C?wX{A",
+"b5U2mv+pU&5C,ky7uf/y1(EOYl*)3:F:jnn]gOO:u-g~+GtUgATHh)qatEW/RJM2+jjN)!3vA?19?EqZ11kZDFFt9FDUCtXpyHFCNVM]hyDmblYV14U1@])l",
+"p,ONqnue,hhJVTpAmF1m)uj;HRR&$97&?TCAh;ZH,k9jJhH~A-Fvnz@fDhFjJ+;aClnb;EEq,4gaMb/&]J@34,n/N-+jp%51~nb9%O7/mfg7pbDM:A9$l%ze",
+"?k.3RFyTF2j,NtWmR&EG*$eOT;Wj4HXY(1v3R)X1+ZaFEH)1Vl3h&Gl;F!:~mmDOnH2p))eZkUOZzDG2)pU!1D1$5b:zJ1nYJNqRgbJ/&e@g/*fwZV2WC/m3",
+"@{Z&ta-~vf4!kRv@+W&$Z~Ha4yqU3p44M1lA4.~MuG;jwh:]EkwlXvnq{Tpl5AM+ban9lX:Ozz?:M9(3OXh@W,@5Y4k)-MJ+nR2$OV,zfw*jg!$,FE]+hpte",
+"nA1,2/z{79.+.p,p!1y(J%N2EeYqf(M%%2:N@3e4XOh%1:75.ZA!7221?&TT.{{a7?q*h:v-nVq/)2w.{:WRYM2z9t%C-e()41kWW/yhZ{q@VTuuEXz$NN+p",
+"w4DOmFAlMb]**4m9Og.:99.Nafa;uXmw,g2j*FC$WwjAM3jO&OtMyHRy&W/X*Z7h:n+F.+Fg.M1{~Ff2jW,*NkmpHCt:eMl,bMvbT??XX.AEWRt7]:y$H9XD",
+"WVA?G1Hb(qWWq:k]Ygu$&AuV/?vkv4:]Z%{%pjgn~&Nk1g71ghT3nN&Ob)p/WkFNhFV/,4hbf+n5W.@DM%uwab;(D;g~uH7qCyp~$e?THeppvVGTmVVk&5J9",
+"pEwf3,e(yfe2h.m&{lZ-!qJ{7pZX:GNN//W)gEehy?%vO%v&944pFkW,w75~g*&F9w;u?lM-9V%7.:f?.T.?$b@$;n:wa/Tq;v1JUn,{g&vFtzYJXFY{{4l,",
+"Rb;n.m.&AVye12~Yp]Vp:{M(MC*AbnyU7k9XJ,w4F]CXEYX-z9uz%FJFhC3t?7?Hn(/!m5)?Op23UAHYF-fwT;,{uy*atal;FD1eRvgyEu3bJJ!+RvXUF,E+",
+"Jyb!~YXXY]hnuOg{$y]?Yg&73;,WkMT%;7vb-4&GUjf$3+Cbja],qHnv~f/AFR;9VkE1%Ta3m9$DJb&,9O~ypD(Dm)Yj9ky]v{DNlYnDw5$+p@M9-fTleAFw",
+"~thM&zXF&za:qpv~ONVzH*2.7.4mwOf+.V)@vF37C5@JFM-ZyM@1p4A@1(,9$bON]3RDlknUgau;$5:k3Wzt?1j-1m7Uy3fl]&$5V+fOE%tz-RNE&5D%J+&{",
+"e.Wh$:(*FA@nmyR&fzNen:qO5~/(T7VbX9DZ$F:Z4)J?a!@Tvfh;kqg4.{42bWpMza;4lym9T*J$qEt*Mg.24E1la!FO(ngnm%Tg~5RC%3~@,q@!UtXA]VzU",
+"YF7!(fbq]f@RVg29gfvOHZTpu(./&*53pO,p!fa.nVOJU+NlV%AZ!EklyDFO1EHfa3g,TE4W9(FtW:yMtFfm!)*.AnqqfJy%*t+]):Op5zAjf*4R+a{e?XAU",
+"l.5RpFTTnMJRg)T4~HRg1pz$U4fMyGGZ.avR],YT/thf@(2A?-&%wy]4j{vWyUf.);Y5-FXy]~-;3aEX)kWD7]3@uybY&H!j~Cb~5ZZ;mn*H:%v(u],f*CV!",
+"DhG(CGmb)q%fl9{*:+e$Aj]DYv-Vgu@lJ:N$pM!;U)OzaCpGgY~qgH/{/w]GY9CN/N+mv$FgkDpfa.pmT{?%k~/T~m)Ok99Gbkn&w+E{jYyq5)RCD:O$E4:+",
+",nt@;R9NnbZv$%F~TXmw,TD$mk(&Fu]TeTk~wf*Y$ZAWvta,vqzaM7fmW;nH$3&$k5m9CZJbO1Jk)J2gzgfMqV42Aw%*te/3$vEw,TC.N(-qJv!ttpwj,U5b",
+"A-@ve2(F!Dp/hu*/-J%p--!1]X%A17GE&F@&{TJ+hjyV$9OE!*,!M]h74!-E7)-])gw?vV+Dt(T)N2?w+@{CqDCMvb;km5G1]2+b]pt7T$9$mWR:ZD*{4U$,",
+"@)jy9lh$zq+EV]NY%y$+R55Y%e-Y/?1j.a{,:k@5k]M@EF*hE!@a+Z{H%{9bA];W/9lkn(%Z1z2gFl{z$X]bj;NOFEMuO.,aeh!F,v?;zOvk~k9u{-qwf{X?",
+"UZG)fq3;v(bVZu?zfpAtz@a+lhM;p{+23D/v~v-,:n11]7-TwkTA{E9v)J4$:?2W-puJ4fUO;h)mGt9jw?9l]jCG9beyZ9CpD$aN$lGUm3fD-yev]T)Mm?;a",
+"W];,5T~XOZ/]$t(~jaO9Cf@Wwmg3F{5)JmRt1?upjbT*z5U/,Du+j2j~D?lfz)!TqRaA/R{M{aJZtl~g$Yj+71~G1Of@ke7DkpNtRCC/]t5nWa@u/$]nhgnz",
+"3*9z7MGCANjW@E*TZ9/kEMZO{AgG~-yz)(+Nv)ZTUhl9H{M$G&?(q.t?mmEhk2Uaa&X1)+H/J!YCD9$;uDGvfgM%+?p!;@p&)1u)!~%l42f7g,kEtG;Dtg+U",
+"eY5$j2!:O@3uf;NUJ+]$)JkkVCv;);;+GpXp5ZE&WkveRuGmN5!zA!C2/%tbOm&224319l@bj2+@~X%.t&9Z-,b$~3@?71Up,E.q:b$]uevH.jyzMn.w%;,1",
+"mEM-J.4@CHDhbG@9&zn$9T{VHM,wC!JOfl~/vGha&%DUgp;,VlCbn33/jDqXRn7:f(*u(!hM@y1+HaVN;AHagq5-VaDY1?RWF?C:-+!pDWM)v1uZV*W*?3nn",
+"MyTpzv3$*ZyWa9(@VXgJJ{?ZEewWAyM%7{M32.yb/NNAA*M%$jjX5$hwZTO/{!!vE;jj&+myX]/)]V5%]zkyDy!wHZ$gfOwvEwz!g@9?a@hUp::7tvDqe4H/",
+"{Ch(hN?.:vgn+3b&JXWy9Tb]~jWgmlgWeNWf,E(p!5k.+b]Y4CgRJZ~;zqv(E,H-!CJ]:lngz5h{zte!hzgZ*D9&zWE,FVw$9%T(4Cv-+V?@a{a:{Mhm{Cuy",
+"MGw+X/b.f@y)-H7N*DjnYTwC*m@%3@e]Cthh1AN](/mN+fjH{O/tfyY3]k(?)aZ{*51T%gapC3qn1w?FF!UvO-UWnjvhvH;?k!~mqXZ5,p,1&Atgl*UX@l4w",
+"+~Te);N1bnuyl{;3CMA45{@:e{2l(%Z9+GWA1v4uRYl]wWA/.NuAejhw.2Vgq//A!,VUpOH.jRYR7$$DjUq{z(H%TWlp{W7k;))vq(;?V@MXa7M,Rz?T@gE!",
+"hy&,Rn~g~9*kVF5k7bOVwWwE3?+OA2.:jzE)b1W4?l)p,??5R3AfVj7n$a&295@pqAhzRp3$g9hRvvVH)UvJy-MXh@wDF.UenMu--wqgbtNf./wj%2Jt$+?Z",
+"{Gw]p]mYvGh~j%5u]q&:Z&2ae.Rny3uet@@DN&?hm$H.),:VM5f/jb1GJ&?1pD4Zh5?2mD@9tZ:,hT1f?mu*qE7Y{A1ekqRVmJu5GOvgh$z1/:m2.{2F,Fa%",
+"tAEk?WV/(Gg@n(XJM%{/FZG44;*$Zz9MupumW)Z/fnyYN!A/!5pFhb$W32uhO9jmtm*a9mHu2Cqzb5]vR1)Ep:U)]u+Omw7R:Nb@C,VUbpT.m~9HR?gy:5wC",
+"t@f!ZWYbNpFRM%$WaZU)$tbm]N:O$G~yMq{:g4m&.lA{$:nU)1YUpY{@!WF:,?mR5/@G;D4!q/wvk4YZ(23E-G!7-kClqv9h:bD@%a{UR9;&HY$YA2Y)p~lJ",
+"w(%@AADO4ZfG@5A;qVeJwD{!AA--HH1)~-NZ9ENnn-W77t(NR/4DZ%Hz15X-.)%!)(hzMyOwnJMN&yJV:,&k$XMf{OM2zGRRyt:*,w*wXVz{91%XJJU3TJzv",
+"4btb,f:tV@lz1?;f;VR.O-U72u3kWMM7huYmOJ-!M%lDmN9R??1h@51M,~GpZAWt4R!O?k*{GC*)]D-:XR-G/a3&N7T%h,%U:UMg./VDmw597-;g+k+5NY%F",
+"g,4F3&*g]:JV.X;!~D-+W:/G&M75wqFp&YDbG7t3Rq$?jAl-ha-@Zgl!,~&j)5Mg4J1T?gZ2a%?p@lGphuA/DW!?1?Y%+DMFCGv-T]3%UHf7VTN,]7e$GbWT",
+"32MGF.@MjO.Hz*v3%Z&X@jW-bwpn@N,9Ht/n:m%-Hv:1fC?peT?bMek!Z3g&%@9%b~*(Y~~4Vn!:V;DlR!zM-A9V7Ol9YeHg+N.GpRk~v/V*!h)W/&TuhWym",
+"V7CAtT54])$H$F{@avn13{V!bY-p!jzF-Z%Zz3t*!bfn%3tqVTzN@,*p!A{wlE)3qhj;!leueHfW.~y&)CbC(aa&EA4etEpAJqOClHag{~a*5-Uf*N?{)n?&",
+"2@fgM7!!aqY%vMT@Rn?tYO)by2FphNnXUjYZlW$;+57)]]C)!{YXhpEb51COa]*mf$n];h,J&.M{9e?f@C/yj]J;2y)43U.,/nh+e3$Z+!gk+]7~3NaO!hnV",
+"jTfk]F7H)vaX?V%2Z,fypR1?y1UlqJ~gvaM)45Xk%{Z@1q1%gEZ@T4z.Rev]mJJzf:$w**uvUtT%ljO@V!?:g+VWzZj4FDV!+Nm4)Z5gluGeXN?Gzy:%k]f(",
+"Guv3~AOzawq3XD,*ElTJ*qya+qXVJzkpaU22(ZAN*,tFlZb$DCpl&Tl{URW,%)CbaVv%].Hj+%N2:VZA.XYE&{]e]!5]YU*z4EU9Aq!.!)MvmDClw;mj/Z7z",
+"@qj(f;4uv.:yHMH7aA@7ZTJRwYG.p:?zVW*hA]pWEzhuA~t])]nw]h2JnkV?F/FmE1]R%UyzhUT54.E.1A-,VMR&(:55u?h{Fn/NYa.MFeY:n4C1N%(W;CzJ",
+"RunD4;R@;(Xy*$ZRj*/G+YVM5{pV(:~,/bjm2J;mkYMJ&Z~@)H?m!:e;F;)!pJ!RUuaT2+f$!3t?CVVH~(t:l*wFO)J%A.k-NN+)3vh++4(2nk)TD/,ORTG1",
+";V4D@4qT$]1j4eOD9~Gh95+7FH@7X+X&@1)v/%%Xkwmu;pUwbuhzMwO5)n(a~ROahU1G~C2YHj+mfXanjwVEtf;%%5qHjH%UApgNgvb7CjM5*gV9Cf$-.m7%",
+"q./&H43a]7Rut!Mt)q7wC:W$?%vj-%A/*gUuTk${e@.HlWX:T:~w2Z(y~fT95y{l&kO~VOZn+)!]bF5g$Dwj:{,!)*b%,,k.D5zAAFqv/$b5f,Z@Z(aZ$Cj1",
+"hzD3p/eHEa4U?MyT9lqp4a~fW&,V$k2MZnw;N]J]A(v43FADUm5km4-nfaMG),)5nA$k5b9@Owb2])W9%ujym@J.1uNzbA7uO/]?l$E]y]jN?Y@*$vlFvO)2",
+"2m5wT:l@?teF1Y5*qG5yN;ay9Ekf*{*!z142ybv]2WMfkU(jO(lMZT2jqj$W{TXqu?)k(:-GYU.CZ&pAh5&)RVv+2UGfNj45AeVC4&mq;az%(3u3%uAyu3MX",
+"-E{$~)*EvOq({ZbG1jhNZ{va5Av%VYk&?5btgAeh&-9W7.,mm-yWH-UmFD%]Mub)7O1Ulw(zZ-YN9.z43Eq/q9:1Z!w7!5Mfwa~k.Ck]12%9+m1j-E%Y.(EY",
+"HX{&E./$.2qU*]T)(k{2hvlJ:aV5mhyYWun(7bAaRN/!X2,J-EvMEmMJ,7*{:y9ERm5?e&H@.Dy,mZUjF9%J/u9k-e9+GtkDbN~97q31VJzgH*TC5-pm&A(&",
+"NU/29k.uG;qa+?D)R@7GfT~qVy?/4m&gp4)lfTO1&);5hw%qb/Og1NDh:fEAChbJmO1tp~/G?g4%*z;DOA{CttbXZ/nzWOnNzZG,?NNl~b@HZ?ZN1nThu.ej",
+"5j/zf%VmwJgf??EXAzUf@zWzpkFvAM&X!E~/9Am?:p)tk]Jg.:(E*&V:aD,Jk,%uXy7!Dn)ml~zE1f,njmWEmD2~ZC-9(V/2,YNh.~JY9!R;aTDYlb]@+UwZ",
+"!fb3euD@15;3/jCX)V+YF%.kN;z{5.p7;+(wtpp9a&g@ZM:jJG!$g*.],*X*$vpAz5~~)JtbUfAaE-uqG,Na~u3ZAN1YA/*u{DE!Jah5X)DHWg3OZ@zHzqaN",
+";&DZu%VhM1u1A4E&;hE&7Vm49vzh~k,C{C;VvJ-{5?wepuEXhzgY5EhEtt;j.Rg-Jf.aX]yZ-%]eCl3:fhjNugf@Yf;DwVh;OYnRwf7Y/!$;22Z4$T-kyNtn",
+"WG{;OZCW/{1p@,RGz@umf~jja)YRMaNwZzu;A(gJ;Vq&%V)Y$DZ@4Fn)Dh;V%@e%jX~+*p@JG&HMf7DuY15bWDfq$t4?-9$$kU):l.nO5+45C.(jM+Oz2Uyb",
+"1M?kMEH;XV&3j(D22ll;,X~z5-Vk97Npvt?RCT.]2g{AX:/nfezF7V-Aaw~W,X)?7-1p%V%nMJl+/N?&H.eY]R@y{H-q$$v{&{UjpMl95V(ph.ujnut{.XGg",
+"$]M,tY5YGC+kTa(e!gMygzHfHR4$tT,yk/mJJ~vnWlfHAb%ZWn(e7!9(CM$..q4AjXX.-:ue~TTq3yfDOjq4wOCeX,*,9qu2aAWFH1@.a3n7+jHfX]y:{wA,",
+".3t3,lU,n@M9+!?D1N.!Hqfj%Hz43aAn+AERgnCy.k24WRGfT9n.{Oa.)gbl:(kg$Te$R2?e{:q~ttvAvvhjDwNg5&apmahF&MH]$Wtyp,m,nh9uUD4N(-Yv",
+"4!$h?F/WV!.vHhmF3J{aGX%vvUNe1~VROM2ADMN!aEU;&1nmkg*3HYZ41,hT~:a.+5TAyu$NwlV;)yl31)lYn/*)7TAh@zgk2uhC]Y+:FZ$y/UJl$z-GpC:t",
+"EFOGAe/hT&R$Y-O7?jF]5J:MD,Op-+e/]!OXb:5CF/g(DMhmDMvXfCqR)q9Ou?E)OVH*j1f,2(5nC~DJt~,@$&,MkyWa/zFaEH@Jz3%~7;)?Z{p5HGDV.tlz",
+"+&?VRV%G.Z]hVfJ(j4v9YCYl-fhbnOa*X-;]M2&Vl;;pH&)W)Ml&yMg?(n:TY{&-/a-fHa*(aFk@w$!.]O)ZGt&C1U1tn4)@a)&Z:hCJnR57@VReD]vG{Ygh",
+"p{MYq9j/:q*a:&.]N3g:(-!.h,TW@JqYXAe24Z1OebtzNtAb?1AlD,-k;:y@]5E&T%FlZ1.)kq,%ajbeAuJZFp9,aW;Y2A5H:)j;aq%Ze~N%mZgCTlv:Vu*H",
+"e,a@;FykVF+j-jXG2H,eT{w97b-{)G1GGG9u+5YVw%RVypU,unE.:gj(lJ-]Gn1%*u-mR/fYE/b)mHht!*+ZFw%F!4/@OqGu.De@+?;CR+nYYh7**)@lZh$z",
+"gZV$E:zvlH]1]2Rp;OAw){&vW)@/MFD75,T%.VMH;E5VFeE9tE4--luRE(ZHTG2h-tY?{f7eU]TR4$uty$:ku4euJ+y,bvZH9hW3pWHY4&OunHeyz%3peyGD",
+"A?)C*!nE!Ge7bVWWVg7vTV-ju(hfh~*,gn7J+lV~/X2)v+H:hJ5CEYN&bneAfCJkn9fTFVVwXtzUyWayp,M?Db!b7,/VNkh/l%Gl1h5tAfq~fTFT5!fZVO;n",
+";DjgF&);bwWHZbR7Dh?*,{@mmMaFkDY52T!GE@Eu)C]$HJ!1jE/z?!nwb!YRX)tkF1tV1qVk3@C?O&O/~U5naz7tN2wW*l7uX-5$&eg3ue+JDgMNm)5XjWA9",
+"atYf?e%g{)/!v$/X]wbFu5+ym4AY7(@Hqh:$b!,vb{H33+TC*qNv;f-umMAmb+!mEW4p/g!,m2M?Tyg%mwCb!(vp3;GG]~GF%],DE@zGUhz4u?&wCE1C:3.U",
+"ZTl$JbUVe4A*zWWY-vCaFTvZAqw9HWJb$CT(gg)Zf?].2t4%!XqA%eX*?;/M4!C;@Vzb;MO3UN7./E!YYq7H1mRemFv4m?7mnZl)4GJNzXAw/k+h53Rpy~++",
+"35g.&tgk;ubtg:Jh3NMEmh2m9&7N?;@f)WVbuW2Fh%C!aa)ytXGgC.2)Dq?Dj.!w)a3n&C*RzD97JJV?%Wl5pM)MXz?U7z(~Aq3ylT.@7Y;T3{V?$4VJm?m+",
+"NnG{,1ntpZhgAe+/lENRn*/7u$uR&+l]e{:pp-MzG-/yfG4-kTG+G7fTt~Aq?bV~Y,G;]RA4.jYU5(DDT4V99FD1vjq?%Ub5NUJb3ZM5nbekvl;yT*Evth+A",
+"?,%DWU?U~TA@4tTfVEMO?&,n3)X*%2FZ{wby]*]val,%Epgmn&bh)Y1Ozw4Af~JpFYDZzt&j;b+T&@/u:Mvf!3pCw1F.Vh3jUWnNz&3A@%44CvMRTly*bezD",
+"A-VA(;@{k{am44,e!E7zHNCu$%O%VM-g&~ARH!*?]VWXN-%~gu]b@bGC9A7?t)UD5,]T-w*y{bN)+u?~t&p!-bU$!te9(*a;aTW5${O&9%Xev)u7bbqt+$F;",
+"9p${N)aJ?5Xh:bJ9RbT9EGFlqk.q4lJFRwMe?9X1M+?y&weC2:J]ywkb%HNWM,Y%GbTgf4Xta&k)9V~/)v51~-gawtm7C$%A!HlHHOwNt;mN*q4AeA.9R3Ug",
+"&l5TWOYaRh9G*!/Nw$7ngw~D-9;7-3H-n!mz9jb+*F39,kJg%Ey32X)mt7jR+~,~mXOE+4*(/C2p3kv(n+M*zM.pfFmyD3X1mGaD].qgh75qw4T@e%Cm@qMM",
+"l$nkEM1Vl1VpCj)qJZD7fXbmNO43*HOy~u$y7jt+(tXvkWnU:l3H@-D,vy;.RFY-$nOjOChqMVwEz.7atCV411C?])u1g(OD:fzMR@W5?hN3,*(t$ln-;Dl+",
+"uJ(HG73~!lYeq3EVk@7EFVbR-l-%3ljzfAl(p+lV@V(WnR$b{XGm?j,**A@Xq;+J!kM1f/*/HN]JpAj@lJpb//3vOX?%-@7g@74z/w$Y*U&Theu42E~mhNzq",
+"gNj;*yyE9bF$.gD3MUl{{!]y9?j~RN(u+beyh4Nu@-lb!,hZeYU//fqA]&m7wYtlRu9~by.Fg4?JaOC$&{j:p$jYDqU++J3?HfHw,G7{a;!Ny9wj5l$]{!J$",
+"lw$2n?J?OZOky4vt&W/aV(!!RG9W/JA-yvWO)3:~W,DuDE:+jGU3@7jz?]JuwfHOmwn,E5/AO97Ck7.t(&Wmj~FzF{~l!,uyy**hUOW?uqTJw1m.+gjhaWye",
+"1b(C.,@MZp!&Rg+k4JCOwh3uqu7(NY19{bEyTVq{(,p2a)vb/O/CZ+YTk3j~FJ)4:kNqF-.mD&,fYepmH{73fAz~]@/AAnH{4//Wu+G$lFnle:)+2/?pT;Za",
+"CkgYvlV?VWXYlO-Wev%Z1~wvuAO-,OgWJDq&G,zht/+5*Uf&FbX~D5&)fWE,eRX3&+?UfJ+mYvZ~-Rn,t57yTOf,mA]GfJWWMNT{pyD3$v4313j/O@gFM!Ef",
+"Oq~REGOMmm)%ARaC:E$:m!E4y.~makMXGm]Ww$OCa1Fh(2wZ{k$F(hO{,Vz]zG7a1t{;vX~b1NeAg.JF)l%ZEN!jM7]]aNE]E]HWE@$NR7h4h2(!GTWn+q!V",
+"bzhZR@{y@Cq1zw(mg&R:~{@/)*qY@@p2%vlwO:)3hVmnt7O%uJ)?!Gkf@W2;ZZkNEku5fHl9ZbhN17CuC@lE]fAjJZFp+G7Fp+1F!a*gD!7+{uYTag.J;9jF",
+"f-kYqO5YFV&m2@V{9qUTuHNO{bTO3G-Z+5Ot{jZe&vzaM2NWVqweuU9]$5XHX:z3.JyMU.2v/.y]!YkZ(h1w{/e/.y(Ne4O12zmly/@E;UA{Hb/4;HWtAy$*",
+"U(O,)T9Tgn;/nt7:GHj&n**vEHJ3gYfnuY+2D@?+uGye+.;)$9nF2Z{jeC,RaN.z5A~mDeCOTC-jzTjaD21Jp%)7*fZ?Xh(g7lyAayXZf+jmt,t/m9h;Z{JJ",
+"D%@5UZNm:4?1,~2fNW59@/e2naHA.w-,AV%fj(~)W+v-1{3Fb(4p))Zz/%fRy&?!f2t/9q$q(V-Nmb/1TyZY,nDG;kf%J)w9k,TTTR~)~O)R~/W1%)2M:4hg",
+"JCOX55zA1WROMH.a9?T@uUew~M%.DDORqG;Rlv(v?fFN].%A,j)VEM)lCfV;XfGfUD:.f;w~fW~,l+%FvC@-$T9{UT!paX4ttR&y!{y&O%W.$ZTTt/RUk%wt",
+"j97Nv?3.;wY4DEga-y~~;lw9+Al-*nt]A??F,NDnA+ZE5yYw(jw9{D;5+(%@91le/!!uOvqp(HzEFez%wz7hMeg,$9!q*YC1;uqC7FDzEYjp*1WUq9tYtFD*",
+"/@5kuENGJ+lgZ.,t+v$yOfE+kWjeOhmM)E.@mf,Y%TN%E/5v2V!57JM$e.g:m?!OD+bJW-FVGqv&hVRYv2YFRjNWvtq&uFj@?*EgTJ?O4&H,]qH3w7*+-GJy",
+"G]9.?CTYhtX$/)@?t/,l:OzOJ-!*.hEl5(CnVjUCHW%:Fy3u2ZG,7y!?5:GERCNb2v/5G:VDj/njAn+Et2E,7ZeX$~GCFbpv&nOZ*Fa!aJwFVt2$kT,&YFXJ",
+"WRD&YpvXJq9JUVA-lR3lF%J%5CT9~R/Ah7kMau(@;e1e5l11Uj3]$451y3nl?V%5!mq@HW53W]h3ZGR~72fV4qOZf%JFwEmAX!T9A+:]qR%7VHb%/2$%A1u1",
+"F4V]XYXtzO,D~9DY.Z&+;%m(meV%.%+n4eZpeG&b3!z+Z.X5YE{nUv{u/3J!m$f!Z!O)mzVm@Rnj24&!7W19eM.Uw+5);7.bmRlVkj;a.g;by5Ut(.9a&X:J",
+";hY?9(q5tG*q.1b$~DTzlGW3aGw:*n2%zfvWl*+7(@Ng.Z@tHu?lfM2+vy&M{NH~!vY7$fA~{?$;pA$J%w9-;XTv52Rh?b:;M{ZqzH9DJ;,g&7+gnaMN:FG]",
+"n5eq{7CU!.+-phOZEVl/pyn;1+7!$4(wZX2y])eV:EC:AVGJ),O+zA?GjuUhHT2b{7XJ;M{mghXGbmu*JEGueTR@nDph$OJ:zklJVGbZf%!fhkT!hR1HURY?",
+"Zmh..(HzT3qgwT4AkFYVT,4j~{q@w$zYWaN,A]gRzATOpbhjkDjkznny-p{TEJlJf$j1Z?+;M1~(-h]5U&1E]j5E,TuD@HwX%*%Mez%h(fE(9)3f?5eg]{bl",
+"+jY;2;4nT)g(blN].g5%/RGD@2?b33%b(~Tf)),WFO%Gan&VyG+2{2m!$tEMOZvTnX]M.5wD3Tu.4TR,Y%zG?,lGYY&T@k]+2C@G24GjTpT-h!73Cte$Jak9",
+")lC7*y,&~2g3/vY+%pl-jvyO!y{Wz3O%+bAgNNuppMfkuVY~DnmJtORwAEeM4e4l]tR,ROzF5&fyJy/EzYCA*.j*y)Yl%)k-.b7g~p%kVZthhhz&XC@]Aq*1",
+"Aa2nwXbO;:3]D?+4fjGn(+:1%DY3%Mq1vu5*MN&]T1yGMNZ;-/?(4pj2+uCX9n,%VfwUqu7lmz!aAe:kaT-:-/DD?fkN?4jRA1yX2)H2j)b7Jz{@Ce;-e9yJ",
+"&:v9%m9bkpZ4:]CDua:Oqjkykt9.J$.G9{{l!lje,DHAaaleDUn%++J*J3C,@*JAfyz,u7+HjTUh!)4Up+e9(/p5ZRjA%1p,l7,9:p@:]E.3JVqtw-ah)u&y",
+"H1Rv)JU1Tn.2u!%7bq/5mRU3%?pu?+2Y?He.p9n,%R%Fw:Mv/pn;)MO:vX$q94){V@yFV~&?&H.MWMT;FJ7Gj;$~JVOCeDky37E;eTu2WXbyFEX7F&1A1%1b",
+"Vv5EvCMlC,TgheVUhJfO*R2F%w$e4fhCN&93O)73.~-*F{pERyDj);f&T2.*3MAWtn)U1yWE]~:3/V4+pMkX,D5@!9G?RN-:Y]-/G!gap-z:@DGVbfwOem,*",
+"XEykbltnyfp$]&%C$FJ!@T$.Z+R-)]q]kC,amh3?A%:EUlEmUT,kuWv?t~{~n7a.A;m7Mm{HEm/v$5/lMq9kAD1EzOa:3TC47t-jNXq,y4~NA4]T{5UCH5DX",
+"a-n/2pCaF@Gp%FfNU,~eJ!5pVp;TDa3GZH(ef5:mME7)+EmAfUNG?p{gTnN?CNhuRMf.WzRw,J-ZvAnA4zeF~e?9Nub:g2/2V2/k&m7FU-E,l7(~4J4)?gE:",
+"k{DunGC%XVt;V]m3uA()U9whe?*@Ny&+7eV:l;9~?j1q9p4nmhj1A7bOwgEWt*ll%?47fZUtEVaFNwt7Nu;h%;3w:Vm$eY;MAan4X-f.WCa${O/hRvaG$1jJ",
+"]{Hl-!YC@!5,ClJA*W)45fp(@gb+-1j1:*hVuN:2v7:79wTMka@)z%H2w@-wk5(1@N1~$ZG)A&]aUpp(GN$5uA5A@yh2q@9$Af(lt2YUH$5wqXAb:R$R&@Ag",
+"E@Db{2ORpwl-t?.g9f+~ffOqkp]W;N9%CM;py~CJDf1~/3eU7.Ag2Jv{7F9k.y4yt~~b$p{.HAWUbTC9]VhA2YwCEUpz;9v?UMZ$Xwutw-N;Y1nG%l,g{wqw",
+"Tl{nlTtC.gm$Ajt5!uVM,G,35CJFZ/nOk*t51JhZ95{($&vMk5ugE,5eCG!glOn+AjW&$AG/UpZ&me+!GJ,]F*-v.A{Ty7zA@mNEtN{F/RW:W%h55zj~mg&t",
+"2!2%&tMM9{-Y/.zH7WzReZRD-CE?M-])+.@R+j:5p)n?wnuE;7VMO.G]qf4W3A)qpq35XYhUM1:!Ef-,u*O4DWV,gmkEUX~fFC17wF3(A;C*/gY$qR{k]hCb",
+"wEneyN?DHnN/ttNq@+*OH2D,/kb2y&)hwXq%Y&2H5ZC3k1Uv/u13GDGt-quC!W1m.bu9ljATWWvkFeq1NyTV%*-h(et]5C3bOhb:{)mUj5*/Aqm(7~CvyY~%",
+"YZY?7M(D@EFu3hq,(NOzb)WNf{ZG:bq!{XA:E?AG!Y5y&/ygGnzU~?Jmn-WnZ42Dk%5UnU)Jq*g5h:FZ/U$1)a@fV((Nl%9ZYtTZn.:7EM(JEV1XTq(fAZZ.",
+":G/]%pOhVU7;Z/{vv;Oe;AD/5NFeJRzmqt3w?Ey5t4Y7;qXw45/?+w+ky-FbATDtelt]Z-A]beHUph~)EY@7*q,Dty~)+AH)GH5mfp%!Fb?*paA,hf7nzev]",
+"vz3O$Awz(Uy/9TGq9/ew?lY/@Mka1Memuhe-:ZAjfv]N$WmR{FTUn&vj4:ARDJtWZO%@nn-)lE32%qaal](f)5MO/Al&FgR2qu@{.G?ap*V!yDJ{FDJ;vX!G",
+"4~-y4@bt$Uu{vaelN/a3,nbuOG]N-GNV.UXm&&]p3!YV19YVGTq7?zFM4&Y9(${Nmuk@Jy;jYF&2h@gMUZV~4)5Zv]9eHF{T!b)]Wp,l/y@~MemzJ/fZ9ybN",
+"GNV5Hnu;M.npz&HV:!@nMvlkhMMCUfMFMXpFh~E%9v9l)%@zk)aWk17jNG*uvXWU+E$:~nq(pMp%avZTy;;v!f&@e9GlNat3G4EJ9&uz$D2w?ONYJ.w{!9WM",
+"a]F/;{lF7(elV(v*7/jC$&GY?:v{zOh{+tMO%WU9t-ve517ZFy5bOMXWtZYU3zzy7vm{-h%5eU$AW)vlq$!M7&j)U%1~$59/*Vm$*+7pUOlEbAw]{+@NpOYO",
+"Vb]+Yy*F.2$3%{f.@j7+kh?N;?vCj3eYt/Jw?7h!O~3gzDVO{j9Ve&l;7;j+XMV9;3H;amGOz$U134t{Eba&OZA)ATzn4atCe*l-UYC2t5E$.5A(W?ygJkf2",
+"ACf1nWm2R~+VEJ5w!*kth-bbDa?G9%uFAhujvWXRT*RUuf2mT)Eq,Ow]?bO3v4wDjj?N95+$XUh&wJVYk?yy1qFWpWhk%~%&ah/gnRX3,-h{kzM,WATzmgNk",
+"/JOEw+Wt?D&,j-qN4{k&G&{WGn?-Wyv,g.Hu/;Vyu;5p*E&zgnek%1qnO%+DCl:YN9hXve~nJ5ZZ?-t5J-T%!4(?lD-]NXM(myG@~OEG-)*WCjXXG@z@F&*J",
+"5n{tb$7j,wJz-H@qf]*m!C!n;E7(E,NC,plJZ;JV-*em%95*bqkq%9/Nz~MF7+*$yJ75yFzR.~$nUazYh~;{AR/gn{W+RyFXf?7fa9ZvNNyZtj(7?q!!A;;T",
+"%?9fhG]9A9OGuOOO+-&*ywOVZ?WuCz2$RY*~!FW/W.(lvOh+GlYGaFnh2(;/ze-&+Zt-MT.5E](4kuTTfVw&jl.-ETg7yT.lagF)khWj*-R3nm-Y+nA2y,NF",
+";NwN;mn~qnqzTHDHXk@7nhnN3T93l:WDO{v:&N!jq7v9(A4EkZ?pj5%kYmj&-yWC~(YVG/1C+W2%HqF.Rgpejj)3wlA]@+$U9bJ{]9M!bmnE(la)?t!A5Y;w",
+"l7VAC;/3:qV2;w~(-DM+NYAn5FTA4E53(k&&ww:D-e$7NA7T(E{kAqp9..y*OtDTnm%n/Om]k{?m!E(GnU:t9~n%T$W/a**m$geqO/OJ{YC1/%/vfDJfX,y$",
+"2!z4ht5R@D5;vh-%4(zR@NqFnE/hF1?*u/,$(jRknJtA%NClWz],,Nz~h.!nh,J3+tWyjFTC*5kY%ZORF5g:beCY)?Ak/t*JV9)J%gVvN5*m.{pW,%wE{t@m",
+"k{Ml*fmEjTleT9twb.@(1Xu)JD,CwmHk,mz+HDEZNgC3~Z-D]/nkp?fTu*+U2aNHt:z&41qbzp2+N31*?Nu!*aO2FXRRq9:C*@Hk@WCAf-v*HObqT!Z{ye:F",
+"AajR;&Z:?h.Cv(vNRZ.p;Cbf:E/5gaDYF.Nk?@unq*FR!z?2e-t.v(!F:lU1uJ{D,yp%&~%?%km%9D],!(h(?$veOOz{n9uuW@myn.F@OUM$e%A4vOa-OGu?",
+"ajgj~q7~azNM9Rft]J+T.X:uN2U7+MvwU&b*twNm3X!+lzU(v5HR/9!9WO9{egq.H7]XNae7U?%Mk])&Z-y&{tpOW/~EO~JutZ1$mG,p.1!G:!HNNOfC@@z3",
+"E](X)4${gAO@Hn!O4TXmRv.l3pRGjk71:(F?{tGlZmJ;Ghn,$wjWpC7D9pGOqTahAvM9)HWW$.{J%{X3N1)HOe*45WWm2q.?+T{vlbD@z2:&DwEGu3Anp?M{",
+"k{&%lT{m-qvtkJ]XDkEyw.jVa-?gn!?;u2J@hjfw){9(ffq3p.?f&hfmpg.;3Vk.A+,tpYn-m$fAynhpX1H$9UmD@WOZkvVNU*jOM.W-NA.zuU(;U5T({:R~",
+":qqg(?$&{yHnJzt{CnFDq*tCUbq{gy2Zeg:X1jY?w!jEuT9UqJD752J-];HbR~-9y)*7TXlapU+)v,%Yh.RAF7/wWO?:-2;R.5Nt~w9w.EFDTvaz2b!&YeqJ",
+"RHyyJvV&H$mutUF,%(2TbbOy3uC~pwTl,9.M!NYh~z(OTjaXD~W-CDuG~;]Ou9;gte3g2MG1(kp.)bqZV/UHjelR9fgt(z9U(7m$3wGpzf?~:ZktJ:,mEGpj",
+"{!DR~.T9h:HA5T5ZCY/zt:9g5;C~hFfahe4VAETO:N~@b;n:4l2DRbj*+!R.MN(Ob.Zat1jkblwEE~k+5D@{qRfgHDR1%N+%,h77b9-(G;Gk,Tf$V;3:WlF$",
+"4R-~:VC4@ED{an)g,D&jlza/FAHY/!U2:RzF@@w4a)M(;{.llZA/Uzv!-N.+Ua$yY1~fy{~:ZhFZfTpG+?/)FggjakmG$.2Wub37nCYn-%teND3GYM$.1b@U",
+"W)]%1CbE%*M2A.3@3eH?4lO,9uNA*97XGJM%pzbZUnDa~!Nn%tpRY;v,!V.AXMql~?h!;AqJgeXek:t&pRlwNp;kqMgHU!Zg{ZGeZY.a(TOUl{H&]fO]h),~",
+")WqRWJmRq*pX@O%1jAYJ;wu$EjWAAEl)YD1%.H-]3qAJ2N*O)Df&$eu4NFJRzFJD;uF-V!tn1)@CH?GplnRlAmY~w9]fWD.{nRejWXguk!]U$YCzgW-gX271",
+")Xp+TC/Vtwae+q4m-]NuFZEpJDtgHJ{]g)2qaEttMnOhDMk4gFk$n1,hn4zu!.hOk*!H]gN,U]YN{EqOFRgph]fvbYp4uh!E5CD99***~7{.R@O]l@ZZMw(G",
+"~e;hj3!jNGa!7b{wMDCmaHh?:{3R*~ET%~U%vJneMmnNGJW7j@D-Ue/CapzA:C)?T5wEA:)(b7VFHfl4jq:NuU{aF+g.lm%2pGg/nuTm/f3lHMM+?:W({YEm",
+")~;aC:am$$q7wW**+3W)?aU(AV&,u44j@.q$lN?jZv-~mnp3Dke@XUujpJ*uFYk+Duat%)W9,7$&3w?@FtYn.3G1plf({Rw-*72-hn&JR.y*4Ym9X:tNUe;G",
+"z?{gRMz9qjZY(l3bZqnTzN~)e4C:EZG{1.9y9WOYkHH]AkC,GYpXn2Ck4D9;pA,M{u3V++k%jTpntp41tv~4a!kTj*@4-Cl!VNav*XvMevjVp&MfhM+k:?X:",
+"j/2;uO49/{g*fX:/Jm2E:E7t@(TqX~naf+Xu:gHJ5yz*wTZT?(+q$).)H.ZpWfl,R1JJD%5Tm@lC5HfXEXHU;?/.tNnYe7:+$p$f:v1nY,nM$,M,w%p4Y@$T",
+"jmzbhqR&JG/V7E(WenFUJ{~l),)YZH-tEAgR:XHAmt)aJFpulDa4&J-~%v3?,k)]1?z(A/!zkqA~:yRmEnwFTyAm;eXO*~~@mJ3YjED2CfA3Y!;/4]$y@-M4",
+"ZbnZjg{WGwaVXj{vJJVke1{+ag5~q!qF&&!]y9CW!hDNX{nZ7+ZzV/zh{X*b:~!4UXtk3%:yHffY~?{,pG4aOhEu~%AkRu/3RHR;Uz)Cw@F-D+~-*@{$M?t*",
+"/O]ge1y9%*ZX{N@t;-)aq?&~~1DX9)?MRkN7$g*a%({v)VTDZu;btq-/17p/2Fajj;*DG9X;NybyVaZCR9qu95&w%q4MARl:75*4F:@?y7Yl5y+4~(@la49%",
+"q7b*72+H7)*EVqm-ZbVV9+e3nXgMgRW;-&fpFARU2N7,l(lMatD,gRHnpjmbYN7)f37q)9pW$gkNXJXWT]:Ng$M2N7Xj9n7tqn(mv!Xa*.Tph*F(&2WZ(GUv",
+"/tyyZVnyX:HV;U/z5b&V$:wa%,+b(?+2k,f,E,&$Wq@)n(2l?RwFhlgpVX(E]*,CgHYU~FtVZp(&FzeV(jlMZeW53.Dt1qF*?%)e5Gf;V(j+U/ne{3kwyJYY",
+"!){p*&!gAb)hyN%D9HE-lU%z@Yup$N;kvu9&kZ$$CylU;]lTu:HHkqtD/4mwA(Mugb/~WbJE$Alb2~j;Gak,g-F-y$m;pjJO4mqn*7pl&RTfuYmzl7T:97F?",
+"XXW4;:lmRMN5bJlml$*e,kvCyMY5A]a,2g&9V:NteUTG3AWq2FZ/7Eq3l-2vZVRe(g~/kE@+z:9nTfma]w~f:RC;.1CRD,ejnO-meGRT7AbR~mYy*tV.m,&h",
+"e@*q&Nugy{G~b1uE5awFZWgD%l2e~.A?HH!]OMOTkzW!R/7CqNDJ9{2fMTWekvR&AvO@mpU-4.p:(~@@H1Alg).Z$(wA/Y:fhwGg%4F?2&44,!uOXH&fWm!b",
+".++p)qq+DfA9vAGwvqAv/$FlX7hk(MU),n9+a!bR;m!F9/1mZUywl*DTy%,,%Cjf]Zn(GNg*2Tu//q72U)@G)X*(C%9.*fNYw-MtCt%h)vF+J/NX;3huu11)",
+"GJAqf~a*F3WhvbNEn1bH~R;%]YT31VyRfv@ZwHyfq:wXf]~tvAaE;HZ~u$;%Z@Zp7-N4{4m/ztq$9Y@7UjWpkA/G$;9jp1N/w{H+;e.T!3kU%DyFO.3af$kA",
+"R$$(1Cjwqn~!9p];e&?UnA(v7zNahZ2k-.T3~lallw5J7:)a73DF:eZ.yHpRZ-!RDWEn32/MHqubJTyumM{e].2neFu3+v,*W).RH32]%p5O,n!;?UHRUw~&",
+"DHn1]+$%FyaEj.]jqU+4V7yY{:!3@VZ%FWNU@RY3fW.q23tlqk-ZG+N~?~?Tn)Rv~f(@!7bDwTn.RDH)*gww4Uzn%2/{&tMCaMaU9{%w/wD$C7t34W{z2%W$",
+"]+,Xp?7+ZEqgJ+Cv2$DU~bE]%ZUC%X!T,mU9;4+2]E*UZ77@J.qgm?~b@H!j;]&C1(:3HmC34%Hy@C)G.-DTHwk:]XfA9q9MXzvaDw/m?+MgU&hD%p~p3f1u",
+"-%A,%kh3-j,GkG!zjZYYe{~yv.+JAZ{HRqG/aHnj~M%C*f4C*zqfT7C54t/GM4X;q()Nb{W7mnZt:l7wU$G,E5{u/AWM&auuA+hCUuwgk{7bWfp%%$e!v+T*",
+"@D%1k{1Zmeyfg;)?v%]ztg41:Xwzm{gUAu3{aR25uC7q)tgz{]k@Gg+O:lg@*4a12,A/gWD;@WM-pYDM)UN?7-Ju~tXkmZAz{l!{tV5kNX?j+lg3+4-).7Jm",
+"ZgWFZk.2TpVg2OG.&FTe9qDNwq@%:AvX5v-UlphJHHFNawtmYaZjUOJ/&;VW~;HEvA~EZ.MF%3@g)lY+qM)WUDXR]f,CtNb.u%(VuVbA)1V$z3/mX9~nY&*:",
+"m--h4qN9(a-%$Ha(?!%&Mg5eky{;~a5+++ZauMyA$Z-!AznG-a1tF/q*fW*&ke9Mg9Y4C%b?-a3j(uvh,TyzN4l!/H+ZVTy4?Az*yEh(7ZbWGhGVYa@aYM2X",
+":?)g@2ppq$bU:mXCZjZ3]aY3,jz;)TF5ZlR.G$euU33G?u3&MC{J4{fb(RRnmkX&1;RM5J$fm$:G;YXGh:bvD*m;{@N5g1&zD;DHE.9N(*jmmO)JHVw1UlpV",
+"zWll?zVagT5tCfNFRVYp+9O1UU1*mwTCnJqJJ-bl:*f,muX@:~meCy:yG(z+3V~?n{RbaZ9{4ny!gNWX%{Xn(k1-+lvf$Wv5-R(nDWyb-3eumlmRE*&;Dnm%",
+"%NU&$%FJ7{5(!O&)mRzwbYNTY{Nzqpy+Agl1%+/qAjgJnH]ZC-(Mn;]?$-b$GqnuW7R&ZC+h(q$CtwW2V347eH1~p)emqwkbpwT:mNh]U(2hOO,9+vV,]th]",
+"qV419E.UhUz.C/f(T-A75b5F(OOJ2Ckl3yFD2te;meuXX:!km.-@AhpYJVJNX%(9;Gaq3Czbn%GktMnyM2gnYatle~~mg.m)?mC~Gk.5ymFff(t%jnGVu.].",
+"5*{FThHl!tw?1TaE*CjDeWm!pV+.m3@Mn2EU{z1nj3(JVRY7D?CMm7E4$jR4MJ]/TUCbafll4Rh,Z-OzYe(:,z1m/7lwvAvtz57Uh4(b?Y?ZNYy2{-7j%&y:",
+"fA3&p?)t.A%w(ET*k$({,!hFqpRlJ7Cy1nb(z32k7pWv+GWfyRN5ZCN-{w(GX*7RA94:@zH)9l)?${(Dw)GOUDnTH.;zl&whv1J;l3+zO9zfGM(*n+wJW5y4",
+"HXAYWl(Av?Vb%F4pClDye%fl2l4MCkyJnuEew%wOMY;Cv(X).l]].bYRU7zJUXG:M)vEayv(mt+zT.@YO]N?/:g?yA2zZ-a@~JC$1yqN)Hk]f+wlVV!Dkg~:",
+"HwYRU9aH)!O4NX;($5Dg34(e5aOE)mm%Mqf~Rg!;92)ZlJ&ntq+CuEY&5jM+/$CEmM+]U{EWqN]neU&/uef?eV&1vRN((&/XY9?mhvC4HF79nW)tbDOF{j)Z",
+"Cvn$Y+/FnEhDwk{~EUmMWM]HyJ3~+5Z3$u$]%+]pC%+h.GWl{,Yh4,:A*R3.):AjXu5{O%Gqa-qV@v*J:{**lF(Wt%f~,C{vCabz(w-4GuUEE%hmn/f-Y(aW",
+"k7Yyn1W1zUEOl?T]X,.(7?My:1],C2p4fCYUO:*XnWO~kR5H3*f2j.11:TFw4!!WM;eR7EJn?tt5O31fb5$Tv-2u13H@-b!!k5)NHO$?Yfmu?ZyepgAGugNT",
+"uka(@/CEa7q1DRFleYeOE%ED5u473t-2Yn2.&DR1j:;Rh3;zM:MGhHMF1])7;,9G5)*~!J*!VN!5a2WtzG,$DUwEH!+&lRb?b@GNW]Cp;Z(2+Fe79&kTF;E/",
+"u{UR4DAb$*my~bTag@aZpkn*vT1:U$F~4@~q23X4N1Rj3,!!b*aA-?3vjMkh!lukJz@ap,DZE4(7qWGCuqjy&?($qR@p!4aNy.TO~qU%;3n+$Mjm@+Z]gk,.",
+"N,5mXW-1YV.Cj?@9(R-wp7YXh9&n51]1(U.Y4WNM{%:;u-*HtkV73p$FZX%p%RvD.-y]@/X!b(?(%ZvpyA,vGnj/EgU--(XZpWq3uqt;%5qCY9;GERDuJG,U",
+"YJFM.z+T3,YEF{aG@bky{en;/&J5Dz5Hup{?~FzA%w7hOZ9$kez2%N$v5+4y.uAu)yq7TbT&!A)R!Zh~G{?9H-yp9lX{;4hgqf-/kzjUlk!yHGR(NRU$N4ZN",
+"J?,+.Z@Rua*!U/C{H.?EM9w&TDNt!C$FF.Hy{TzY3!z/ZuOG9!fA1Hp/7z,M-2gnCHZ5m@n4Xun1(9te2CC-TXYm.m7zlTe;uA:M(gR)RR!7)th{k+2ZqZ@9",
+"CRaw?/9lG]v&W@Z;A)l+p-k,;jagyEJO;fXC)n+~jy7:GbZwAD/ZhbklD1aT1OT2OR?vb&%@gvFt2~gUk-NJNEl+l*FF@)bAm)Z]X$hm$mkX*5OWV-/2?v*M",
+"@eNbqE.)a$aD,E@lDkpZa)9{7wu2%(VXR/$bml%y~U%n!*%*1w{!;v1mwpj2]k~M+4l]/{;DRnHRp$ul;-/AOzWvqF1,5f/m5Z2*?1vvz(TlMR.)9VlJ-?Tq",
+")e*?D?3V?~&HnTf7h&ElVMf(CD?{C:wbVCF-{:jR?vD.MW?kpMJ7p*e9YnEHE+qzWyDek/$N@zR2w(vZz%.OGhEuMzN{qh9gk?V{RGy$&)fp1ka/,3(%7F.]",
+"ew:vROJ?l;qu]&OE*M;RHlzz;5w*A5/Z)Fq?@H?Dwjt55Na%3{.+hOw/ejU5/Y.{@wv]EW7!lfCXUktWWwbF3MX@-M;an)/a&9(X)aW+32!.J!4:!N*{2vhR",
+"h+w(gThk9AFb!zAY!&njvZWVu)({Y&vTwWjWU)A*5(h-kq~,:47mE5m!:Zz~eu22;!RY*(RUzNEzh-hF3VR%V+{.3G/9]/WHf.])yu]]zhUCq-v(G-m72lpR",
+"yEwZ!M$fn+ee2YE)54GA?Y+?hg.HFfht&TX+Z!t,C~+1)XAb7n*:*R!zg.~DeZb2?mz:j{4GU1{2%kXMeY?)!{a,U2Jyp!(l-nevHZ@RZ.ZW9y]/k{w9*ZF*",
+"aVqCehzqqHRuw{-uVZYH!N/av4R-pG1hNHY!;h9!7eEJYR,]&nwg@.zO.CW7n1/gvGh*tjql?AD]UR3a9w.tquf!-G$5pWXZqwujy@eW)Hw&Ywhm9UeYX!,H",
+"-M&nOVZU?3&XHZ74?F.$/&U@l*j4eOGaEyum,?n)XFjzGz)Fgaf:-%5lu@u~j:eRnMNYJ/7Z?@&mu(nln,.3&!,?EFfh+h.Y;2!lHVuh7*M%/;b!AN{jWC1A",
+"kg~+gg!@fC(F:q!MW9.2:G)GF/~Z77ZNvJ{~%CR:Wm9XCW@(1g]U(?Wp3/7Ev.t4Vqyp*MewvUe@;DWhF$A3&@kMjFegZbv,Tykzy+*eele.yX)U.kM@l$!b",
+"FDl@VFhFJq.,{CZ7%n%.Cvv&Ott2N/%;DZba7)1:(v1VFCw)l/f?f,U%+gDyZOfqv-lG-AFCffg]-~14n%zpjYO9WFFn:Hm.pJqj&1R1GAzG]a+uR1{Y-U3*",
+")J*)Mp!Zk{!ep5pUh/pp/CRGy?DfyY*FRl:-%mm-&p3JFj2AJU{+Fwv!(mg7OMn~4;%MRM2{J;+:WzV+7ybNln/F(!gG?k2nal:MgqU)*1)uO7ahf:C--R]U",
+"31WZ*$Vmt{2g*1FG-Rmn@lOjE;YA%q.):mN3%:{hqfh-5t)h!2geqA:y?)ub,ND-O$a+)l,p,?)aa:al%ZJAEaE)j:D/:k@JlhEV;HY,~RFCD/TH@%;GvlMb",
+"H/z59Xbm*vfu9ujC/{2ubX)w~CF&a?+1vph]qNapu;$zF%$pHnJHG$)Y~GH@!]UnF(tqEVu?/b,E.(z{Z.vn7-%{*1(&wl5?uNmVg(!u{X:RFet]n/1m$hJu",
+"D9@!:vJ5aa:AER,9q*1bRpOw9elaf)3RnbJ.1v!zCjvYDUp&,kmjMGfN//AeZ/7bM7G7M~-kf*J:1M,hD!-(2JJ)4m5fm3NvJ*.D]U4G+u%tOJ&5+A%-J-N{",
+"Cg75DYvtm7&uVwNhuOvWqv;hz.4w3J,~7bg?!u;e]:Ua$?$R(@9pAk{U*]UMakV!!~47gUXE1hMuT%zO7/aFa,N((@/W!9G2+9t?~aTR:U@R:Dwp+a9y4q.a",
+"t,~Y5ZEYu$.V?nf{mayZXUHut:R1TAhzn+-:$5lJn+kDUUgW(EJ?(N-,t]MzNTGa-~;9HO,Fp1e,!qkZq2UvRWY~tZ;pM%Cjp9f~b2%5f$XUANFH)+D)-a;e",
+"E~~D-?&CCt&tYlU%TRv5yWtT5VR7{&3/Xf%H9Rk:wOFbnR7:$Op4)DTMv:p~&lq?5jC,*-5)e(N9+u*~v3;DOj*(@Ca-U)aCXZDGZjeCkqJNw~+?UXF$mt:b",
+"a,9mgf*;)wEj*-k((Ot,H]GFwCXz?n2TnvmtRAzTf&TuO9j%Vk*jF{w9(5WGqR:7):RTm@@W2OG,+mbflgpf$249z5,RGzF!Xv7&fHFhGGvEDa{fjw4v+{,t",
+":HYTz{ObWfVJmZt{FyO&1/F5ZZwJk;E?-R~X!y$b*hEbYl]g9nAp{&REm.:YlAJM3zUnHt1CR5Vg-wb?nAMFGFn%$R-C]zFtvy@%hpUVJVyXp3wYqeaEVTjV",
+"2nDH5wApGY]pGMyzT(nU;T)@Fu+@F&H:Ol+%{k)4,4n~q1aTlYyH@*F7Jv7g$uOemMC,(:zt~G/tEWX7{f-M!&7+VG!f(aZ*$nmqfG~,V2T-a+u{(4*Camjb",
+"?qtDb+7@wbmuA9(WkXh7aa;R&]qlXv]Vg@9AEOh&J2]b1Az~Y3T-+qp/2@(X%VWm-khMX1]-THv]TlgX@3abw(2]{gm4.*Rzq;E9Nv~W;Oa/bTDY~5EGF~aC",
+"9C+X?TjCZ/:,2Yv{Ctazz*VTjVM5zVvMUEfufZfZR5]ye9k9eDG(.WtpW/1W*@5EZa7yfYufHn~2:42jGR-tawOt*H,~vR{CH;enGF1yFM9TRga$TAjmf{~n",
+"URR%;39/4bWvhb/XR.:CG(.YfgN7{G9@X+)vh@+?E]52.4tTlG*Y@1~N$],X)M&?v3FR$RlmW{2t]+Mu~GM+z{-MD%n]ewX!qWX.y.M!t/]~kR21Veth{-yO",
+"2W?ztZh,pt.@2lMHMH*]RM/N,?3C:7b)-!,.fkElU@1e/O!lYA!E!X{y:v*.FG5npCfe1&3UefmA5]&{FuOb7{MTHE*b(5f*E%q)t/XW3G%fEMYOuZ9M%7DE",
+"{j~Okq?tN3Y@Y/3kOjZzh/b/T43OaTZJj$&&ph$n+fCC4nXg,T&%1u@]4*uRU!+Vvl2JvNk(~m+pg,qf$?A]TnwHzpEVpfjN*7aGE$U:C.%,z/JCw:w:.:z7",
+"(TRpfY:vRwyE!G2;WwNHt;(T);bXq:!@MMw!(uDR3)7D39n1@7&&mC5Mjfn3z@zhZ3]klNU;FT3aWTk!4~Dq2T;V!T/b~CXEFpj{?a{kTvMR{E5&ywq)l)u@",
+"ROFU7h@UV)$zyy%2UJ*jOawD(a](Wff!hTT3a&y%5MlqW%]Uk]k)1J$&?OqmlGX2Ctl,7j2Ml?EHUybXW~7ujjUY4A2yX14aq!;!A3N5GJUeOAWf14kW(fUb",
+"@ZUOqAn/$yyZ7]-V$ME;HZXqj7-$XkVyFu*(@jEmftEH5X]U&;9CNN{uDW%*hfn-(;R{&]U?R97u)t&]%3uY-Ahmv2+1&Z3H9pb~@WGZtU.:]5/%hwXZE;X4",
+"J{]v3k1?R{C9j3quYnRE!*,JeNjMOCC:]:@ft/ZOk7yN*7lGFz{y@hZRjW~;,Fbez;q{Gk;V$MXR-.aR~RtJEHbXv?DXFDO;Nk.5A?2+U&2*h*{GfyuMM!3M",
+"p/eHbpnZ!D]4~TtJ?v(~/t~7(?&z;!,U1%e)2?@pY7AkkN;nTT1U-m5*t%Y?n$1aFeCX1wJ))$wUT)4Ch7&VtH:%R9Mm5Uf/.43h.wV1uG-44g9Vjz$bF3D3",
+"OWXg+:-!()Ck;9uYG*lu){JYFTJ,Z~&wOMt.G.24]2{~bN%(zXyH+HURUjN(vgk!uzyOypJ{~HX*X&]qGX(GGR2efN&F!XgJTR/n(D!3W;4U%)FnC9URvJD]",
+"/@9-~wM2O;z4?5mFe-32TCuDkH.Zk{;+Z(/$@;M%~tJT7NORakD2k,!a&b~;O9F;b/MT4e1%Tt/&V,Mp!H9Yy$HX7hF)O:W!zjtltaM-uR7WZHev:)g]FClY",
+",{ANUu-CJ,py{Y9lAz!+hOgAX/{)Ak4)-mJCbb4%7?GthNZ2M%;uva]@G+9tGC{n,EW/N9)tkGgtV/Ybw-Wv1k:WO9$THE2O4%vUURXbF~uX!@1eM&)bY3V4",
+"F/tq;$FN*H74apjlkX(T142!O?/?1&anv/ak{3$1;Fk]2;?b+m@eEDtnbv!RY-UWhD$Elm]zN4-;;55YybVXM5.74m]Uv.v)haF+F+MqN;fJA5w3+3b?:Rnu",
+"ZwAW-(:Aht$~4VX-+!l];f1Zke{Au?&-e,WMnp+{l$4A9z@qAhzJqq{yR@Up]qC!YW;)b?4mfX]MZwEJ9m3O~{H4k*z1M*jF5uYmF2TG1*{(O)CtpWmM+nHR",
+"&~22XT*-na(*XzO%U;E?VyR3H;F&%a]?p2.p,?4+NFqn&Fy.7?q~mCN{ZhwH/2+2pMhRZOkMG/2,,U-+tOAWauM%@znT@%-%aq4G4T4Up%lmVpjD+vZ9t*X/",
+"Mn-.ZNvv-lAqEh1?ggnq9(4@g/zC*15M2?C4Jwl2*-v?2DUn47y,H3@CkR-C7&&5b,~Vekb$zM/5OTZjah:OW4w5A@bkwvkeZ*bOhF{hV-vUhv3Y&*N?jnV!",
+"{Zhm,u+u?D-ZE.?HCXNpwY!3;4:MT~&Mpq41%!lYT{bq&;V!h~NnZCu$FM2kk.pbY4ev~1)uhUnW,OC%3XWX9$XYp-$&O.v&@Zllk?5W+7:A:zu&7,p)~WFU",
+"%aJN)zV4{Dq&~4W2ue5pZpH9tt7ulGzDk:y%CGNCepn7fuyaFZ5(VtXR~gzXFgMl(n5:!E!!Abpg:e3&1qF+]H.%5/9A&fu4;bJhT3th$,p(1eGM{hUX?Gyj",
+"kv(nlwwU-7auOgXpOAM)TW*9uV1?$.wmX{XUbww-p@Ay!e]!E,g51Fzw-7w]H*ye]%&p2nZGGjO;@vqv-?Ym15aJ4CDHC~+Ab{kOZ$a*?JqOAE(RuMAvJYyJ",
+"$11+nW({E+Zm9bzC+b;U%mGgVmm%?TJ(7mbU]uTa:wpN.byXfV2:1Jg+Ej-E+yq7u23tUk5+AH27((~wA&W1a~e:?3AA?$]%U1(GqEXDuOFkvNyfYzN1ya+V",
+"G:VXtv1qyXz]3w7mk,yGlpttp%+y&CFzV9Ra1a-G?ZWOhOVOpja~E!&blgH*eg+hUUH?%;eqE;tMf~Y@~(*{E+$l7~g-;?bA9j@3vfat-f/a4O*Y?J9!$W9u",
+"5Ym-m@whG5qejkp]$Uwey~&@X?e4uEg-pf)@HjF:pe{Gyb12t9CM,Nq&O&%)@qXD?ylH9.N)5/kCbAVZbkz@,k1p4RZ!~%RT-ejp5GE/@Jb/%Uhf*pFC2!TC",
+"@39HFt*$zq{5E)Rpume.~%-p;z~zM,]b$A)H.%%!z,@k*-@pHj3:Dhh$bm%en)~/WN%ZE!Yp4Zv*1q5,mn+(l&y&$54:(u-3{:U{N)FMnv/.lv3RUyG~mhWe",
+"/Tw1pFuE7kJa;EqOJu;5:fv!?:wjg$NFmHyaWeR;zNY/mY]uRn/E5fv:JHOYOJY.fkujh]YV(!lu)WyD.M9~vthyCqw(ta{&bN;X*43+&{+b,kXu:Z79Y4t]",
+"&Jh*MG51@Z3k]Hl/5mmnwTb!/*,2ka-CaG]wFVR?fp%-AXX.3{f@qZ$b4mReA;!),z+9Ullby.R39;w75Mk.lpT:l/WvT$O)Z]GTz,C){u]J2b!V4w77V:4e",
+"H2bjtw1;*G*+H?@Y2yMWT+5F{aORu:TE:TXtf%ngf&/@%]kHmNz)9Epa!fXe:W..mV%YGyq9yfaJ/A{u@&$wOwh!yCu:aezwOf$3-Xe~HkON&a+kp*t~W$(1",
+"C,YV3hu4,nu~eUMDqC5J{EpjbY!.G5+3,hWDqu/%fF{A+R?OehH1Hb2t!JvUy2D1hDn?qeO@T);YM:GUnR5mkf5R2FX&+z5GRZt]ybz@ZX(!5AN*FhXTl{~$",
+"p{j2!F4hnu{?VO&?-~Hh?t)a,lZCn]GDq]GZ.?71~XAU)ufzH2WD:2TF,{CFUeA4YFYtYzuvj$h?4leZz(F,,kR.p@tgWhyJ%hZ((X/Wjp3NqwEk1U7,n9lG",
+"X3/9.-:3+{Wj$fqJeUjF7mh{XqpX(5,kUzh/vM(NM5nCn%,pg&7t*njVY!vz9?&aGZ@7hl9b7/G*CAbv4lnj?wCDJ/un{wY-%/7wGXlv?Rv@({tV{~4?f{~O",
+"e,qDZba2vE3D3,WO&X7/;UvD@9~,4l?bn,9l&UlzlbkUzjzT5O/1ajm%ja3(m+b2VM2pu)2znECh{g:H)j?AOa42OuTjFzy!/(47;qq{eXl.!hZ2/)4N4O$C",
+"EO?tO71DUem.Wy@z.pt/!/uW1)2%g]GMGFC1j*()2jZ!X*OM,~jnkEkwbVClb*7Mzg&EqD;JF;T,?f&FWYZ!/jztDab;4OT:v3T@b7?+Z%H&vRDz(EZ)DTzy",
+"Al!2E{fAXX/Eh+~uzzET27EV)t!kE{&V:qE(/gMf?75yAl)/AMumz]p&aGu3~]2gegZ2mM1-hk?4l/-W!Fv%JE{zZNzJHMMC1kkG+HF2{AvH$+Zw~Jgpf+;2",
+"nT]f54G&NmuW%y~-FGUt(E!*T]y$mYO{2DH&hY:f%X.~/NE*tWG7ZR)-p9*E%m.zW5XCXHHm{){T+pEA;OuX]mH.tma&FH(A%&mXa5tNpgy*J~gb]X,DwXEh",
+"&Fa/q2&NJaONuN;M9@{(NJ(TJA?@j2bwfVulHRVAaA*%zY:(]C$be-H-zA:e&@U~]uzN,jvqWO.O*vYh$R?5u3O4vNJa]zq1H]m+Xu$ln,gw1H:TY,@!.fjg",
+"v-Z.lwtwT+,W*{qbR29fF&WAvH@ulDym*,qE+h)j*.qkJgY/5(fD*vEqCU)]Xq,;/OeDfuj.&kbup{z]Dzqa$qWMR,!2a;?VVYAaby3l3Ug9,g/h]X(a1y-Z",
+"4)fJv:?%Z1+~DEg{VM;/]NA(!X3UvO7C,z$l:q4w9(OfM{1Wb?%~Ty,RT$Ut$l9?eF.ZnRhmNZ%?F?]G{Mn,jjVO?OyZl&n%:M$mFz%+54)fVRu7ZZX?1ZGu",
+"nz~e4qpuX{NO7{UH&YW]Y9NU2nwzm+TfV%&Ot&)AVjptF@*m9Av):h]w*kGH*V3VAmm2z*-5!jm{YqzuZ(UY$zZbfJCWV@zND9$mvV2p7)12N15M$9GC:&5F",
+"HN-2R2h.e+24H9h$NgNWv%3m)J-G%3N1MZ~YmO3M+q?VnDhMgp2kg42U/7pw{%R9Zy&;@+,*%F)C?HkmW)T]N&wl37;3fMM]J*JZ;wJ?!@{EkH5*34MCl-e!",
+"+)v:D1pt/;J*q!&bgv45k2]jU.%j{Rvzu2/CW{;-3)EOJ%7a~&;{XD~:%7bWaV$g,@Nt~q&a7).avGa4F)hNg1zkyl5!).FtO]$.(gMhzb..ptU1!k?,efW:",
+"eG*WvFy?]h!]l/U?Nq)-1qf~mZD--W.%ffhn+/!;V-lRTvYejwZAUX,GbDg5~X)4A/HgMue*4CJ:AJR,m+k2A&n~:kNjh*%14lOjqMmX*Ru9*CVC%Vk+pCay",
+"w&a2fy@~/aYf.u?{me/)7zhf9XJF5WM)VU@gTZv+3(]aHGuMFFJGAYA]:veANq1N1wjUbwp7+7$UT{k*~CCAMXZW!pFqf!b1wj$h!fkGJ]@!Ajl?lvW7Amj{",
+"EqJA~NJg]9z$37wwtXu(TfYbe{OFG9O(1ewA9EZF(UXA5a(4{C)DzMJOHw&]vl5WV/7XYA~V?w4t4pnY;HRef52W,.Xm&/;DWHf%y@RGF:-YVYvXwG().@;4",
+"a&Up/F?Z+uF&7ZJMCX&G{Z.jRu.,kD4RgCFgUVlHC-+-O/qk9,J2X-Re)32JWhUbJRAOWaJp9;u:7.XV,514)NyFJwmem{q7;ZW-;MDN:tW+vUV).{t-fvp3",
+"z5H7WVe4RGguVltl%auZ)zVw@tV%mT/e9-v;egCepHRhu~qqX(,zj:mZ+Z~Xgw%!@X4MWpM;!N?YkgH/!%$jg(-{ZgtpCkG-bgHblN$MHfHq+*qfC!Yn1%j.",
+"51j2:wTnqekp(5bD-$!@.D,!GJ3(~+;3pGb)@2htC-y(UNfAu7Ol;mpY&eYMf$,q/,EA+$@keJ,t-.?wnJEJUDFE,;bF+],1CpNbG?U@*-,T;!&N7u@73RYz",
+"b7U4mN*?-kgDhv*~q!9R{j+Abq$RN)NkDNTfC.qTJwv7u2:Uv.Wz)/5**bt3~7T:1;nWz{eJOHa,fE:V+$vH$?XFw93(Gy5h,%fEXzVE(~];Ytl9gR%n]Wnl",
+"z4lnFO:wGCh9,anYF-YwD@Y)$3.5,TYz?v7]p/qA]h2~?+5~4)$]E3;hON;A:?&)atkWH)3yn/%2Tj/~,VnkMv:aey42{eMp2j;/+p5:u9&~fe?5!]]31EV;",
+"DaJF37a-3M7W1)gkyWM-39XZAyD91;fn3v4ThUmRmnuW49!E;n1z7:n&(1ql;TFJj@HNR{CDf;4*{!q,nZ/GAlk2fuf]*wq+g*%VMO/nANq9kuO&]O)a1vty",
+"y2H++OEn$DbH@eOkvyGY7A.m+HewwF)3Y;kykUqm&)fN{+kzMZy%,5mRNY2w{gfF@{U)mNtp*HFR%Z+M:JyW?MtzC-Gbgtut-@R/aJmjA{3gH{?g(?3(&*&H",
+"GA@O1bVMJAM)C!:k{G]CXUbNzGn9fG,+mJ5DRy+GOXjZjW/WJ1fJ-N/C:?VvkAC*fq(+Cm.47YWqw1-wAtU(-9t3AEGC%fXeEunEeD~YGgl+UYqamO++/f]Z",
+")/~+)y2UqAzj??Z&aF?3]qlFR*JnX.1&hEFe,3bC]~TT{fn(&mCv){TNkT(h++4C+C3.NXZJ$tJ,k,7O?gm3lpGA2pNTuOpUYg~2{zN4vh3;vC-k)W+7-vJY",
+"E%e7:+fN4b5W%-Me7HVH?VDU,Tj(lea7+Jl7T/Vk4N${wYZX%T1R!4hWwAjY7M?g$u7khy2TYGRqejN{nbUk3eN~7eu*.;/DVE(u.%&pb@-v@2?/bkpq2!H+",
+"ZX]m/+h:{n!,:.7zTn.A7;jO~,Z9Hy5a;A@;7mTnG!9(NT:Zef{+ev2M!.p/XqHF@b]%HEv]Gy)fggm)OHgAJ?,?-(&W*Y;@-g+JaX!g;%;nVhjDG!Xb3HvX",
+"FyqkRuEaW?AwkND(+lAO&]C*OvZ-O.D]~CF2]w!RlwuheJFg(N$-pVkNDw!12glMRe&{Z*hvDl%5@f!&2+~y]H)~,*aO]m(UmHwFD!@;*(AeN3,;t9?Vyj74",
+",pA3wyyZOGp)~*4HmZ5(a-N3(kwJ75H9*)ZNkq)N/$Gk2!@X/!p!{{T4C*nZfEZm4DuDw4n!kRRF:U/(]q3!45DneO2OffDT*9{Fu9&eY:a~V&-t.+Uf3uG(",
+"-4G+7kFl5&Rj(@{gFwwMJ2y??G{.HuZ&+G.HV&$5Tv],O!pjXm@~~N]?Np(1vOq.G(jZ{{@!tV;RM2w9ZO4fUgk)wEyACD?]a{CZ$DVY,R?!]1fm4ZN+p~jk",
+"gpyAhUpm4{4ZCu~)]AM)Re$]X9tuZnp*$7UNEbh]XZ?*AyXaDf]ypgFE+aYUJZ4tq@2?uptnT1u~&$45y7ttNynGMmR7ZnOXjwA]%Y(Y%H.lqJq)~57DpD3+",
+"54F/Ce*UmTVHaYC4WOzN9Vt@b5&{Vy&jZ%CvftAM5HJ4)1W/l(zb+W?gfC@J2lubXeTDFJ$e;]1g*/+l%N+),m2!hZ-/M3mfMJ!aE,~J+f9V,AH;WM9J{t.G",
+"{g@l%t(Fp.Hb2D+jDq2YReV~Z].l)Y/~U.vO5]v$%@v*g9RwzlFGV+1Cygp3*fO%92MWY/;yqNt.3DGAM%J@JX(e{-e&@;]WfGeXGazR]%ZJegUXq,$+Xjyv",
+"]$?+]XHk;@mVa1,.w?Wb49qnC!]/Tg:y~v,W3apVOYtA$l//(@@l{+&aHve+p?~+9a/&UF@-aY]$~~V-]aeGCh7%pl5k?J9ym4]4(f4;]l(?X5M]NfXWN:ut",
+"G+]MTFGCf{C7$Vu+qlbEz:/a$,:u1-WXl-Z$O~V?F{$Om9]!m3g!@$3lMyG%M!ypaAwUAg+!Mm2M.bM]n3lM!)C/jYDpy5:XYwJA*t{Xa(UWNj(2Ef5~:?wZ",
+"V@,97DC/V(R&t)G&,p4Fp2/f/!fb?y:wt*v7]-9nYqty:?tmTbAp!pa*Jp;hmRw.+4X4gZ7lgYD?G,)Jhq?a(@uUtt(2F~nYewjAbwGFXk5@?;DNg+5Rf!)7",
+"9~?w5Oy,]-R2($)./jEn(O9.&R7NWZzk-ZpE-]Z9GYMl;jw{.E:g&$,zya39Gv~vOOWy7T5ACya.G?JpW@(Y)fNuTb!h+A!pE,H{yH{G)nNlR.;@$YN3]puz",
+".]:U!uMFV)a$ae/(m@lt]gO3n$*?7/+VbyRvh1V*3nVwV:tpUFOGza(*m%&,q@vphGv2@M~Hf$-3EX2J!*yCfDJO2u):vlb,nk+JYT+OEG$b5;jn&)zA%C7f",
+"C/g+n/mJkXpRA:N@%T?!.m4%m*GY2CYXl3HVWGO3-$Yqh{*h:E.y?yRpb9v4JO~5*Vzw&RZ{F)TC.~$*Xfe/;OTj925e1/4C*k-mJt*%jMm4,:R{H5bJ,?-&",
+"NO!Nu~Jtq9l.9y+yz.)wDXtg:VX%&$*N(-{Z2e$EJEF;JMV2Ug!JRyzt@$h;$a%fg9/N]1(.z5b7*gTE.,Vb@pbnbXA1Wn?hg5;afn5wX3,.@~f,h]TTYM&W",
+"M-@GRCG;N{%,an12ky(R-)2H$ORA/41N-UR1!R{%q7uH+tm)E?)Mj2OUVq(;k421W~,UFZ?O/VhY9Xe,5CO;p&:E.qyy@5yGmGD%VYzpF*gf:Xf@XNHO~RFZ",
+"~vF1FbeRzqN5G.UYb:Xh+%5~*f7FNGTOqEOfEv~yE7vMO*zu-;t,OR.wkJlzt:j~pR(qJ7VhyTt&-/(OT&1OO?C4&C$FnFDlTD)-V:~bOe(+?@91;zDm{U?2",
+"Y*w%]3ynz*@W:.-7:VZ(gta4~qV75pyEhWj]9a%O~7uU5J(mtCYV,]M]R?Cl]&ZT${&*/ZNe7?t%n@E-p!GT9G&Z@vl-D!bT$5-;pF()DYUftXtD&qD5wOt%",
+"jYyR~%G.1-e{,g*+%@@%WXl1bVOq(+;9wOub~9:CygU!b(JNT{Aumv/uwW]M-bDlORyvMFfH7Nl.hGtv({YblDn(W:UZ1OR5hU.epHJO5*u4&:OE-NJhbl%y",
+"2]1?RyM))5wOv7&zF%,&Y;hk;*:,b.TG*+Vb:NpyuZ+e@9RT!JGJOOz(Y?FUfqE,bC,F*tlf4@z;AznJ,vXN57/(y@~~+Nkg.9tX{HZg9]$kuw4u.9@MNZ?a",
+"Guj2lmFkUkVh94,p(EDf17M;j,ml{(kl;NWU~ukaZjyq-%C!%/bOGmYD3E;G%kTNyv1!XW5;MVVw-!w7yAj,/t$4w-,uzl~DJbY$ahkwmG&1wqC1vzDMVDuG",
+"(DbDbnpm1WDpl.wa%{N~M%j)V2AHfF*E$b?7aM;7R~gg-]t3Xp-W@g?YyXJHu~lz+,.Yf~MW2JkZ79wFzJO:bOfumk9ga.YbFWtg@jJpMwGJafTV9F/tl1e%",
+"$59WeNAqAUb?;5Fn2X~.~TJ1!meOJA3N2,&p%]:Ng)Tl)M@RXlh~@Zzft%/YV)Hj1;Z{4zpn]aF]uN(gn2bWuqn17Ele9g]]Nq1Gt*4nEmytX9fOp,Nnhh+.",
+"(F:tC]JVf4EYF7]:{{aO:VqVA{:E:4@V]?kek!Vkyfje:9?NkZEfThevVAM+(h:X4qMC+yfZ)WpM1%HU1k*%b(aybbDl:Y{N~+77tA]]vTU7aUn3F{v,H.ZY",
+"4FaOkgqGJH@ZN3+OX{FFhOeyFAm-X]9J~/j@4m@m%kRnf:.pp$z&M.9bM(FfvZpkmaW?n$/A4aJ?-tp$?WAH;ba]C7:HUehUk/Av2:FyYT4Fw,g.GT!9RlJT",
+"{9lO/Yg2f@qZT1vC/jq]M2:5*mJRNlq1;bGm4gh.Jf2nh-aRf4Z3l%VJa%T&%(3nwFDZH~,G5gze(~fpepgD-,R7a)~3t~.-~.a2t.JCp.AO:aGgu@~WZh5n",
+"/(D:w!4MYCTZ])g;3zU;guzl)zO$+D/.@Ue@1;fn-l:MCfUp%EDHX9DVaO{2Yjk{n75p?z&N+tTfZqq:%*vl{?t1An]jR2fbOYwW~);ek9ae;J~legtjZmq+",
+"EnzWYgqRF+%m{DZ-!VWkO.7U)XaRnTely:*+luV/%%wM+-Etv+;3e]v%jVE-fCthZG{pq!WbWR2k%t3F]OJXhZ(*3yfl$-Umhwewgu,gyWGqvTG3AG3%4b1,",
+";1p%J1UVDVXvNwNlhfY9WH--OM3mtEuA--~3.g$+-(2%$4w~Fh]A7lE!U,@*fe2MOpqtm7G2X(atfu~OEMuvbkOa9g!)jy3l9]uVu(G{au/?)JTR]zeC1@a]",
+"a9l{T9?b5a)%{;-5hE5v7Uj*RjFp%Ww~vup*aW.lG+/*9NAYlu]jCO!J2(z$nV?$AMX@T:+kVjR{::9]v:%U-;{u5)ONq(@Re)btyH&Hm/%V$C*%;!&n~,]]",
+"1:?7@qmg:F!eUgu{:uet@{{AvEmu,aN&Czv*ZvH79b~jqYCmbXRwe{MWpZkqCeu2.geXyG5kbH5N,{m@C7(]NC!mX**y.z9kbHRbGX$.(T].Yw1+!n]Zv,N*",
+"(174*1T:45{7-WVR@g~(@CRX$RbC+@?1v1g344J.bM{Eh~-ggnl*N@$M)@XzAy-q-ke5?gf~)j,q9E:hgg3ya533tqgh~Y@(()XvG(f-VTp?Dyvg$RGA9YE3",
+",z:V/mO5~%g9;fyqM.(MkbR~TY;bMO4!qt95N71;?{7$)OZX%Ug]h%3(aO?C3;M.71+Y7yTN*-$9Dw]hXCO5*:@lF++.G)fwY:nJXHT]DnJX/?h($A(,ZNXJ",
+"av-Eb{4f;?W1qUvvl47%v5CvyNRO.lH4$2;3JREZyOVveGmYY1Y:JH1/Mn/5@]/H4/*(7pyOeUfTCj9bmUWm])H$%-{/4!FAG~RU+)*+NvED1l@An,{]h$1g",
+"44/a2.+ygkq%hjzvhvt$A2~R?j%blXmFnhE?*k]H!m7MmRHF?OWvU:qgXp/l?;WZ:hAGD?*9bTyYH.lGM5GC@%:E+wq&fZTgOM]&NayO{U1MnRRM?m9(3g@J",
+"hykZpVwmtCF-kqHfTVn1ut)Z:Yy{4vEMy!h3;k:Y5*aa+jJln2qU?qU1fzl&JX,@pv;~mG~19%Ve5-hFyV(gH]+O/eVJHD4~h(ygbJ!f-VeVb%F7kE93WGD5",
+"Wp~({zC@]$*)p-z9zyghRVvX&{e2O(bGmvJvY&7&T*VUv%]);~Z4Ht/pUH+,:DWvAf&1Ef?gzD,VEV@a+zDCWX(ChN&Aq*nTk{3h:e:mWZpN%T-{unEZ{2wz",
+"Wp;U5JREe++euWjDmWnq!&u4Fv&,D@ma~H2l&u*UOlG;Yu1+b3+Z!{MUl)+D/hmN;&tUpDeu@?V:)lkUHTp$$mhZ?Ya&UvbT~umJHOMbEnzZ?nHDD~JaNHM7",
+"ukzWVgJ!Jv9/?Yj3b-)FDD$Fv]qHk)2ml*TpJ,wNenDM+p.?&n5yT1G4,ZE-;X?uCR/C~H&Au+9lVn2u@+/JJ1X]+u)eTTR;:gHAD&5/N9;37jpGy(a)3.pC",
+",Gb9lNpFlm(H3m1&@C)n*~@D5fWkVwH,JCJ91tzaN.NCEDt*2tDeC!,2@pq15DYw2V-?k{jhDYDljRg+2A+U*!Z9R4T2X9-jmHTv:H3GT&/(nh@1aJ]kmjVa",
+"JaJeVYR5NE4e5.bYMM:y.p1/3W3fDjb@.ZvvpZw7!/k~wGX*!;~/hw+%mJ@?l%!1DX.7:GG.?l(TZn{(bC7H+kw;/UAH(AW3klD*!p-1W7XO)2M7*lvpG5M$",
+"&%p4C~zNW:gagXwf]Yp:F72Xv2T&~F14qfqzvFU;Eh:mnqXz,2.]O*w{]lEz+k@/2,V15FN-q/w@94~C:]bH*-t;&DeH/WFw,YgRCpCgV]W3CU~4+D!RJE,w",
+";uumUhE?]a+4Cyl.NX/Y+AXDE:ken)Mgz%/9%(T1,ZZ3&2u!~,EGh7l4jYNVfWtRW)]!A/:q)9YY3bZ)nOX9tE3YW~JwG*URUGZ97tb37u!l5A)J~OUG(+/)",
+"~Fb+tfmp;UU*Get&;nU&aWA*AA{Du4W%Uz:.{$Ujg-~y+wRT$kjh5MVjvjJW]kHU.hCq7vn;lOktaDD1fWff4mkH/4$O;GU(RMDEE-CFvE/+A7Z{{ak1b/?v",
+"Zb59m.@NEaClGzNb,;+Au&{?We19gUX:$UMu5p24{WlnjFjH4?w?~!]XFm9k25$/Um,XlG]Dua3.~u71zZuJ)9Eu]5;UDyNt5GT?t7$:uD~lFHXGt~GXJ$&W",
+"*jwy5]HZg*w(GVVpJ]O*kGz?!X@uC,,3FCMt)RajMa*mqO2tHX]mZg{5Tn{%U{A-Z*zMAO%,F)zXHnF1;9RX{(gU./nA*Z7vD;h7&V1GE2lbU@5R$11YJ/A)",
+"AbnE]h2@EaU{nWkaj-jt~$FZ**,ZU44V*W4?wH{pwbaJ*!tfCX)Mk$,Y;yjfTXO$uDkNf)/RNwG.m~3H,N{/u-ny%?YzzD:~&%tT,H);n!@MYEEAlF.DMnN]",
+"g*H{y~aW?%UC{OJ;bqeyq@eg9aVvfnE.5RMT*EEV5EgO~Ma$etpnNJlGVnO~.,!f~E~jO7Z:ZDab4C%~7!mN7lgw$b;F,t&.3J{t$9%;l)&$)GJ/&g~amNyh",
+";;vNCYRhG*D7]zDN+u:X/,O*k$ZT@FFljZy%fq7e{-.(fh-:+9pbH$bAWCb%5&V*jFT%4lk-?GGTX+5y@MjV9!{{%X749)%(7R5{3j!JFVmb+U@JO9kJOn!a",
+"%@GZDmzeN(]E-HzmREAYUwY7?MJVv7eD*C~qegZVDgUGf7Jwqt&ZFA{-)tE{neep;@A%b),%-n1J]y-%!]A:h~W?z~b@q&T~v!D&2e;t57t14HY;wmYRf?]]",
+"kEUHtkX4z.%EjZn1)]gbMaeTGXy3WWEXf$t)(Zjy;u);XFjU9-MM5eR?7-Og;:4bZ*b~@h$Cg$%XRgqphEAf(%wO;4bHUX@.t)O7TkFEqkewhCFMf(eDCVgZ",
+"AFMR&vH-t1GR/%y;G2RyFR-m1M]]?gG!H@*CkqGtpCpU;4emj1:n$~)m!$)]&7mE(gVONtghZ,JMHjvjN{fzuW]4k,XjATJEXh.n{]t&lVzh%w)+;{%a)C*O",
+"~wl+.F*E)9ze?Ywag2Z.{~%pa:*HWCeze@b;TAqw.Ma5J!FfX@97a3TtTf,]ZvZJ9X]$C?3/m-:GVVE]@{))!T3NV;!!E%Nb!f;AECaMm4$q%.{!hy9jGj:H",
+"~mVqZ&kfJ;3w-y2gv{3E%!,mTT:uDE$5+g.DfwN1z)wVjNMFqE2-:j*{lTE?Yt$*9H-FWVvw~~uybJ2?RyfU3FmRjY$YNb{)W]AyOXA!)~Ogp254Nu)7v???",
+"H1NqOYp?gT(WzhDyY@bp~{?gE99O,N;yZH)AE,R:v+7+e,y&p~7FW2!yM(a5,1{HOCjk5&nzg&luk!feNaEA@f(/-:!u--9f:192t4em;17-UaF1?l%A)tlV",
+"Mg3EJT(b9%N5%n:laDylE3H]ukG~1O35%)Vjw1:!U-RtCzjRjZekye1Jjz,T4JU{ayGGC-j(t2bm$e*gJAOa&*k.]YuOljG]XRXh$,h{n-y+7g97e&]R@W)9",
+"E?-MN;)mfM&Z7H(,$:$z]Y!9Ov?Vl?Y7%f{Fv$~GO~tbDyEZ*&;VJ)29+Ym/XwZ?3Vv:V3p;zbD-f-?&Wkl$+eEav{:E.,b?kVAht/f;9/YwzyT~HypMAHnD",
+"CypwyGZMgn&Tweygq4Ug+E*@Du,%NU@VWwu?Zl7bFf.*UaffXa.jFE5VpzM(tv@lAlGl(W?M,hW]F;D)ff/4y7)j]T3a?EOk3&3W*@!4H/4XUkzhful3gb)7",
+"Fv5]55T$h@wG4Za$Xv1gO*g{,(3+G3;5(*;?($a@Dnu&fn5jmR*RvlVMjUu2{v!p@E2l:$UaglmWp-Of2EN4u(TGVlvl+qm.2+-;Wz]f.3]+nmf4%gXlAk9e",
+"m7,{::G(m2]eYj&h+4epXp?9~HwMe5Et7vH-W:&9XlTJ%~z@?yhV~y)yf?NzWVa9HHk/3vl!79b]R5q3VWClC+Eakt3~XVXn++tD?ZpqaGDAlAme&On5M3)-",
+"Yvz2tJ3/a2,3~m~39tX3zm?O,eY-~!Rzag{Z!wnzZVqf-,FgVfav]J1pbhRhnUGA4/wlMf{gu.zJTmV/*9eYTJbUW.eFFq9~TWuv+V+-]ez~F&7tMMp2&TC.",
+"l%.g~2C{jz1)J%-7YYJ7AOMpvyMnUOlWT,.WNGX74*.E;]7(q~kpH%*4pwOXF(Wy{2ltGpTCZj2;g,O@el+~VYM/@UFtJykJp-$.pj.FWX,JYO:gXvG?e,mv",
+"vpqJW,Z.]DVb%?+l@hu)m:w95/wkAz4JtTZ1tzly{u(p:@$y7U%EeDw?Vgawh]v;t@Ap$A,e2mt9gq$yYNmqn7G9a$e:,D4&Wf{npw9l.-Twfp7?D*A4ajeN",
+"%/l,nONOM])Rhj!Tv(TNn?lew&T(4UzY;E&~wT2&k3@hTWHF-7UyVA2~-(MF9bhZ*j21XZ9gf{X9h/4?!b31wJu$Wv4&&W)FM3y$1-*-4a{y)NlewEUpXZ9*",
+"J$?REEn-C+2b+XV$b]Wy9bww/%1OH1E5pZvMMq@*(!1uNm1%~F/JgeF-~WWVeaVJvJ5H@puhM1a1Dv%~7)WM5lMtWME{,Cy9,UWfHANTy@~.X-h%vb~gmmv+",
+"1b7kGzWly/Ovj~Wb)2?~YH1&;uv!@M$:MUAYk3&%@)CT4O2uat54q@y&;;j$w!u/9(YDk7+Y]3@G1qg*$Ge&k;R2HCa%a%+!1;$Yf?n{]2Z1wMA-&HY/{euy",
+";@lEEAle?3XVM2E;TG4+~H+$kGA7wA!mp/fF+(t51:JhbM{Fy%;v;5Wwthkz3@:C+RFU:]?)WftpTupwDUq$$hR4Ujy-@]v{9y;jWJat?+4XeE33pf?%Nj/D",
+"(;2!WD75kVUlz&jEjt(HND)$b:HmHyamJ:7;hf:!Zp(&w:..j1YuGewWNp+w!)H*:H$kRF/?b+l$ewew@*~.~?T&F5Dt$*T.%2q~H?~luzlvyff*Z(p?2ZmZ",
+"@t;e43:1-VA33G7,,p/Z;:4U@5pDg1(t9mVaF1j]&39CgU(3-eNwE9-~ubeN?@wXfXp]1;~$Ggzmgl:J{fm(alEyN)5C~El:je*7a,:~y;XjA{pwwemJtu?N",
+"]b;~JVmZz9ha:Z!Zjz+k-;f$qaUA!(e3C{!2jNC3wTHRyH@?On]z.J&wW%uY{@Ab%7J;gy,tGA$3zW?jbbevjeA&?-5z+(zR17;CfW4eN%Cz5mM~9ff&pR:7",
+"Db3a%On)1mN1Mf2tw7D,p(YU3JJ&~:;!R(R.gf{{jqVAkT+pv@)E&7OzZRM:Hq*?bbyMj-3!)DMp$uR&2HnJlaC,N9fnN.?z,-$za+;+A;gV]f/4AZ,$ONh&",
+"k]w~tklD${HUR9qbqHGJ5WzWR!25VbU.gjM3:y@zfZ;OuAzb:FJzz,/14hG!q12pgH(Hnq%my~XZh-%U5E*RkO*l/aEY9YUWepRn)~@-F4;MA5J*O@,ntk1E",
+"]:/?j*A/F51Jv)Y]JM(wwt!gYy-yFX+TwC.tz3HOJ:A@EA)NXHgMp!OXnYm-{.TFR~eUkjpV3wEjNM$%:w1:uzW9gfF9M/O+D5$(nhXG52k;AG&3)(nW3~hC",
+"AqR34?qYk9tbUW+3CbFR/OEuYb75V,Jb3nkk~hNnvw$MZF-Wfle{XE,?3R$W3MGMb4jY2C-b+;!3Gl+,tHelRpX{Vzy%91Y:/A(X;Y,3(vZ9:glAMvhh{T~E",
+"k.g15~VzXm&f&qN/wU%veVXuEt1X-v~M;:h$m/{YTg~bnAv5n{TG;DFCG32?wh5FFCn]+pX.*-)zb!9]n.fH@u-FV$M9w;m@H4Meqq.;y{*]FVOumyj&Vmf]",
+"7!unn;wyj!lnyb@ely(lhk(a&ZA.FfzMWY5@-5HJ*H%lE*5XgZOMR&:MV!n3Whu9b{!VtY@kuqzHU-RjMe3~?4NfF2D~m;?;F//JXUA;W.,e*5a].17@D{@R",
+"5:2/w!E,OOJTb%*)5:4@p!hkhg@+.NU2q*)pAtUT1gyJ3C-$(eW,h+9Ym:ghjg~5)haH1Jn-4)&wW5p{f4!lNY%?N){eu;&&/4Wh{R%RO,$$1*2l9+Zu/+lz",
+"]Fqv5w+))5OuA$jkAOmWhN{aJ.2z4Om$O2Wa&7HER]]%H2puH,qh9EO1WAEH249mv+!tv5?24g*{tO1WH4M~4w{O@yn*12+btD3O2(M+YJb$4zEhZ?v/;n]m",
+"W-MunY-/,ntRH4MYq;URw4.wUfJnm,bNa&-l]k*N-AOmk-ezmM{u4&k)?YF$3FyNR{Z,3TD+/-1eTjNXg+y?OU{4!VaYFnaE$T7l,DN?~f,y(@?uvq2TmUX~",
+".f5GM4(v/Ca3$/Yz,J+RwTuv%DeGH9wZA-~{G1yA*a3Z?luVmu*?:kG5tGaE{79YbDbFhG)X%/*~+!~z/NYTJF*hn+NkwO$*1FzuEeADYpCm5ek$/~5-nADM",
+"fNz,Fu/w39CfHNVU@]{T~HVlJjvjG,,/7347;gXf&lw&!egjy-4h)Ovn$5q&5*(py?-l54ZvMpCzW1a?.Ck:f1e.fnqu&&Wuv-*OwDujAeN%2la!(O*/wN-9",
+":nmy4u]MJgOAA*X:;5X7m;ak(HY]W@HAm)-TqO*)Uj3u:;M.Wm2n-+lGHTMHp1-N35J2q{D(paD9,]@({3uk27z5FR-z7qTCJ2Ofhw59NHzen7!GwutNY-Cz",
+"fw3*e2-:(fnW,$4;vbTk.~y2XDge*!q2wC%7!+H~&MO{vyUG1N.!f-uatf.RGn)fyW3F?pfCY23UGCfJ!C?y:XzXl4alvf422~Fj?y)]*zj:VE3atC,JM37$",
+"~:l@5HbgwH-?~A;%4bH]vu@jn%V2V/ZhRf5lj,HVC;-v9v+n%h~vyH75u9]3,HTW4O9fF{uD3VzUZ*,G/UXap;&npYDzRNw1N5EG&Re)Z9-q(GV2{2Jq@{Ja",
+"*C:eyYEjZ;?p/3Zae7h1/O5JgMjD,NGXqVm&O{v)%zf.2n+*7{3De~A2;g;7qtOGwCgGjX?4tXVtXv*OGp&Fl)XN5DpkZ3!7%/N~v~$g{H%y5an&-]z.f33D",
+"V9J3Ctv]MT-f%hOWqO~Wk$;v+Ek7AF@:AVGg$&bHYg*3jAThvzRHnzYE,w2O&b+:AqFJtpHJGv/?nbGU4Zg(F/FqneZ23yFVtl9*q*G?(WCf5O4EkUMNh&.j",
+"gtT4Z%+;gvlZFaDAbCOG-$zlVM?kkU*w~$WN-Am&{Z29&XwX:.abb$%,RA93Gw{&q%Y,A?UkA]e+Rt2GO~5Y){*,Z~,pM&(?N-{*Y~*q&a37{T1/e{4Dq,2k",
+",zy-.Fa2)U$Ep%laGt4;w.(w9&vk5a]?zb5b(:W+*tDgyZGDte-Ca~OGt5mDhV2GV@:4AVhZgFTMRt3My1~M9V]O-G&.Olm2R-m!;f-wgCk./{JlXO*,~J*)",
+"X+@H32h+1-!@9JVG$p{$HFq/;p-Uhztb*q$TXn9$VGYZ?F*u2b2,AO;9*AVz)5W:k%t!.qtf7]4!pDC:;@H)(DWXhq,kl4{ga,mO{p:.&1g1bw{bN3(7ev&z",
+"z-D]$MMnTp.Tt/RV977!w+H?{lyg2Z!*TO%1*vGE3MfeX~3knk5VN.fJ2Th.&1&:$*!,E*M!yOWWW@O-tmFJtzfMnJAMelXVb)CFjWpt94~9~Z@Hb5fU2NY;",
+"ZE7uh~vEY{HmXvJz)h!M!Zj{e;HytJA4*e)EhweRzOGn!tJyaX&n~vtV{u*+Y/?g9E+%j@A;!+wyM:lvu7+)kWVWbV!+,?W&X))h%zU*pk2~C({v;OaNtW;@",
+"ubk{)~?Tq~@XGA9ZTu1aq)(G2+uFXA~D{Z/n$AN,CWy9R;pWH$,+,DUp)M4&jb*f{O5k$4-;J4e&DNv$,9mM7OAUYtvt$m*hk)1m;GNJA2A4+HfC{*$?+Ezu",
+"h99ej~a@H/T;]/D5.a+7:bfv?gRha5C9%v!OURG-X*/z!;$ZtvHDeVmHzlnH!F.,Xv.pXl1epu%k&NA+,bT{mFT7y./!NfOl.&1).*j9fV;ez!YnVk22Hg;:",
+"JlYnjZHwb5X*.?bU*U)@gJ&:41WN!9?tD1A9U9?V@h]bN1jX-UG{EZ5A,mw?2w9~mt2aU-nRV1vR{D4wbDv/EHeqHb/*w.Gt4jk51{g!&)RfNYy.aOOA?ltp",
+"F{-/Wk??Cwy7!Yl)uhw*zMAM)kyZE7*Rw)Dn7!&+G4-YZ){1]bEa~D+WqeGwwz{2nh-WtVkmzEkf-yz1!2RAl?bJVX$n,+np5XE~Gb)E:/&bWVm/ZRmh%1wD",
+"@tvZ.nYp,Y(alpeFt,DY74hC.j+$W$A9,-;:~;~;vU]~v?!+Z&q1?vYeCl2%H1aal2f.1mEgYR7fXAbaE5u5$wk1GTYU7@2mbv*G9n-t+f3a+gzN]NTm5:;a",
+"OYuTNua@1,m1WF{e)zYU,C).,GFO-TR.3yMwDjqJ5yXhlt?XZwWqZ@*?{?TkMk@kY+kt~w9Rf1&(5V,$kOaFAC/]a-ZMVW7ZN~3{Fv,2OFDOjY*;z]nylV,g",
+"hG/Gf:-ule7G:FA?4%/Mg21*1k!X?&Czyv~OGaZf$4:k3{wn~t??XM4p:UaV$gz-Fqz5]jM5zRED{t5El~2m$Z)C?H+h)G+Ypph!/GzaZEY?;t5F3RMJNf3/",
+"t.:)Uyj)%7hj,N11)(,t*J/H!t7ACfXYE]:2k:7-5$C{TH!H&WhUJ-9J&w%-X*UyZzZq-*nb%]4W&fM,;H&XZ@7HY{-Unvk:kkGUETU2wf;jYme1Cf,qk)yH",
+"RtZuH%E*Vg?m71$,!H&f?2G]vq(OYZ,A?ChtuAZ.HNZN@FF)FWW57Y7@3Cfw?w*p~ja5A7b,Yj))ZNm]Tvby+%*EjNYbNXV?,qDDl+tW5+k,l:j~lb{V@5%4",
+"e/N/l)&1!VXk&%{(3tv5FJk;pyqJ9GU(A!O@T,pe%mEMDVgE?k:byVHHw1M.nVNzg5DTGg5Fb{V:E7FWJkVeq7aja(/NyGV+v?u+4{VEh2kv{Z45X-;G*J~5",
+"9.AmyMUh2)Cwp$k$+zE5e$H]q/NY-b4Nj7M$h-1UgA~1%~WCwOg$)v%9UqqFv2!&AhvCT9TT,q39Yp4h)$JXz&DNmZqe/1O(.nG?2Uj5+~Jk1JNw!GN2ZqvC",
+"{nXtUkYqgG1wCZtGX1h2zOae/Z&.A:3.-9Oh{.aVg+3)@?jWgM9zC5NOpV7FDbYwD@f+1jH@?4t+?((W5V-mH9/2OeNEH7V3awTWqC~yY;7k/&-Ck&?jV@$;",
+"htuX%9gT.:7C~]GY{J42j]V3laf-CF)X~:h)llU&{;VAy@:-vAMY+w,vRAX.9&qnw]M:XnRD9JpVp/AWZ]ZjO),1,3wnY-ma9tf~NRMNWtVyuVD;VYE$)WW%",
+"V;tRqYJb1Ua%w$2MU2b&:~*:bbN4p+wkGFY+7MZHav3T*?a1@@v/12p,Db@GZt%$R*--!HGuqW{Vj*tnY.YebX*C$/vXmh/?ZwCV.A?GV?AvR/z:?NU1@(CD",
+"!X!,?)XVy*mh~@y4/ha:/HZh,O@.RJnXX$FXV:;~-7qmDG9?a?+h:Vt@b&g{&*1&H9A9tz1@!t@gjnH7(1v%Wk&RWgl9%H~)$vqkbzg*jY)]zWuRAp*//WhA",
+"AD:uR)l4Y!O?{hAFg9T+5*OFml4z39H/,D/EvX4ZqVh:;nu2zR!k:*U;p:9~2t1131h*5*j&XT-.HA{OWn4%$;CkqgE!5!5?ENC&N:W,1fDY%~kb7!M*1$Gm",
+"C1b(enGb5D?/,@MA-!3D)ufp@b*vCzH~+1yHn&{A]@R*+EN?wR+b&OJ*1mWm!n;Ean&*bJ+wvlE+kY%&X+GV2.$DWR3km9Yq7X7E{Enpzg,]h4.]12zM:1a(",
+"!2kM~+NMDvlAV)72gC!aGYChU,;N2~VfZX9b-OTw(YVj5{fb+uyJ&y:nf*.YG9vOXHH!W,zbG1*j+$tw-](7E;Zyha?jk~GV!a%h*$JYwMO)u%+lCD-kCH1q",
+"Jbl{{,%mJj&{fFj;qA3]+Tz!qz@@gA57bVZ*JJ(wYv{b2y12ma(YZWYOO?TMaMNp2:ZXEaDgW-thFpjV/lhMz.!CpG4h]&:.WR@%1h$A.X)vv+tu:n*v7JuH",
+"Z:EjgVEfvkt+-tJHOHYteuFabG)*jZ,lw:A.nAl4fhDhk:R.]2,/@?;ezCnj{k2JJ]N&G~VRWu2EFA;3JEvv32Y)*1ZyT2v]59+X2WYYhhez$9X(]Xy$e+F)",
+"-t9gTa:{j)yyp/UFavqGEJ4+YTZ,-jk$$1UejfJGJm(]]!)vfCDbHa+ANf2&7$HHMH]%WpFJ{kVZOGJ?7GXMXY;/HuJqlW!R,J])2(W1+q(!z*/,bl3wF1Am",
+"GM%E4/4)qE?GEwz!&;gA.V5kYzMmURf,+XW%Gat9J/COz;EhUE:%CbMD%;U*Z3F/@A/3pgZ(vNkVkZEFMl2!-eGCVC!&YOl!n@JZ~~9(JDV)7y/m,?Rkwyp:",
+"%Y+X))4DYCCVEbHffv)a2]uhTuu4q{z)ONu$%Y,T!mT{fnq:JOETw!TpA1v.5&RfR9VY.pDyZDRA:UE1uWA4FODCbZ4Rjz+vUaq/@uaM5.Jw@~2Z$3?1h*A+",
+"MH:yz]*mqbvV2E*/9Y/~NZfOl:wFZu?jN-eV7p:Z]mglFhtE%J-b,V3VNU{5Z~t7!ykVfDDn&EAn(YMzu(j+?V5ZY5{-~aTg9t{M/X&,,3!C;qkvFp5Hg&E~",
+"aVe3U1CeDE19R))gF@J9haV(AhjDu%j!J*$ht!nCRqFuTX/G@1zm@G4l-/wmbT9g:k~a;mV{h?%h:np@qCO.%Y;7%TvOu,-pf,F471my~G@MqCvAWfa~v%.$",
+"zn@m-V{&N,nUkfG-.n?95GCyh3~tTAFuWYTyub3WFAFA@Zu-&h1O%]YeR*.&]Z]*+MDZ1-4w{@D:gO+19%U]bYuu!4Z3wNTVFUgl9MAW$WM,aa]z4p.*,%hl",
+"g?/:*7&@YA(Hp@G;!4z{(;Wy-E@Z7+M%C2T~/7yfbAVj+@4Z3WfXTgpWnehVVA4eCCe!9J2?5y5A(%a{A/pV{mgRE$]1F$G{9JfqE2+*3%VpX%Hh,pFAwn!~",
+"zG-~tE7hl?p(y1-G~]kzmC3yw.q2a:]@.D$]$9fl(wnAA@:~A&;XO@Nv/UfNTA797y!Dn~)utR9)CR)/NVW]C{]h4;h)yUTuY%5{jOzu(fwpl%J(mUN71lfW",
+"tEva59$(7X1Yt!;$a{~,Y@3%jC2!p&;k*A:bbtma+-+ND7uMza,Re+l)$9M]a~MuzVMO-ezpt!FC:/.3v*YmtYWMyjZN-7O-~kOUbR9]eE]@Auzta!qpGO*$",
+"%At./E!aJJf!fp?b$N(Z(Z.T$~%2(g:O2@;kw&)-z*z9429jfh(G4NyNnM&%C3tjyVwX(A&.2a)&4q)Owq$qODJU/~O.*3;]pa4z4FU*F+Gu*m.UaqOk+tUt",
+"73qqA2l{;$$yV?2NG@3Dq3p?jWHl!j34z)GE~gn.94$)qq4{pFA4?FCC&,jhpb,e7Rv]/fW(V,/5yO1w5ZX.p*3-j]%utC1nv?5RZz;1u~mVwEUtvZO3AlHR",
+"hUa~)tnDlMJj(4!u7.F{7kj,Ej%?9FnqRDp3-vEU2O33.9j3jU*Opfhmpqn&-plTG!v&]mE21]$9tO54a/2D2D)C(~e+39qy73X.ED,u3ej7/u7y!mn+/F!R",
+":E@*zNJme]$M-u,j1VnHYm9/XG4J;eX$M~JEXTEgwZnADl5-j@34m/N@pX?~D!JT5TCU;M]gj/!ymWNtCZeWMNa.R%f]hG:?]/~u)*Z:*Y;]{y59)bMn]97]",
+"4?$t3~Hpp?$)Zv?DT(@TC7:kj/tCk@N,b9RyGy$q;kv]X3&)HMk%Fe/F3X3m/{Um;5V~Mh3JqyWbygE7XCE{Z;/U@+1*2Cq]5$@3&C%-Wnw!MDY]aug]$atn",
+"3UqHkRVJfV1{1-&nWH-(tUC){V$~Fp{k+GOH]{ND!(~~7HZVCeX1G-7WpgAZ.*Cf.*NXe?3Ff5-GXRO4T&u%D:YFT(UXJqa9N@)~4+U9A+G5a2WhnEJW1W]q",
+"?TgaX7M;h5!f(wJFM.mwjtDzqZVEO.3T:G%k1m7,5OMDRJEVlZ$.&JWwCjbDgnH;;GJh7C%2CTeVXj*7kZ3EkHHOq:F5/GuNCUmkHh/f4!upHORmhEfjGh{{",
+"kDVevO]Rwn7!A%+av:;A~j1%REZt5t)*1@pneZ{1l3$FDF.b1D5ufeH(4kT+,/J,MWv&~]2jly4RXkp&k.W~XaptJ5NR*?Zl2eODv2mb%;nbgEJ(YnqM;a5@",
+"O*{m$f1.UJyj{M!tt4M]TNVm:NqEwE/-zEu1A?lN@$wOz5]M5bbAl]O.RWg-l7((13VjaHXn7*%&fnm;94F/G*)W/4bT%T/X1:vbpR-yE-aO,;&WmlVf4NUE",
+"z*Xtf*Og-ZqzO3H;$$,aOu714)UypjmUme;E5hahe)bey,qCt+CO!?XwXDp;3yFCvU!*y{35)+/?tlTWA-l+7!bVyh$(%?2j(lO,jZ59fJNt{?Z]taG((T~-",
+"nRAm)WA345y&?pqC/g]w+W2a)NEml1em)1baW/&ZRl%VV?aaC(H(1Y27a*-fC$+ZX?z,&jGR@h3h,tjFz{CZ$O.q5h&m.MA+:)unh!;@ApDpFF@&g]N:.13A",
+"qHu(ykzAYnG*tgjh@E.2-G!(X]gvpWuTaVmkm3g]mOJ!]H(!/{AfvWGffpCHCpGgkn;bewm?EF%e,n]w/k~93jelw)MDG/-b$J~CU/J*hXG+k~%yGtOOz!:Z",
+"jY(n){p-N!1~DE4T?]Oa!zEj1ykp2e?G)tbvJTVW?lX4$Ovewm?2Y+)UjmHFttzky;j43Fu$31t?2]FFWEV2!!*.Y~:&9a:CH)pD/1vRpl;5vwl,Y~~ezXt~",
+"9j-O%DVb{5evVgaeM;D7auy+gh*7Azlpvh,XvCnE52n1.]3-uhukDTWA(/9:AWN:]+WZ(-)Z*XV4,%5$RH/MkkmU.FGu.qz9z$MjH$W4?)TD.E@(Aju,3GG:",
+"Tbw(p,]p;R*(!3J,D4gT:p.WTkJ].Wu~e1*;j)ab/RA?2mjRv$@41mJ~G)/yNyEW/*~)l]-E4DgC{@-E~537tZ39@!/53ZG4$*5HTCM{1Zzmp94MN&uzhtfe",
+";{TfZOg(Tfj@Anz1~wp?y1,af2ge;mz2mU3kMfGagN9E~mRz~9y2??eF5(h{ZF/])Ul7T9wa~YmzgV{Eym)j]w!Ee2FRXe+5g)*tX*1*/T%%.1,5pgXu1-TO",
+"pmY]!Fb,nEX3v@Ju$*4a!:b&p+RRH$YU/z]b;k*UzW@eqqzabAleqkUjFGY~v,lC]%A&4y5]mW:MOJ?Xf19tC7Nv:Ga%Y$UX9GMCu/+w4VMJR{M5z%CkU@Xu",
+"]G:?:;GbuY:(uF?hNMHvMbzYCXT;mFn/XMRND;,FOZnT@E]*DYp,7@YW%HjDmF?g4*DtFu(v.w9@k$mbg&pZ;DA{Gn.p3umV?l74nRY$RD!y]*)Mtpp2.13u",
+"ljyvW@Xu{*:,(j~HXl)q9?%.+R+wb3YR-@@M7C{GYpVgbalDl5f9{je@veEq%7w{h4;F%Hu.GqVHXqD%$E&f$)Ry3pG&9*31{yG+GFz:hWDfZHyzD1z*gpk*",
+"2u]RGf)&tAmgCVnFt1/a+*R+%F&m5EUgvEE5$TD%1Wg(a//wnTJ(4NTp11lF]h)gY!~D!7.FD3D]OjR&l{A3O.q)W@*DpTGJ/T~Ofv)~WzE-XO)-q9~3*Rg1",
+"u/1q$teEJ+q;$G:+jgkvv&ufVqRlAhD9%3Vg$&h4ttj,FXOO5J;Vvl%qhpCC.E9hM9lFZaOX:9uR)X?l{Yv&$H/H43Ue795{NhNGED1tGzg3A9nV/R@DnUz]",
+",&:1%/f$qu5?JgynhEUpjU@U-Nmyz7)))jwnY/H3q(Ebjp/eXz.5Up]Wza:V1U5!y/OmjC7j{{a3WHv)U/;y3YleZH(zCCUV2-n{t5*m9D5R&VZ&!m9g1Rbl",
+"(FqDV)jq-X,3kq.X~U2.$O2b!Za*)&4(*AJ/V~hT?OTh?](kGC:CzWXp?@)+(;!%FMaZZ:]JE$f1/&-$l-~bR)H?+C1$T2FY7.l(+3ZYG:AJbz&WzUHEj/y3",
+"-*Nb$O41?fUHjHDbl91gjh44(hv3a2w.ua4fC$Zf(Ff~n%g/tfVVF3{bRJp+~7fl&U{MN@7!p@R&*{Zv,lE/2@vgf+ZDp+fNmZEgh@mAgH)vmOVk1%w4(R5V",
+"@J!U//D?veuuA;h+]!h:Xmm,qv/Gw{V(E*M2{TZf/p5z(ev]hApfpJ?JJaRm%4(7&1-a19zO~{hR+qzlN,lMZbaWVOJR5%ey(u-y5./*vnT$.JpEVNU)tmw)",
+"@TH]N+%Za9+l9@vgkNN{lEa1+{uA?MH9zTl(-,9@NEFmy&HkX;?wF3A4$XjVZF*yNXT*,j+N@p%2&1]aOvAbTJyOu]{!9q:*C~3uZ%lmRyMeT*uNhCHhzv1/",
+"7eYOpmb!pmn%h%5%vjEne&m.O*1XmmwH*wW-)2$!$/wlM)5.+/q;RMFU9NvRn(lZ9]n9la;RNvWm)nwV;C(&uj4+WZ]h:AwVM*Hw4X(~NfR)junYRHe*ywEC",
+"]~{&b).Cf+XX+D+/q5nUAf9k9kAv:1-%G/23{X(n*qGVz%ZtJ!]Y/?2g!tFVMaa-%4)&qOe*(NYNtG*mmm*(({..O~&u:.HmpXOGUq2ek?gz+3F4yWgfW)]n",
+"GTqX$kCFu%+eFVOwWCv+lF+~GN&1%{5HE3%@O$+Hb.T!+HbC3V9hfU+OG{!Vv$bem,%9pCR(.?X5U+/e(?lk{3A4(4g&g4.tp({D+jZeZwZkm9M.!~&zUnq*",
+"?-h;,2OGCWX5eE3Gj~UjNyAh)aN:4hT;$]H@f3%CYV-t~gbH1M55j9v3,Dy*q1:;RZvy:?$e;M,CzwX?,M@V&UN4jD*%~JFh{F9nTb9Ok9;9pv/,l~aa13hu",
+"blC(hyb1lbX3R9;NknR/n~R!ly4~~57-X)jkbeYggHp)nJFEhH]e-f@GbkXXHZRpUXJgD7vv5;5a34(k7/ub+,+3(VwvZupX+gA,Rk;*E3?-F1lXEmhqa~::",
+"k@p3D3z(EmwD]k7OE1w!7(RRW3vZl&(k5197W5{E*pA)nCv;(*5bAJ)hUu~R@p742ZUJf,]3..%J&g7G9nA1YMu,(!g7{Wje&C]ZmhY~;./~gjOGgV(TX!D{",
+"uXt!~Mj7ZN.Y!Efp?3&plM~zezDT!XUJ9{3C!kXF1E?;1l$gzap;.{HqZ2,CRyt{&{5h(gG+emM-aDlw.q4(qZT1GTf*{@MV/*U;n@UvWh~q;:OhmD~t@!Z9",
+"fJlk+eb?(v-F2X:.Gzk3AFy:WjfCEz;m(7Cet%qCF*lFHv.WOe2gRhvg(+vR9qXWhg$bmR;~XR%H?O9.NT.,VjqzFA:FEH-3&{;qg7Y%]G3UHDNt!/7T)Mm7",
+"WqN~CNg;$~Wy7njJt$3fe{qhEOpfJ~%9:-Rk-a{~R+9;J9l:3YXXt(NJy%MY~Jp4Vzb5gwU+75((OJCZUWn&W/.F{Oj7e~4JJ5gT**V+].N.uM{J3+wOE5l3",
+"*Y&](n5t)3hh&T@7Ytly7-kC4TC9Y1y12*1zVZW(1Ve4be*,pJDXmV:],a&T5/FZv/hOzpVDkN3FfAe!W,w;AhV)5X;!@42R~;EkV%]*3RJ@qE?-:-?NkYk&",
+"HWM{qz4f;AMUCkJ7AO?MnlW%7$hjnMEJ4ZgYR9M1A5-?+!Wv{a1bTZ/euYfUYWDD{&ZT(b:3HYY&XvzUm](jvD:&vpf5~3R&Wazb~9!n+Mh*TAa1ww]nUV$R",
+"9C&;-q?:jCX7wv-MpAW4ml$R4ta1f!a1N2-%HW@7RVFkCTaR95JtH]f5;-l]A7&WG51RYWOzR&hj*nnCO92:EJTYVEXZq97yTCl.:mNFCXC&,MVbMZ%Unf3b",
+"f&E!V5]D!~X4;@yh+n)mEhpU~FU%TjXmpWu);a+p74~fq.vV4fvHjk%tDzhn@X]:*b&&bDm~kmJAm~J$?D)?lU;*F7klp-hJtg7*~{yjCgq3RD9,R,*JhYv{",
+"q2~T?F%bD]w)-k]M.k-;5n+kJDZ9J9?@@H(l!.f/gm{NJCfMy(bz+3Xe.yMk{!]R$$+hTXE(Aaa&l3a%7AzyWNpDvb{H3fyF]AM{3b*RNhRma53Hh%~XWOt-",
+"2Fn/,XJj1,1~ftFYhu2gR5tD@-T*%AktWYHMn9UC&39~kmJf2mJwEuV1t9u(5eR?V)ENCe@X{*Mng1j5)f/R!AlXav1k({m1GC&]/,@k;7RN&a!-YNbC@NUk",
+"?EbMZCAX,emj@ZY!@Ch(nTDy-7V$Vq9p)wU~hH*eXW?+v&:yG%t]ZkC:bn%q)H5@XgX5Dh)R{DT@]HXDVguFjW*mY:hq$C.&Zut7D!{UZlFEt3yHb7*$5@GF",
+"$MH~m(f-g5-,bZXG%&2l$V7fC5TCRqC)$$k7MR9nX:U&!EHq?bCXa]kFn+jVm-?*zea5a7ZF%CCO%glZm3+yumglV~HDAR()EpqGCY7vp*];l!(&+E-a%lw.",
+"ZppEX/Re2$veMWJ/7:q],H5(k*]?NuvpuuAbH&G~y.af1v.g2%lZ@Zw{TRhC{)]vk9tW9NM:]XT~y$N!%@-?y1NAjZGbeka$y5XR.mFfj:/$+5?RYzMA5(7C",
+"zvm*.:CVN*w)~*Dp5&p3eayqUveAOmb;D,VD-t,nF5Xh?.,U17;ungW97J57WGjfA!Vv-DWWg.~&@CU(q!?twTgG-Fz5Mbhef@ghFF75)fH]eVwRG)Z~ak~Z",
+"l&qDMm*T2TY3.EO?vU3JjqyApMhNZa&z*X%]%ZMw/&3n]9DVF-YZHb9m!M$4,Vn)XG)uvz7VX~G&7**@,qZWCvqU!Z-9&*bG{M.+M%%$7n.nbZj:Gnj@eEaR",
+"n9T/f7fnD,b1)jNwu+ACufUguj!yU(X5fWG:mU$btvJYh:(AuqYDeag,kg!)nE]YD2uNYpf?,G2baEJ?~/ghWV$5$!v9$vG4yTq(fjA)?GHO({2TAa7:ZZ-9",
+"A()OEkn,9~yTphnw$bXT@EFZglDUMO:3pyCaN@~Th~]/wO1wR9N/A4z)5FaOa~gN7pm*DW{:W:ThpbyWCgN5{f7uOwe7T+kW?tpN{FGjZn@w;2fv1Rkg*jED",
+"/!YOnU.@gpuX/?EJ&U/?WnZenj~{$C41*]~Y~A:4E?D)aH/A@RJ$Oy{W,TajYH$$uON1NjVWVO,e3Z/45@9mpg-pMp]GV.lX$NgDA/a9Z4~Dl$*Dj-aHlZN+",
+"nl5-&TGw2yWnwYu*C9.aA.&hb-A.%Whuh2;V:Tu3AJ32EfwW*2*VAlmq&fC1WpYMgDAlNz*y7R:2HZl731t,HUCN-n~mf!u+GDnR%]-tybgUF-:G4O5O-GT]",
+"2z;b%$m~ak~lWEt{n,JuYv1~Z~XR%(C7ROC.ORVh,aJ/lRZ47(zpUMGmEw!F+.):g(n(A74Yh1bEV~C3X~OFG]5D?4U@Zle;Jbe&!+$4*u)y$H7hnO-v*--1",
+"T7Ta9eU~f*G:ZZua;2$9l+1R;J]eT:q4zjFa)At)&Y+hU5y)VzFtaj*~h]C)-Z-RT9g?F.?+3vH~AFX42yww,a.%U/4*.E9AyV4$z{~tgTW~b1-gAbOH,::+",
+"4?qn~,1t!!Nm]?T%]+,G(%A@g)/%qq&akGgkXq9$YuhNa&&VeE%uhp{$R%,-h*.O(OF*T95G4%+N39!A+EbeGt$-X/w5UV5;CHH:!kR@,nq5,-hkY;!-/OXa",
+"CAA:?hVCmhb-a]vkz9UN,)gMy%.kN]UkhO){2m9YnG9%W(A&E$Z$h?w{?n+V@aqH{.NpCW3G2X2VEqXwAH&*9RJ.G45{n2:TJCbh5N)E)g$O*M:Z%XnEkY%O",
+",Ymq4uunXT1A/!+h$:-3:4TW$wW.{(9E2lg,W2h,F):JMvum)uC{,A~V4M~wOZA;55Hb.+fuJVCH7RF{OCD:@9m7.bl.O]52~)/O:,a)nClMDh9t5e(?TU@1",
+"ZkwV@7-53etUMq.n2,@f7O]D3MNvjWHRA$u5D{YvC+mf5kHa.aO@MAJD,5z]tMECkh1V5-n3@C4mXRO{ZRm,J:@@.p2Hnw?kzz*eNwAg@!y]R/aj$Dl,-%7M",
+")7NkRz{yF]RCu?*mj7t;mtq4u?tW]!Z;*y1g5OEhU~CFg9C&F:!4{g(fu5Ee{pJ13tj(&RT{25X(:/XRD5u9zEzw%&vaz9Cw)Dk3Ua)YX/2pjtO!FFVX3-p7",
+";gu&m7MwO]~$wjGDDfjH:Ht99kYV!f9V]{Mg?m,y$k,aO{EU4!bk!DJb19TNhYHVF+D*+bH3*Xln-RD.u,a*@HUuU~q7wwJ4uDm:]{J3F3gU{~T.{HTkz5mD",
+"?NADV7ku]khy+T~MXZ{u%Jw{w5UCl:O4q.le?u/F,3Ev)14auUEO?Gj1G4&Hv3Tn7~.-hWNjA$j*DF1qM1e/GEv-gbl,DOY.b4zb;k.z:{&!e;UF(4;Ztp,~",
+"ZNYwtfpFq;Zqtzz(!7eYCjHwh@nJGzlpzGRN{Cppz@)G4&{{u/EtHl/*gm1F5+*!/*$MnmCnGhGWFu9vbR+zw$$Hgw{U41R1OhHk2AXu+.GRJDpamj55lAAH",
+"-j?H&+p/-XvpFYnET@C%)A)]2?ZjN@Rg@?7CU{795yzb+;N1]/$:H{X)l%4DuARN&2(2n-aD;y+ZN%$wpu)*DmJ2ZF3C$eFnt,l+gJU+1XYVw4n2p&lh+YUp",
+"GY4VJhhzH$R&3n%-mD+7/+7M*qO7kvhG-F/F%GkAkawHe9]p.4jJRU3WN-9T(/v?O3%4pXjU{ZCA!RZvM94D~(MkC]v@.-UTY7*AD:O~4mzjg.*$,$t&*OZz",
+"wGg,eYTh5l!Y~emb{M2u*ne&%e@g7k,//nbqm~$GZqFZ)~l:mW]-w5!,Mmt,MkTF-Ef{!~$5-2)/tlH{5Fh.4Xnfa!1p2VE,w];q$kgHR,b1W~44.?R3+&@%",
+"l!nbnJMu-:m1uVy4uMOhH$72ANvwJ%R~V;q)4jzf~-HeaN&kgqeMW2u?,]1Yl3;D()/G.!pbeg@,RZUOn{2FX1YhtpD)@)-*15h?AZCp+/%lv45TZ1EJD/9N",
+"T+X*vE&M$DO)]~VX@hjeyg1GD2;VgzU5?1,eAN:]*gW-tb*~]7mAC/y-$AOZ;5kUTuHmYp7pXh*aY!CyM+:UkhAOgJ,;.)n(..vT!)YRA*3l$af:zy1]?GtN",
+"yVj2MqJ]-1514C+2MR9uz:G/q&yF/p9zM(UZD~4Gw,FGWvpEz(FqUFh/n:GeGeE{DhE3Ohj&fNXZ2,)3+?:{1CVA3Ul5)Ev]zm1tC$wq$fRX/lEnA;U24HlA",
+"XEHFj{3:X+{)+Hn4tWg@p5]ZA)C&v%zaWyEJu+;!V(X{FaM]!3VU.YyHvyT@ev%,YAWw@Rk%.ZgTyb!Tl@32hXVmk(G,ahYGvu%T.k{ma7kMqVVJuWEw$nRz",
+"@g7f:vatwpVA)44&upmaRlGRCe,T+y3E?&7b4V3:vlzu$$!NFYzzgTF+m~Ybal&@bzeJpTD.OEEHbaNJEp,n%RRtW?w-Y7k{JGHtD4Ju)h?2]yyt.%7/G.T?",
+"O!7252tZmtRTA%-pW2J)Oh~,ER+Z4zG1*fYMbu21]9%3vFR]FF(hHW?MCYEVzEJg)!ROjm-ne3ngVXma7+1R$:992J*zbvC;9WC(zDlt.M$.M4y+YRFGTYq(",
+"~4AEUfD7%&!)Uz3l77$wV.@pmwmFT$/*RfD?]hz~t%~lOT$t?j9C:4/E&Htw3uNb%]XnwXw+z3V&1%nXJT4w,W/$lbNg&!w*fE)Z!Jq%wtRE91eM5WA.Tv5.",
+"l@F]w~R.l(C.J,:Dy77OMj!HCXwz,53CmN4D],w&]agnwhhE%ggnV{M5Ce~E];m*+k)Yw;{DtW-/kpk%j:&uU!{5tUDty3UXz1VUj@z7T%Rn!]@W5E!ae%Df",
+"qMymWGYX5U5+CW(]59ej.,/O(Oh@u!X~3;@%X+Zkf/5H9T9A]MU,NOlmvOJ3ThyA4qu*hT93wkeUbwg,{.{J;YtRHNf:w$?1J?F+29vku/9:w%anyN;G.-Gj",
+"wMg?F/Y{j4zNqz1jw1&h9RbmZ$TN)%zbGuH%D)&~$Ry9$w:l4nlyF+D//vNDv+&7nRa7(@gTO~4qm%Zu~M)@~A;ZU/V+w(:(W~,eUR4)vv@nlMgCkF]b{m/O",
+")N!Ma74$NCu1@:T3;7,(NZ7qvhRgXOV$zz&wnu]XhyAqt1ZfWD~vk&;pa9?Z-j2h?@EgU/2gOYh~h{NA,y?T/(u,mX2np!pZ){ltg3OvaV~9FF+G9lq5f].3",
+"TmbnA~fnJe{l2jXmF)OaUyR2yH:D(Y2qZkV~7k:aN]g2@-)7+n/EVuMuWyE.3TY:h7Wml-%1$%1MgYtN{w*]TAuC{AjvAENlEGjOXMJvVTkWZ$)1hmkNayWX",
+"Mn&WgX-f4y5V~Xq)4Ab1w-D-W:)h{nHYHO9FmG$hj;:@jfUqMYWklCOeVe9F$:(.7lUp/$tp!H9v3f&$VpA]{;vv%hTWUYYb(UW;ppNOatgZ-+ge!9Uw~)!g",
+"F!&VmNa*]-ey+39M-kn~NX&*a5v%XRl+N(pntl&XN51)-ngZZXnAp@h3)+nFz-ffC3T)A41Rw4llz:jq{D,:vfDM):gONN2hw~m@qp?eUjNWvq-VtUHt(HEp",
+"&bzJb?tJ2Y~CY*hD4WyU3,p@+eq7?MTf4f2]$kg:jGDH2l4UU?Mhe$.32Yy%.@H+-(g1.lvyO)eTE/-@XHU7:uH$T@TUnA$z~mw34yHz(~eg)pve+W5&4tR7",
+"u*Tfgy/v&E?]t*2Nu9@J7Z-%;9Z4];{]j?Tyz5w&fN%$/?R9&Dt7&ECX,Rf.bm.N~!k1/Wvfpq.OMgkht2U@vt2wb,?:NF,CRXG551E$HWVyCJg{?T-V(Y$H",
+"$nV-lF+lM*(2g]%:&JMy1$)31HG*y9)92DvGOpgYWp!bn*~WCnCvEy$9gaVE{!eEJgnHDV3]J{.7bjzXN?qgf1*OMAGv?VJGkjUMwRwZyewbWbw.4peFEJt+",
+"44J5uyTu]9]bG*u${7tk;N1z+O@n;ql]j+GM,ahjY!/9veJ@.hy3&]-t/.Jpy~!+zNn&tRWtgfOgy2]$nt2Dk..e@e3~)/5yAEC7z$/zT+EzA.jV1:zt-{k;",
+"+J7w),M+b3N*UC*D;&DFnyf%,jqj)+;$jk.D2O.kweJCyD5zMpbbFq&]:t1~?kuqtvEhCJX{TqG,{-W2.M4j.&Jf;nZ]uknea)W*/34X{z).2U~f/z:m4!JJ",
+"e)z1AF-yX)$eqy!E;EH/be]m;17]AzU/!R?!gGm+feuRXNg!fzhFw!b%G;(auq~UW)4!E)Ok.Xa+E4XyvjzD)Znz%*%VZumbTMA%{&epf2CA,v1{Y+%!Z@:e",
+"ujR7nM+Dt~knN*2Y).,]@3bZ(,NgDfAY.tYkgtb)g7DXuCeahH/W]C{Zz3{3)eV2-V:TH]aMqE]Mj4A3azM.*.!j@?UZC{:$ORjYNN4%NUXNv5:H9Cf*Z:7O",
+"!ZO{kU+XXh&wzjH%]4Mn:+gaNh@yv!y;h9eVeXUZ]G;?v)-kkl,.a4~laCMbYTf!lNz3)+4FO9EZ*95G:ZXzA%n+mMM!,k1@y31!+VJnE)!!h:m9F3pNGppD",
+"bhG,CD@b(t+.!@.&HCv&a%yDlaATf7!HZ7q/31&X*ygHlvtA,j+Ut1]RNjJw{+wh/q]XRkj/wG{XT1Z3-:e3-mZpZ!9,AC5)C7@kOe!)+4tYzaM2-b),52Z?",
+":3J?:;.Z3C+TXj*?g+pUyjF+FgHt@Cz~)Y2zM9T1yChlO*g;NjyJ-yCl(z+Gy?{?~@?$;Xn;%jWRYq{z5Z*/NEw5eh{~-(vyahYvbk@+;7yGVYR4A,:R2Xmu",
+"3eA2{ZnVjCz,l&51DDRt1mRHZkpJ4yTG)z/u2bf.37!TA$Yl?M+5qRvYvhYvGEW)t!(jm]Ag/%$1z&?JnDEV~,qeU1GGwlbbO5M(.m4njv2+bf@)5*v%DC~z",
+"/?D/Dl)E,D;q)X{O.ut(qY2Y?4$z~JX73gyWN,Xj{NR:p3!;kq*HXVf/+@$U3zfJ*XMYAOyO]!,WyOnkttNGYu!@??a{kNeJZ21kZgbNF!?/$h&@g(NCvpgb",
+"NW%OF%eYjj:$G~h7e.1(!?Mj2;h9T**.p;7{D,v5(4,)AFtX]4CqMX+]MJ(1A1u?3FyN9ugaZw,JWlu~?HZfO?wUOW]m)T+nMp3%3%]*mJW1TgVGTfn11RM%",
+"2zGhzgVTbOXa&!Z7@R&uN!TT,Dv!G{h$9!$+$ekR)HqR)EZa3!?f!jJGEm:?ZtvVUqXv?en7FyM(3A*/ua+lAa/7-&wvZ:TRC!tnHN]@Wt99guRjV%.eTy{-",
+"wgUTjaq{kWa(RXt?C*CpG2b)1ClawaHpO&/,FX9u4!TCOzg9v)gtAwGaR/wWMHp,/H37Ht.+wb.ClR]ee~;;3,5bl](WtXffmN{).-1:{]7w%{Nk/ZXZ{JEq",
+"+ft-.9]yYO;GHyJ!Vf5WuWOj&?&vAG+WC,-jEtgq*k?V9Wp{yq,UX@~$z;];y7E.uE2C(Fal{p*wE,w,vR2jC,Y*N,YzEEV@W~2;gtEl+4YXkYD;v?EY);D9",
+"jeD;aFMA&$A$Z!-*E~Wb/.7:V%1MXz@Gn~~)+v-G!jl]f@+5TE.X-UNuVb2q?1.J.:)yjyg5(?Z]EO~/gJ5+%FDvqg3]W{Hb.N~gC9pO$uf1:($aHf.$RY(E",
+"GNEN4aaa9,VW?Ev:-.Jb4EjXC?e4nq1TDAMH@Uqn3nl*w,kpw;-Z:R)-+*$Wn(+5aH*wkbeuzg+!XWh@afHYW37D.E,2b%m(Zw/aG1DCnWlEY./p4NTkJau2",
+"+Z/gbX9X{-EYGA3p-enTuH$u($JE3EN*pzwVbjtgRb(f:%9!*;3@ueONTwlF;;)lA3%mJ23C9Z$V3O*,3/b;+uayUYN-~Eh4vG(()aW{OM?F?1%jfW:?.tk~",
+";yk3.+M+v?lAbkz{7XDDHN-zGa]7tF:wO3;]%t3~Tk&g/4b21(u$hMuTV~q{zNO:2qynY:XU2q:z+]vaJ+yw5Vv;Al(:hJjq2~~&z].7zWZvU$2a]@DDl5Y7",
+"zvU4NgW$5A?$C]U/gzXZZ$-uz**EJmfH-V31elOR5j/97R{g/+E4]J]ZHl++$eO:M:TAYO:%zRuht!.Onu**f-OA)E$T;2GDWbV]gEj$ujqzh/%gX(n;:keY",
+"gEZ+j:F:b1lg*Vz.C/m(zhTA*HTU1bvR5?-9F~b?9$HF1AzlhJ?D!4y$l5E/!vZknjg(hCyXR(Z5!z/V@%pR@7UwvE-5U9Et%+7(J9Wn9HtW3TF3gAVT*4R:",
+"2TyR,C+w9T*z!Xt*O]eRYCM9qJ3kl*%]Rn;JW?{GqWT,ggUj))l+U5bE$u1$~wC,NZ/lEYJ;&U3(nfmXDT4jn-AX&9uYX@{!&!7C)?WUYtF(XvZ*HU4p3:2@",
+"NM7V1Av..@*4,fm)vt%).M%hMUR?hW)5Xg:+$XZg4;ONVu/*;(kEHf+zy~AvRUh@.q%q-p]M$N$&aGjv(;33b/nT(U3%?~,V,z?OG4Z3u@u~+$E)D2Z.({G9",
+"DD!%+FT1-?%.Eb7E5{]p.)!N1%e?vv+F54hlvtDg1]~n-Cv~TlTwh/Z5$!X-W~7%k~g,mX){,%Rt%Vj]!na*4b&y&+ND~*p.eTbfl2E1f~Z+R1Xn5!FFY:NN",
+"*~5vv/GqA3h)4HgZ.;1,%H7Z9N)gpF+1eON:pu$7:]5@:*42f@hy$X~]kAvG9E]G;Y4On$)MEMCu.)gg4)$7ATp4gY,u9bq.H)5j/uV$.5Ueawe,;Hfpq7m-",
+"{t(!~f-3?1T~4F;k~]eM7pRpDE9(]4J)aaWZ3C3Y5YOykC(ZyCuky+a1f9z~{fZbRmZ;34;pT&!1D2v!AA*V5412pp92e?bH+m3wm9)1@,G?ew:G5CObC3]J",
+"!]$RHkmuANk1HD9u3HTp7(Dk$WmYh*Dm*ZYMC5b4R]~bmh3%bpJU5!p*&jgA,vO:{kCjp%T.~k+M!n*;U/$jq;2&TE!.*e)qjXk4*%,m-E{U.E3$NjyTjHh5",
+"hl7b.y%FFlyt,h1WVynUG+AHhv5{.JH;Um+.W%aE!3hAA+lVgf7;9y/WkEv1mfy/TZq/pFq@pZJt/Rt:bF*1%lzEHbMZt!7*YFH-q()tbDm1.Tt,ZzbmahUX",
+"u9WEMC*fnt&Tg53&Rpyzze9J5uM&~;,9mMMNVl/.l7u9tMq*5/9@yp:OE4$%jW{lv,92?Wu@g@.?E,uWF9Fv3v4JaHqF~4W:YJGU7GCw/f9%btvnW{22h2Ag",
+"Un1ymj;21YlV?~!+4NWk~+V;D&EDNtj)ROnuHW+RT$2UOMvv3+4Ym~M]-7ez)+GVYwapVA3l5TAH~gTm3&5lDtu%3$.Jn7b&ajAvHv51YV54;,eJ,DE2:,!T",
+"E@XuH9GkMVpnEpk+3ytXAOjeWyAkCm2h]{-1JTHR-{4M$*$92tp*kvZeD)]HXyu&*aJzkjGp*;2.H3n]m+Z.%-lUuY%Yg{(z/*F1U74X!E:Z!ymTD3(g3Fz5",
+"fEH:3t4/1Up2zR$)qeaHT~/,g7)${W?D4DuJNj@)*T$MCz:,OT4/9;lHl5Hmay{%l3wGJR@9Rn1,bt($teq%,*pM;()zfU+:,9Yfm$$5G+?UJ+D$R+RFnlTw",
+"OjNzfeqhghuJ4yzj%XVAH*+fgT)g1@ulX%O/E%u;C5A?(9Ta3ZpuWXbFX1{;%&?(&2VFq$&!+Z:z]ANzzDCF%(3&HuaYDup+~?~O+:haneC&NuJHCTggMOU2",
+"4*N+U4nun5,FqZypmZp]@w2p*C]~;jJ/?DO7AMfFYUyz7wW2HgNm@:3u&/y4?+EpZH-7n,AMeuu3&]gtO:a:ql!3*!!aGp4,ZaafR?32lpfJm$TbfU;$XFMO",
+"&$)3@A3u!lTf{T45n9W7XeEYnFF2&?-p;-1JfG%{WgV]k7aw35l9A-)a7g]jZA&E5y5Ww5T4(97Uf&t?1JpteMFH,)Fz79G.3,DMTGWNH4aEhgDgU*!a3jzN",
+"%lN979:1V,/TZ@9qX;.Gn&nDX2N:eR+~yVZR7;e2)3f,2F{(X%u$Hq]f$e!GVUG/4!Tg9WR+t%4D,RH9X1:TVgwnZODAfuXqF,zzF,$~G,q{:E+&wWqFX-19",
+"V*bF3E?M.O-b(-au)54E]3/w5nD5h7Fz2U?{]&tuk1Z5XU]&2tRpq3?gknwgXDEFM!u7:&yA$J-t&gM{HOm]bMCFq&yn!/:!FlVb1Dm%j3qn&Wep(k+]N?RX",
+"1C)%@%g!WFt%2H(.G!q.X;FU7.@@$WOlY,(2jTn;f;~.,2]tF(9Z:hRZgya!yj+C%&*FMaX;7A+ua*JjJtaeh%WjGATlUkDDJ971yM-zn5bf4~$Jk%gek!k1",
+"kMTlk+mA)7-?YC~EJEluXhy$32h511;Yh71Tb2)D%]-WhDeJb4fMn5FwM9w~%.R?Dj+27ugTnN)--Uwejby%Uf{*%:@.U&vDlEDMp4/2q]*]1V(+7aWG5pZ{",
+"EWw?lbgC*mU*e?~Val).7~wev4y7NZ5f@VkO!H,OgH/?:mGWfUaRFAJ22gu;wkp3)(HFCT{q7X]Dw9Jbu5TuH+pnj?DyOAg(1hVHbj9!@&F97%(mn-G:g-p,",
+"4kNAJYhE?.T*fHyk3O/uYDOC%XZk4M3e3~OC2euW1,~A&h7F~wbzu;fm15@DN3HEtJXqgT@agz*$k2~a~DG9M;$9XF7Ve%VvAE~)?C4Dv5kJ]vUUg,Nkfjyt",
+"~C;EVUunOR+~q;);tNAW*5vfH/(Y+hqt&&:ZYD%b1X4VHA;FYe*AGqv-JvCU&&77a7/1,3W-Tp@@Y531:UauR74W$;+)taA(4Wwpf(Ujln4ADM3@12W,AE$q",
+"w{m]JGnwVV]w/T3lvWG9@YfkOEnHU1lHw(eOV/~GXZ)D($H+?HJ~k4Dn-CMyGp$WHjm$1mqXO;)ylub7DNl3UqE@p1?e??qXEfhWp*&mke2;]+;y/pY4k2gR",
+"]eUD{A7D-p1:qnwt)5YH2TmEy@;MU2G(:H]3f{vW-wW)mgu,9U,WjHj:7D)v1mDh;~);.@~!)nhE-uv?]N;uh)lOg&-F.pj3{,@1WO)-9U{]!]5fRW(kt]FF",
+"{NfOJ-YZWTz4WGWN%?T+G!;N;/t-D]2OMRY@;VT{/k{&u.A.EJM!mf,wR?@%Hh~eXX5wkDeX7H1+Fk/fap,A9Hk1;Mg:vk)1f;D54N)Ww/!pY?pGN{4Jl,4-",
+"7FN{f1Xj3~w&F:,mVY7!Xf7/UJh-llvp)pb?GgkXn;qF$aAfY1k/T&bA~Y-!TYpeVaH)mZVH4Wq34/1:fzY]HuNb4aDgv{O2J?2C+F!Vmt$XJGFXG24q-3tp",
+"GZJ!.ua?1OeqC:X1{(4wZT%a(zmNe@h!*JYvWZaYb]GAA*OZC((Df?@amuMh?Z7-.D3+M.**N2:Xg:JO%EOh)e,HFhaD9wZUVpVty:f;Oz$a%py4H*V.ZNDg",
+"YH]5DW1*-M9k&/+T.+F]?bvUMt$:eT~Fu+ODgJ)h+]mgV;vC2Z(175(%X53z?RUqwywkk,U%hD/.{jN:NjU3;ww%bMY.aFNAEutq(D!Wb)]7eM@1UUO5nZT4",
+"j41/lE+g.%Z(v@GUV5$$2HT5R1*n9zf!U$2J1R2V,1)V&y?v])5tf+tNZ4n*M))f~1HRDU/;HE!Cn5;J*3Fq(M:wkn&7:{Ua.Dzj/?NCnfVuwbh].mA]@7.O",
+"&OHwmVG3q?tXv2{ftzmgyVGw%Ja?N;U4mWGaJ+nX:HkpCjpaZU&(pEWD1W%:+U]!Fk!,9A1p%5%&,*+;23ZbXTA5N/EVN%fWka.MjF$-RhefU){*,*ZZtwVk",
+"T27@7yYmf{9)Mp.?)%:Y(,1&WAU7+N,.Z{&%5UG!&H~khJ+nt@O)W(mJFmqe;tv$J@*Xew(qgzm4bn;1OF]+G!2n;7JbqEW9~%hN2F,albw$7)N!3a/1llnp",
+"m~%g5)*h?$tXv{OmV&*RJvFAvNT9wz$Ywv%yp!]%g-j1FF&]mklkE@q9mFk7n,E(l:9O.Y:/&b9neFf(]Jynf]V,Ok:H~/yW1Ct!;31XOb%G(W)*WaE.vOv%",
+"(%FH%A/JzWU!,+:n!w{mFv?%Yu/N:WmRXqlFUNm]MugCa)&GVfb-(p,lhha-n]f{k?O;7:tjCmhu;vAzj!{D;{jhnv~/uWkm){9@Zy@h&ppA9Vj7aquJZy(+",
+"k:qY@H9Ea?bXU55YRaT!*l*?!p+,CH]]tqe;)vjVCOm7aVuTNXmXN(f&U57g5ER/V(AkfY?5(!Al*!p*gy7GCZXpC!Ove+]z{7G9:j4wae7);?~T:tzGb+.7",
+"j5,2*?gm,3C])u2W+!(tD~:(YtA!EX-:+!(?Hw]OR@y{+YgF~AZlpzROt!F@{pbO,Uvf:-7]XAZat?hzUpkk??wGGN5%eXZn$Zq4@G):H~M]!9{.+kZnmg;k",
+"-ul,U/V%k*4*fJ3/]&yT4?llygNvE,ZUm$!tAuh2Eg(+4%+G?N1G@HZy2bJj&FDb+CvyVbNj)zp(A-?vC:{Rz;tFN+5@HM*MgO5H?tMnkjj7n%;melY)A1Z&",
+"*:Hm$H52$JyZH~aY4kevC1DtDbeD]J{{v!47XvTUD15fum-wq7!zTl&,p*.!WwG7C.Yl4uy&C@k?TE*TNmNv%13(W,@$AwD/(amyW)&(J.U~Cyw@hg$5UG-u",
+"-mjGEfMYJA2HD!47MRMu?wm2:l.{b:y,5qybFVO%&jR%nG9-YE%*%Gbqq9O3mUm4Gtv,]2*7&@k$1UZA1!Jfm{Xj9NNgOlY-W.j@9WlEVh{]RgvwY9E!qz$;",
+".-u7!ZEXn:7g1yT5T)%z(-a2{/geTmq%-;3l,*-5w5)7/OhO$7Z$C9U.4AD;Xh]gbjA+,4fZ?mHWZnlV]5vj/ZH4p{a,:F-?j&phnOGj/Op{]OCu?mlAT7:3",
+"$?qX+CJVp-H-Cu+@p&1%U.(/?;y5!9q~/W@eg2ug{w4?ajg]Tn]&@9wO2b2Z($G?71lXFye,MYwJ~le2]VERA,@JE5pqhtkV5?F1M~fut@Olp%bC?g!Wp{qa",
+"H4ffUJ79ZGj2E?ewyRgTt/CGXA@3?HJ9D,j{JnyefVVFap/X{1b&~~),(NaR&Mmge2$mCqN(jG,bF&j*gJ$-3RVVJG*uylJ/qNm%FqkCUbk5!+G+*Uaeqk/9",
+"u(m.$~YD(7Te{.vN,R%CyE.m59V~7*G.9!bqybFXz@wjb]wXT%7(ghq*v4e3l4!Vjz-77Mw7:ZwlE-%~uG94JqqnC]+.ZmV4~tg9FU92qNHm9:M4T@3{5k$p",
+"&:gJFA(R&/JHlg.(Zl7/JbzZhNT*]W+)Zz?kTZn/U7Un~{9zk/Tpwpe(;Fm.e1T$gkfgTeF+v&J3~J;p.,e~.*:VEbY!&aq{n+q4M1TzeH.~N~AU?$CTTEqU",
+",.k]Tn)/wzRU9a3,J99RAh2T+A])quAYvy:)GMzm2G{fWC9H{utl*2ZYOku:]ZAR.G.n:*h{pZ/T5j%WO+7qjj9jYzzJ+A~-~Y/,7flXuOH1gTq5~YT.Tv*j",
+"~EGM{TjF{vynz3jyJ$wplW&jA/Mln&1p,O)k.T.+(tpy+!YgCT;h&+Vj97M9eG2M;5~N;qWe9$%).j:Rk]vfjyk]XjDY)%T)w,pJ2REAEmM53G7(C%HRvYDv",
+")H!ME.@Ey]-ZMp3C-W7em+4)~XZROA+:!H.-gVO~5k75Re,*h!hO.Y2ZU*/tRz~qN49Mm*4Y.pj]&e:,a*-vR(pA/Y{~*wv-vNj,537t5kk;&q1Gl4!tG3+W",
+"9hp*VGfUgWD9DUwF5:):3p{9Zwnue4Y{~pTC+-,zNOkN/f)HtD*;T7O;1nh?@3Z3{*3phMn%XhbU-y]O74Maf)AC!?E@+9pMWCb3CbE&zOJ7)t&9&M-u,E/$",
+"4Ay5tUnkq17E1;OlHOT)fbF?hC?9:NYf:&w!72@4U7y%HE+DG~.hOUF(nh%kt3m4e/%qEyp~AOwj!R%ytkqfv:H3~l:m&G7%CzAkAaVR(4%X:z*CXN,nlf%R",
+"7?@J$jJHkD(zXmU@J:hHgYT%tzejeG$ZJ+zF+*HFN1N$CUv5yy@1N]5R!3V,,nA]pk*&X1f+)j{bbTty%!&uql1j3T!{ZDtlyaGZD;u37;H{+(a,+4j.5$9/",
+"Zeug2*+CZ5:nDXV:&m9{MC1:Jm!1bX~%,(A;n2?u*]{Ca4mJOXqW.4E)/n;%qNl1&$gZ%b!*(nMZ-*lZA3pJAT1~UbfqUnUWlOn$*]nVZ.pulzppC@G%vFu&",
+"]m$gvepj&(g(?F(kgDU:X{9W4qRZVf3%9.tf127yCF23X)TC-,fp7bbO7,F;-b?~ADwZD!NfCf9jJ1l~nN(fvTR,~?aT/%2O*,{12Nn*pqm{DEf43q]4/~e+",
+"%:j7TlUjZMll@Cf4OhFUM**~Tll?1RH/lnw{eylCWq)E&..qW2~.;$mu.u7(5G4v$U+(wHM&,.?kOe,;?D7G7&uqXNq1en$f+u(lG:{v~WaE)1+@J,)kq;kp",
+"~H5)&h{2Dke{az3jFUk5Oj7g{l]1ZH;b@h7gAYuw;u,ZC)4Ww~WU+tA,EY2%1:M$/e$FhC{75VCHCAmRkzH3H3qhO7atukg$3*{Jgvz,JAJl122;C5f1mqb&",
+"?M/@9!)-X!t2?V&CjnM{NX:(f~;EhT!TmW.R@uRG]~NkHzYR2RnG+EW@!$h/.juMyCu]CD-4;bWf3?Uww;n$pT?ET/qE?%/U9tDA!.OEW+?RTa,@ge/.Uq]E",
+"D3yl9&p,bN+za5lZyGbm{jub5zHYz42XtF:@{q?g9Ny%3/yMZ)()*CEb~mf1C?1(Oj5H&G?E:WU~4AWl!UY9*n~5HF]{(n&].?tnnywhbReTNvz:h12tJtu~",
+"9y-lUN4)/]e3gY{Tu3Vl):4EY3Vu]M~ajHWO]DZa5@&DjGf]7.vuk5Ym@H%Xn;Om!m4@/vjk:N5R,tJCN/+f2Ny]y@/vwtw95,fv+WnZ1?3eu(*Y/-w9/2@D",
+"~;zgZ/3Xzp+lXmDMW/(kG,hT7fZbez{vbVp{1*y:/4FqmJmpM1/GfaA1$*bYTCf]OvTOCYlJHVVCAvfRfwAnCvwpy;kq1A~fvGtNT7D)Ryq(N451hDl.t,F/",
+"qOe9/RzyR.FlWv-En$azuVOYkD9NWTD%DZ-.3.7F3Tjt*bR3X;vtZ(JYtDDv&H%m-{A3n$g7?k@)X1t&hnGZaw@OeybzjNTw~tJFj~/1N%,ReWbzU{fyl(?@",
+"!;EGzG&p*k*gaz5t;:gAEVu]e$TN&&RH:RZhw*2g/4aH/1*Mhh2yjD/jO?!e~:]NYE:1F]Vn4pTG)vlDfDgAXnlayG?COth7)g&%,5.UFYhT(at.f)eVy$mb",
+"(7N49fy9H~vDqm,ea*~H4O%h:VDC.WD32!9.!Vg&NH;$aM2hlemGWw+5]eXzvp3Mz5uN7hTlvCZX-h@(.*~Fj1yR1l*4:v-Zy+2y]m&RTlyl7H.XYA9%u.].",
+";YEO7nvhU;nC(@k79;upYvO5z27!)5-&zYDv]DU+H-n/F;{(peY-2M7aGVX2k7lC;YuM%qO)X/CZNM.C%$t3f!z]tp!!:Rh4$FjG)U~7;$~W1yzq:Rem3t1l",
+"aMzU@!$ktm-$qb*h5J?.N*7a2qA%)k;9DTN-EvtD2z%-{l+u2W]H99YUA:y.-U2X$.AVAN)w2/;Z7Az!ae1Z@m7ZO.z!.5@-5b5uGt;juMC9+ak&eDtj9OgE",
+"l/mNu,?zA$,n,%,E.M3.N{(jeh~t;72w*{ZE@*a]l@))(M!VOYl{Up)D;:k7T:+].V-D9A3F*$@&a-*(7Jm;jXlt4ZWOh5J9~A!$~~Vw%T*vOU3jEvR%!OU(",
+"hgZM/CWFlVeE1tU:~RCCkkn.y9u!{%q{RVO{kRJVMfjX(;)4J,zN@zl3YCwVq!{$U,bZ7,p/RC%:aq%T?*jXCUG:vX/)-AZ);79,zAqllAnRgkDE$DWWykA.",
+"w7m]JXjV]f{GUbTZ],1WRwWtpOGu7X5@nhY,+h%Ow;5]m.{$Ep-YyGOpt{{O~uf&zk,*GZz32],X2w(jb)M]V{Jp9*C:45RkJ7TyV!31AtmYhbO%v,u,H!n*",
+"(yeM*Z{VR9q+JC(mMT{OtmEMj!qqj;1T!@+J(+W-Az]:/)nE!9$7lzMh,MFkbAm+VgM:*ZqWk1C!RemhgvlHtqJTjvJ9&w$$&zl;f.W?hb;~qaZmnZu%~N(y",
+"u9pN)]TZNvJh.TZRF:ak7yZCAn+pChhWNAY@~JgZjyemkHm-@*7{&3,h)1b!,~AbnwDjO+5mf!-(YV4Mn]%v,O{ObUf147FM.m@,h{Y5Xm]Z$9,Z-hqFEazW",
+"XqNtA1(a)~2X+Zaj:ye4?NV!A,J$H)gj/.!VaZaM-:X&bvgVGXEVWTAwAaTN]TWa$1~l%:]J$k*:]l/Ga.%JzFY,R?Mzw&uWMTV$nA~uF(!2q4MW:(]$qqhY",
+"?Fz).H;b$:%4hTG{JeHHj@vhn1mYwt)HJ&5Z1g/z;:Ua:H-2m;1zRH:;CG4:JGzm1{FkJy%bUMeXnHG]aXV;A?2YAeqCVvf?5FWmAuwaqTeTXnD4f2~v&]Jl",
+"+74b),&VF{/G7/$(,%WJ+Xt]vGvM~wFkW:k?3zmthE37C;N;W]-bqCeCgbq%O)&7E%b1VejVlDpJ/EOtWHj1N!2mjm:J-G%y7]YjG;H&v$!f-pg%1y;z)R)7",
+"ReZ;3O1Jgh5AyHZ%MY-VR%Xyu1%H2kF.UbW%RG:5HJ.{NNu?3G.O1-w2g$RF%,y;7)U*HF%GpD;UUN.9)71v%?Yz$O~5ObXTJ&m,NuE*Jbw{V)b.)N55ynN$",
+"UZ9gWEwTk%a:;1/9CAn5)aA!O/ZtYu9wl*Wgh??VU$k@t3fN:Oj:-AG:F1X@:,t$V2p;llV/RG!JUa~fgD4?~?)@M*f)kC{9u+w2hXnvGZRg3tgT{2N?@t-p",
+"V7yX&5!G+?fv,?!)aeap1%??7.&mJW2*9C7y(NqZO%T?3g??.$na@UCjA:e&RCqn@~EfH.&7G.?UD2bwYFX@.&:kbh)GDX-nV+t(W)-;y7)Zkh@$9F-lEDj@",
+".a,(]z.;FVvReU);Mm:JXDRm.9Hv2{9H13XRW(m2{Eb*j,WEn5ykfEw~lzaaAbz(J95Gkq$yym29YzE*9Jahk3/9ZX9yUe4VVMgk2Tv9Y2%/Y~*;)zpT;{p4",
+"j!?w2DY1f{F(l+5m&7,kJfW9)quvv,F$]E1ZbCDMFv:u3)TN;]OnTq,n?3~)D(1k4..*:@25/YVV:uF]F!*f-DC+9aRtp3TmHD+n(!f/(9(lNV]@$k-~ewH,",
+"uE?E{FY1%tH@g9JEF~tZ$jY~;!b&-{9$O&TZe@ZX-;am-/jN3G5!!Jv(/Mq$7Ut&:Yz2*TzDA-b)*4Oku]nFX?A{H*-pV?,:U+VwDH9)%$J)FYONnawz;RaE",
+"Duwtup,yAl*Nznu)/w]/AvOC1:A-u5~kzGweDY)-q:C)vbGY;7+hb;~*mhFTj1Tmz,*E]@akT&HXu,:T,:W*U2N5RqA%JUTb42/w%.J~*vlHE!m%bOO7-qMa",
+"Y.4Z@&~Gb(u%t*~~.WO.H+;Yl)G*u&:1E((ZMTyGAj9A,-A{fpa-T?Ckq,VbNjO(kMv@DV;C/{/21u7pqY*OAV1E$.w(kfXFF*&&NN7~wmNWg$A?@EZO/Ct:",
+"2J2@XU1D3(afyZ%+X4)wUf3fjepVbYj]yjkF4OgyVNV,XVbf@%:5/!:,uAwtyD{MbE@)CUTzvzz!jNCq&U-*uuUk1wO-u,5XFtu!J,$t5h+N5W33+4%~eV3n",
+"nE*Hn)XEqU2n@mlRC&Jtk+vANX7Av7Rt;%..$mf4+E,y51$7:RUzVAh)3N3m@?kl?%HwhkVT*W974manTO-HvH)/4C!-l2%AE+G.za9v;heUCwguJMg/7,%a",
+"Nv73(*{kyt5Du;AvF4DYF&y$2]q(baWT%ZD@JJ:5jA35k:jzN1Th$9FeHaf!?EE-F:bwlH+3?D9AUHD9{qfHl$/-$D!w.Nv,*mC@*HCDNJJ!-!4b{J9A${k{",
+"DAOtukTT7y*{zZlkt9uj53TVaeGHCD7*:/Dlu{7E)*?jgV3VD*n+9+g2l5YXVYR(h1E%$+k9E9?l%VptH95;kkRl7z+mX9nu$gZ4CzE)!hj&,lN2Ow1&RR]4",
+"(:GV(,f*G+a/U&bm*JGMwMR&9V3h]qZeO9E%mChe4M/uFuED$ZH%Ujqat@NMZM~bwpbq~CWM~:$W*,pz.w~+CX$-(f/lNp)T;eqtfn.{tnbt*hFe24CC%$)Y",
+"gb;tRMaC+2+bVwG{z4myU!a;+E-V%)bVFu;7W(%&7;/*F?U,*yvOE7nAk~f?FaUwZY%1@uA*ZGh41CNV&7~Xe+]W:ygJ-;uW/b/uVump,9AM{A!G44Uj32l(",
+"VZyXeVgn{(ZguE@/JuFv1Wgqq7u7-O:qG-w3y{*39Hg!Y@1g&*fwU@EG!%lMUmb~4fmhy3gnf)wYqCThkylOYh%@gwZgaju!A!.u%:1$aJqOu/Ej$N3b7yN{",
+"*bM:tlZD;Yh$)Jj~mf?HY(G{*{1%bj*+&eJ]q.,Mnjp%b2:y-J?fE~ZE)by?ea;e/vA~H)(FjATTnNA2*2ka1mgyGXy71JYJpp@%Mk-)vT*pDZ-A7yYV9EFh",
+"5g,%4!zbV.(MY&%:ZfJbw@?E:)R,U3!5!Fn]kqVzE7kVVXFJj/YNHA*{qq,W2O;G%JfMhC&vX9fe?yV1p:,%hwD@ka9q,1qFFTGX:!~bX.j]9-)-/b:4NGkz",
+"+:hM+k5&{Ue-q2:+{m$NwFwmXGWF$CmAW:+.*,N:+(w7C4G$(eJCE{WqFG.]Y$XbDa2%jhCC!&A5n4qaw7;.)pOW4OF(2$5Et1q~jCNuzzu?p;v3l~w71kOz",
+"lN7kM2G~a-Hgg~MC3RO7+&kV@;7]+amh1.bONp%bt.N-%*YFJe3+lllMwOh4](,+V]F3&qh$Eue:TW9qFe7gw4:,9mz9XOOu{*m7~y/lZ?T?A~-3@$y&(A]H",
+"gYN$5vzW4*TppCO&+nmqE/4uOh%mOHFbVqy:)]9&+:Oh]2uZ@:Ob2CAj;@b+MtT2m3U%MX%T!/W9tYpwjEA)(2DRXmU)EE;F5E(]&y.Y;yVT15N~Ng;~OM]e",
+"!V)H2a4)T9]A*bHu?V%4VMHw9uO3p(TEX1+lDMwX9UW9n)95p~%k*AH$24?,~pp9E/f*UX:1A;:fAFbMAy/T)5a(l?WU/Hjn1q,ep2z:f3tvtZ%VwyWe9~w?",
+"nf*n%,D4m*:W!NhN)vqCwCA?F4uEz:%h4t{R%CfvV5(z7-Dw:;blJCYeh!t2XlF&Mv/y:f%Jjg&TzXOM!OYHF?:b:!,pq]eYF3F{l~WlkWn,VH%m.J;9y32m",
+"WpaEmz2y327FjgTyt,U/~ykT$H.a1O!7/*-ppgmaTfNM:!/V*-TtJY&;3E9y;-!&ymypkEG+$v5YvY@WF@9be]1gu;:V-1m{+q%?:@zNpZ*:N:Y*gEggJ]:;",
+"a&v.E+4]M-kygeh@/lgZf~4tbGua7Y!*!]:MFkCZ,u{4p)UAGa!l45z!C4.]Nlt,G49a)HkvU:fh;klvV)+F*)~Z/(FV@tZwWR:bFX2z%9Eg:;FZ11HYnwt:",
+"Mb]b$Ah!pY*V!zZD!.ae2(V;MzE7*()?%{au{!J5nHl?u%1uzvbpke$RRWCF;evOJk3NT/Z{3l]TmqT3-!+Oj(1g)Ez7A5geu/bqY,ulN@M;R/AV*$yM9{RH",
+"e)GZ3{Jm(@@Fz?FyN,FCz;:M%+*v/-zvyHwmy@T:NvA%?]+TlYpt3:z5V]za(h/y@hzlGqGJ3N-Uh?~atjbgD;:qw99/5R2n7e]q7MhnvAO+{7nRm1t?4].,",
+"v17*h;~EO]H+1{wt%y+GT$~5.hwO7AvOn4/Dn@V1OYGg-U;zTYNntCnDAz%U+{YTn-R,%G:V.Vbh/~-y;ej:1FW7D+Z;%tYfO]]/OMkWfjpeyaC:g;VC1GVH",
+"@RvlHTmW$!{M%]C(3UW;uCmf.FzXwCl&kD%~D;F4b,2:/n{$O/jDGVMNlRgwCpm%nmOJbM7G4!7OEzOn9&Ov(ZF,RFee2UaUz*G(tJZumM]!ylOFmfMMnD+!",
+"a-:Uk%l)5vW%UtwDqJ*]F9j&z%X!y3l.WXf$E?waa{2eAh%*Y.!ChljW;{~]TMY-qnyh-yztVJZE39*f&@yvn+A]ef]vahD5vm$,1F37FCOeU*(lC)V$b@ut",
+"lag+@~/p(+W37?*RJm)R@]l5A1@471v/!u1]l:O!tC-z~(GlAYg(Nf7N,9GD&Rhzgp@/)/E+/]UXl-&b5*%?ey%XEh*R.Mj].,Tk+fwC~allCT5/he2!(:ut",
+"N&.huHEy@kEZ+,(ah~;2.-H9f9MMbT$b&Hmv&bD$11+)&Vg{-p(mG7$*nwfbNUHzyk+~WkVNw+,4*Ak!/7O-qY&v7q;!kvnl7twZ!HTmM4vHYtv:-RjA/,m]",
+"5%]F1JW@75jOnt?v%y%aeEn*tEfJn?!MR3mFZFmNa@f@R2?,g5!7aEg3y+aq.CM2lNgZFj*Jz3b3u+2%&?jFZ%.]X@JXjqjfq5$1DvttEe;mEWg4T~l5@49m",
+";mbtjFC:kNeT2MqTV9RMyEJvANWU@5u,h]U7Z3C9WM?9-O1gq]$Y,qZF&Dn]ZAtqCMEnb7-g(F]/jDZOFkNMm(w/byea9(N?R@jR2aqy%R5*;aF{!k!7tnEl",
+"?*pfET),UlH?@AfEU(vt?XpwjuYvZTNg@9lAe5]ECvT;F1n13Z{)t*wJE]z-5f{y!+vm:!Mnl!vuG$M),O1RwD55!tMlJ,wRk%FbMR7a1Y)w$$uwpXCOwJ4O",
+"tC~tXVv*Xkm.Aq?l?:R:D{:O?Zpe2O9?A9mgw3-%JfM~5zqa:(k?+@DpmEUl2YaJFu:7bpeNEgY(+)UhV-1yD!&U.(F(mX.E(J@jublaX9bUb;ODlj:v!FH/",
+"HbNUR)TwX/m{MmqNDHp!zmkW{eVv@T4!Dz4XMa+A,Y52Nt4vgCUenu,ME$?Du(flbN]T+g(5GD-:GTDD)p+DR.*7p,k!hJWO-:&b$9V/G7ky]&DC*39/Ye;/",
+"D4D(wZXY+~@J!D,TvM2R97Va&(YM:ww?z;.:,Ab7)btjV*E9Jq*fTZ@bZWeFZN+7y(m++R4U)7%l&%X;lyAuA-+-7uyn1*R:MAt2A@1E)YMff-@;NRtpRe5A",
+"uXz)!k327HtjJ)!tCf{.bj;4gH-ug$VD;$EJNnVj@NC2RO(lqneX-GfDv(]kR*(pMYZj7tG5RUUMO1EujEj47@:$,U%Etz-,F)DH]~@&g&-$+p+TDq5wp?mJ",
+"yf@RMfgCgHA-{lYX1RupwUyXwA2)Ynh.TWREeg;?vpC{:U7O5m7qe~ut.hb5YH1]{:,-/u$mjqNy1{~4nG5z*X/kOzvDGUFJ;V+,D:b@A1H;*{Ujk?(]Tk&]",
+"NYW?%zUWvOa5?;@za{gE&TZWpq{(mq+wn-T(1Tp.Nyqvj)mvnybz(7Uu)O:-(@E(CX7{g!EJ]G4Ha,vJaqh@Ugz!hCAqMU]AE{fjD/fgb4F@-..5y@Hygk*k",
+"{uN,v9/jM/:lN2A45J+H$:?b*R.U%aUW57Ot)yzE3E(-/GeV7q/azfOz5zOYR~vY3(UgG4Yp-{Htj:H.yq/7{wN)yM]G5~2-UGy.;N:k-wRN@DJZvg{Ag.@:",
+"?5C;&?/p]W?ANb;f;;5Hv5!vu1-/%t$F4wVu/@lC-7/*CR2pvHN&gDy*tgy~7tjD*lu{yAa.;HC?-7b{$9mh,qZJ2v5HqEu{)@7tUn5.fC;p%@UXF:h9Rz;$",
+"w:b%!tv.+nnqk;He)(t4zA5M9D9bJVM&ga94/@Vt2Ot+//Jl:T)fO.(,.,nMuqgt9Ce!g71plHkHgTuOl]v4u9W%leYZ!V.9:&/.Jl*!DeW/CVp]%5ODfqF;",
+"v&v@&Vt+~-vhk]uzqujuOHqMO!3+E.*nkuw?kH,b%%y:MD{wFFD+ERmDF;M)RAM1t-7OXhva-$hE.O2nA)]D-AVy2gG?F9y.p@)wj3G?wFtpE@uM,uNX!n,f",
+"p%]+&5kXf!!)tV.y5gRNaFOJRE?ka7hf/u%)*!F5;XWbA(~CeZgu/TJkauZb5&ZZJ?tXH@;m5F52*lGN3q/E-l9%q-%mw?a7/~&YE??*,He$JCX]lFYmZhAg",
+"+,DqjV]WZt4{w%:Z?Ok9*?;GN2EE.)V$.le(wMbnmRzv)M2*kO**F3&HnN9aCkeE~V(1:V+;G,!Um]jON@u(;)y4&bMA@GM9bG!/uG&YHWUnF~7jYWq9ZHjz",
+"gF*lTNU%g(-*OwU:..*zT$l%*q,,yDefve@(E-Y)E1Mf7kz7VwXWDq.)ZUF)lOtU)4REDAq!?/*/fl1ehG51!!D:?y$%%7;CzTJJgOA4A@)q*XaRF%?FmHM3",
+"UETUVabgMbuW?4VHa%Au-@.GWVjf//;gW$n+!{-TlbUWg+tzj%()/Z]Ahlz5q(u+?hYq:.z~,N-OM2hg]MkUzDz]CO13ZZXAVF?5vu~,1$,(h*(2!+2+4EXa",
+"Ov!NH1EDe3:g@(Z:Tv@Z*jj,;ZlkFVq+w5z]$k{W45+MUFnt$2e9,M]2wCZ?V2]~NDN@+A?9ut7%:yGjNWEjfEfCuz2CjpU]{/4HzD7OD5{/pU(jZune2h/h",
+"],Fm~/1UgapA-nvjC&N!4/fppCU?NHVJa4]pey,3XYF@VUj~F;?gf73(fznv1*(h?zp.?~.v:/V9m5+{t!zR)v!$l*Vk{(JO./3p).%/34wYRh-E{,D??tw5",
+"yA%HzOF]Nqm*OyD~D-f$Mm@v!$C/p!ab7Mqa5HkWvn!a!eHD$,epUjtnuEFa!w+Aq%;eRJpwl$eMJu~,Nh:n;bMF{Wj-WzbwjJq/-wO:1qqwn+ly{t;4JG3$",
+"a{YVAuZ%O/UO?gR$%p35vyO(ET/wA&YtEC3uZTmHwnOth/-F@zW%N!%O1zuZjY+J4FEGO@tv+W.]u.(E1qA.ZkT~Z*Zbjq$]:kwbaHntk+51/&fwZ%J*!%Va",
+"/1&M*OhA&3$fy{M~O+fNG;;&wq]lf.)MFtFbY!tRyT2-5,WAkR7y2D*MFwWR%y(ZMN$zauZC*:3Y.k;mX]j2){){ZAG~uDFqw{XT!&@%*?Jp9y&//$Ctmvg{",
+"]a(pf-zbmy~99v-Ja:nuhWA+U(zhmfeN%E+%z1jpzX?1nqXg?]:kRuE9R/v1a]1mzlk*)N~E$wl7kzYD7V3l&z?wFmDEAu+1bYCj74VVtgpzFNJh2Wm.OhGl",
+")1*hYDE1+.a]h]-enJbJ1]kpA.%N$CekvGfRmk*Y;2W/5eA?w*fY+N+:EJjW@X%atla2pR%Xpva]DbMTW?5zy5eq$z+5pb!:yj+~A:f?3*t4J;?9O7H4!f,O",
+"@lqy:*D1Oav2/{zu7gGuCXYp]bVDm;RGUXY;3)R/fTEXWF:vg7k3HqtpeeDw$m$zX+pHmq7MJ5W!%Myl{:1Jh!$t~vTek{(UF1/v]R?Ub2n);UlMh$vbjDUb",
+"5aVJzhw2:5Tlz~97bF*FF5g+w{V%W(wAZ+2DC&.4/kkJa7U]D(b(MD&,vJhFvD(@55jM4gM+.:TZ9qTn4wkaEmat9/w{-?*RWwAg9JnV{$$*nT2m;z~RtFth",
+"Detlg.2YyZg9z]1tXX!Z*f,qVjA;zv.!,GOz;tYR{@,WTAybWF@k,XmkkU5{FF-.E@U(5]GH4.~Y/+yf&V,25t!?3aJy$)V1)(gvw~h&$k7AFp].y$fOV.]O",
+"@5zUJO.)+]/l]f2{/F7&,D{{~q:1@?):U$?{X-/v(M24vp{?qbGRM,y;%4lWy!fpC%vUq&!hg&5*]+?Rlj!bZ.TAOqU;(OC-uX-+YUJ9w-45zC?kt?5mw]$!",
+"~wh?wqpZTUw:qwAE-5UzGC3GTbk-$@,-yNTXX~)R4Zt2y~9O24D{w1,E!::*3M$HH1yONO-*?E3*TYN%&X~GGC$43TgpT%eH14T;lVtG4tazfp9;h?GW{?3$",
+")G@9Ak2h!R){-wey)gla5.f!ON*jly!!$W{E$J7-4,]Ay]CjRly{XAy$VOElplyFVjVf&qX:Y%&O$@bmAR7/.;~G2zO.7]Y$Vf+U92uejqf.+gF3f(.y+tJO",
+"G4lj)Cpf&hyRjHy5v-]]tV)!9DWzT;TDvwl74W]EyO$E;F%74Nyjv$W?Vw~92OYTM*bZ1uF@y+X{2fvm+.w]u(ye4hXhU2t%:yM%ek!m{UfZUV:-Muhy)Ult",
+"C2u$We!~&+(V{k{~9~a1!yg?p;T2la$zM1j~z%hf~DGfC4EGfOD9Ze-,()wl3?fA$3-f@@,jtAe73$a;@a)tjmkRkDhHmwU9uvv2Jg/wmD-lp)3,w1mb!:jf",
+"q1D&G$n7@D.]kM.h:*15h!UT3(V/-X.1{!7Zb:.]VW{Z$(?pbm9bZ1$CZqUM,5ua):]9THDe;h*U)!g@M+5DE]vm(j:RN+k!!5?mDn,mnHb?URj$VHn-3?A/",
+"fklOh%gmg2+259z5%%Dttn?X)q9W%qqMNJJZawu-Cbk*@Fn&gew*+9$3zh+v@2D9,5]!4lAA1XG.wg2TW-Y2Ggb1C{:X&3Cy;n3y9@w.;)fq]FCU~nY!gYY1",
+"Gg.k3f{Tp]Z9DJ3G3qp%v&wv;zD5jA1*T?v54z{3TNVYq(vW3*9!AbRM+M%4fJ5XlRO9),jaMypACEGy%yNju3OuOWDDvg{fy1ZV*$XEhqkH9q17+g5/vNV(",
+"$T.fg3Y(2.Eqvf(pgqFw?(7ZHyHT:*$J?9a:nyD@mEu:qv3ZFMg2Vv/;vt/-@9p@JtD&:%fuqMf@ZGw1j/XXEHk,-:2.C1y?ez;lqg?J/vmny@Ye(+,FXMO]",
+"!.Z~)HU2)H4FAAjbF..%M&2.w~/-XCz9AV&J&.3MRYte9,)+AFV!RnmNV)9T45A~@NZ&V+@CA5q%JY7AF21)yl;t(+&m7%~2.(gzO23?neZ&F9tGMNEkH7w:",
+"5ylVq]M(]1DFh{phg41fj!a?AA*@;p@J?.t2ft~X*9Y$O]~H,Y3.9?;7hv@EF$M95HbF?$eU5!fa4AWvmT4eeHM,p;~OtG]Z*GvvZJkG{!(f,ny%kC./Tu$u",
+"3M4N.2bpg;R7k3-XZ!byhz/y@+Og&OUE*TTunV4OwFueUm5q&OA.OvJW:?7Cg7HG+YXhu@3;XVaqltT]{Y.94&k+Z/$gW44~!lvvCGGAtM-/,R3XYkqFEMC,",
+"WwEZW7Zn$:$&(wt4JpRjRY5;Uun!u4,gk)/yqq$MUEV)V*J%VDG%vfn{u)U$hWRn&qh?k5gn5&a-DXX*mbCz41a,WF]*jvejvFC7g:CZTeHHe{jv42U4W%/u",
+"l-]:WW?Fv]h.OtJjEwG+U*A/RUF]Z?JtjtU:tkpAfGbq(Dh.({p&R@VGZnEb:+Uz]:1w9M,+G@9u3mt{lEah~72&peyFfhW@3OmnWUYy$Elw3Dn9pCywZ,a%",
+"]bNpJj3{a*,,Wbemyt.,ma::G,kGu@lw9bF*abhFJj-!(CD*DyCp;{eq/k5n(q4Ewv5w2O3m2Z;?FXV7n/mAOZ%fFFuFUa@kAeGMEX2R@ZHV(O]1he]OFg@w",
+"Rm{ZbHX7f:HkjazjkUut(lJ.RXOZ~q7MhFHH*Y9?%%7h]wE-ZJ1.:%fp$?MU(WC2JkD5);929$C3zvW7vf+Tg337j*De{wb..gu:zeu~)-3am-w,/UOtnU]+",
+"M]ZVb@UW;tuDD5Yg@9;@pNuq$:DY{Jk].2D4Tn4llh!XtA&GJ]gAq$9.NVZHM/mm5e3C)j{*v/&lCy:gD7]bY2g5AZqEYW::4G;CZ/J$9jwtv4TM9~JmFJ2e",
+":n!{3z]zft$!Vg@y2z?OwZ~!J(@ht??UE+,%22.&UwA!?YVWv%E:$MWR2,w2~t$bJ&;HO9MRM!*a7jC)4]l:]7,D&].:v~vvFZ&:?N~,WWT@byEmWG{~y]y/",
+"{W!$!UXjp/.,W7w;?ENFzFJT-MV(:!-2ROemAmE!T(y@py-9TmjwZ/N3.y9/57:!hj{$u7(?]D%qYGRmwAR5OVw$n)$bJtFO/kU;Z{wNq)p!$~XkuA@eD+t+",
+"5GN~YggTzXuta+kJ1CFgelj@5z2%&YTHRzqZkOW7zYFR&4k${&F4(N{wv~V5u91mDvXR1N@yWEh-Tvb?m,f-72t~;e*p1jAj*XXDbZN/*CW%NG9lEF+aU1Ok",
+"@W(9{gwHV5e2,jbZn17&.Tt+4?yT+5jG:l)GMHNp17$@n%~Muz]@g2..nDvF5UDO/gMW%@am3N;2]Ej?f]9F+uftTZXzWO%;$9u1p&?U(vG2{~!{HzjG*3@e",
+"Z$TE@?V)qHDbfp~@uq@mGgg&ZWROl:yRTA{vnAl(,z?(h{!WHWVl]+J@{+y(ZX9w:HDlT3?OJy,)e@v%X2F{b1H5.vDf{GO9bgqY!JnO@nmkZ+k:q$v@2nlH",
+"@*qN4.FJk(2$75+AAwuq*vbGlWvH-uU1:2-YufN-VFOq*.u9/YlU)RwXNH7mRaEJ-{AClOvOuHn2eU{5awaeqM(X&qThkVMfJ*R1GZEC;k51AqV$$EXMT2D{",
+"p@@4YW*{(5tTGgjW3EWkFeva!HeV~m/k!9TeM{((YntJ95FHRzee;ja)y~-h3XZYCH~*:t4fT&Tla:NXHZeqX+vh::ZwtRttvfE]wkY!RX%V+@7UepV5e:!V",
+"Zz3Afy:gg!GR4]lE5aWqJlVN{@eHku5n))@~:qON;b&Tp/q$VNE{X@eJw-y@,&la/Z@@/?eUCJf?J@/{tO?,.,Hy]nhFq)3y*wg+mDJmGwjM5-5(m/l$zw/g",
+"hX&CDVl?X&F&9&CzV)$GAf!uh4uEfGTU2H:tnb3JvFvO+mk(bE]hb(Y,%w!Gu.~w&m{CZpD,y2Zt+%!Z2lU5O{]1~w?hUY;FwDthlVt:OZ7qf-Ju]kh+mGHF",
+":a]jwYu.t.$p(q]VjHuCfWH$Ohf,FHF!v/F54/U+DCGX@F,!pHMbJNun9gfl{gD{k.(@hgT&.qbH((weWfOJn?TU9;e]](5*/zCk!DyVzyh.3u{X.R9ZuH!V",
+"YfU:J%.bUM-1(WgDU44&@j?kgj%%EvmknlHg2h{Y$M~g.JZ2,beObADbE~U!bM9-pWNHV5Au1Gf-vA!EObZ%&ep;ww/.3UHWf$!?,g+beMnV%zM/X)z]D{2Z",
+"V*C)&$kDuyfVk?CR/+Afj4%@RTbH*.z9mj5N7pCVAA?lq-vF5-V@buv(Oe%4wZwV!Yk$hTW9VUzD5G:H2&ljnz(vOhMg)wXX:RW.Un:D?EM,+7g,~@D~k5.@",
+"7b5+Ye4]hpeh4e?T(9,f$v+2tz)Wb~C!F3Z?gz513!WG5VR?,+!tTlp.Xg?g7eAhm,)hw.Fz*!X~qmUl342ln];*nY@7RV7w%1O]mm5{MT,Dn&NlNt&.4)fj",
+"w;7@N%%U+l){FMlHT9yMwN1lht,Ukqwl){@hJGU@*f7a$Yhf)mHJM-Nl;q3.p~-Th+X~5v.nwe$-m~yCDER9~D;mU5:YUyfFkCY%Cj(&?-qFm@lVCz*HG,]D",
+"X&,p4!phXW3.H$T(~9y.?)FnZy,n$ER4tg:u(gC/a{V4{$@F*w--%*b?DhZpZlwm.uUG:j]HHUal%]J2UVbR@AmA7pzhzY;p-MtZR$9DOj9b1JZ)XY,2Xv7G",
+"UDy)hn51lHp:U,j$Y/jbA%{XvHm%O*yVDg,%M/O)*Mn5E/52l?qgtR?z9tGl4vzJ/F;T49J3,$)-Ae+{(*,J,a]9+euO{@HMW:X,%g3HHv*n~JuuEYU+AZ!v",
+"ZaF,yfZ%/$W!).~w!1,*;+W9-7JhUN{/w$f*&T2V&TuR5R%qfyZu{XC-R*JYu.vTOHE1D(F9O,$1eD)e$H&G37@%5f(2&mpk+Z2]D7{X~q?-y;D%n+j71%+-",
+"1@+1ZUwtw+Hv!)1uC@27t7&&CfMkTq/vT7y(4pu:,,HOF&+z7J!Guf*-3wH4T&Gq/?*X@kbaW%4k+9jVe!19me$!ba!$M?)*@-2h4bAp2Dg)ykT*eOTU1Fm7",
+"alG@2X+t]E@5m3C,Aw(&2a?hgOebDt23?/k!]TfVWew:ef$A4bzRA@jO.{1,R2EO,JY+EyG,m($ER1M~*YRV/ulFfkCjZ-v3A:WeRG:O/)5kuzy!gqny&z{,",
+";zp~@Mf~XRXuYtN1GUU{.e.zZ1bF5zuG,kA?jTuF1X9{GO5V(t&/pEOAX+mhGEXDRUe{-N@b?k:(JngmN5uC5zhF2+e7HCl]G17.TzA*;n{yT9fhhH]F:n/~",
+";tf:.b**;N%21bqwG3WNUq?Xn7X*p:u@bVX@zwbqJ2Z(X4?FNlDF2Zk%q](]$,]AV7y5.q.5);4W1WVaY2U)vJuWVVj&lN](1by(/fT4JhbqbtU$Ey*O7RR(",
+"Rl(zCqMmUXw]va!Uy%fzUhmqMp+1fz/(?-bNEAH$VE!5@$wMg9,$h)qybfjHFv*@MvXY&Y!l4@W]f]J9Hv/DFauZV9btnqDOYFDfhJv:ueRU*ZHfHm.{(vH$",
+";7MOC/]twmDX]4&@,vn]t,Ajq]+jfJ~~9vmh?Dm2Wj+wEp*NGRtafb&p%H?AnE$7J*(]vEupJX,u2MJ+!h(m.F/CZzmt-,CXO@?eJAFF/YfelwEH)wE9Ymw3",
+"Uv~ZE,{?C*U5@C1vV9j&Xtyzl7YY~T-7)Hg-*2N]j4;%YzbjwhEY.w/,Wn(Rme$;q2AUJ@3*a-U)W!(GJk*vRG1q+U]4%&?t,z!)wfqW;3&GYJ2naV)JA2VT",
+"GD!hm7AJ1;y5gb{W4(@AVbO+4!Gm&N$qTA/y9TY@k4$FvRXfT%7h!;U)?yp?@2vX.j{&9A]YvNh@J?R$:f.m29OC&t,RGDZHYua1bVCzgvJm+&2J~RM~UwpF",
+"WY]pZvj?&)X&Y?l%D%2YGAD5RD(A!]e;.tuvg.k.7?5?WjzypO9qGy/zMyJXX7lHHEOz93nH,w?~CC;~Ya2-5:Rw]$:OT$-?1u:OX(qyy@&OFG!Y]k/9/51W",
+":5*44R%{AE+,F3.]l9@HlnfADM:;v$H.Jpu${+N{~-eeM,waa!,-):pem$j1f,DED1FAhGU&;T%]3E-pOm:qjyY@.hkJ~p1N.nv23Z4qb;@kT:HA3UAM{MkZ",
+"ut?,,MzgeJH,?hpH.!.2?g)b)FUVtzf&;tehY.~-R!+*p,MYUkA)MOh4u*fvbka*2W%(Vhm1a5uNFmJkD1H~;vR%2ZD5JAY,w?$/CH~@RNDe5pVejT&TW7l;",
+"~lDNUOu$~Gm5{VCC&XuYwfM;:h1AAX~@!m1mR9%!*q41zfC.9CgTgu24G($.NG&FnwnqvwtvFfft(AT*@ejC*FFNg@n{uWWpAWJV@~zN*FD(tqhzD@)/euaf",
+"f-ez]UUJ$4]Nw1YND1hhCq-tJkE/4n&Cu4RyN%q{;%3qA4.5y/+VtYC-OHeT&$?n$(qjOHjJwf@n-1k+z/~;OfTMCJ-vT)kAp)W&a.uwC+/-&gENVUh,Cl2m",
+"WglT?wgw~DT3,yAvX@f,/J.v;!fRqgwpj5Wq)Uj*7ZF*qm%E7bUR7{aV4h-C($9vA$O!4N;()5l/nnFAzX5aW9kj{3Tuf&W!aUa7FgY$TJefj*!!N&FwvWZ!",
+"jq9&X!V{z@O+q~%O;%33?uCNC*Ah,Zuu&!]eb5AO1GCNJ*1(;@EzqRk{v/@UffYX?h:4l,kCG!y$a!!leM.G(9JU&O/XOtuW&h*+UR,Dm1qbAwwXh(F&vTNg",
+"$!/ufV%**CJON5Mn.@,4Y%O/7~XN$%1?5$h:WY!+THFznM@Gga1G!TyY)))ZnH24Ne41:fO-AH:H@m~V)zJVV9+2eRMX2Gz)qMlg5/$2yT1?fEX]!/W,4V;T",
+"@p;D5WCe{z$(4M!R{NN+2OJH.*2%.(3R?9FVGgV@,D/Nk41+]%tUC(2u@FMDZ2W)T*VAmFp]qNgl$tz5ZaM*,Jq.+k/v9lNH-TeN3pbhfhgjwH;Aqv~+C.ZY",
+".))wA+3?k.Z(GEq%/GRZ:vt&Va&lNlb:-lbXyC5!D7~h/4.n@ev!v~?p5ul9~1T!/,Obn4(TZWbZGW,%XjXjJhONFkw{C31f+~4k2bywU;.4fOzuEN{9U+gE",
+"]Ey@]qD?R:M4+nqX:NjA5WE9bhy?*R*4VC-DJD,%*%ffg3,tOAGOn:eU&:e1J%@h+,NEZM){kR&uF(E1ACXWyZk?!39G/Z%D]mf)2kyJn2:44A7GammtG&1+",
+"H3]Wa@7;U!/3MHE]Dyz$j!1WCTJHJTVgZ~hT,jW:G/u(lDy:3.?H7tWpn/kJt7F**]ZmeMa/wHT!V1]ef5m??C(!;mD,UW&E~hvl@p/@{Vt%w.+auJCnpmUD",
+"5Ze&gfg4A?;j!??(njhpvHGGWA+@$AF(3YHEWp@,9hNY,gUqV~)9MOf5!*]%jWJ?f:wDfq1X2XND)vvCa$/Ne(/kp.4H)YuN,:D.kC3/gU:.eDM:.W%bM$fe",
+"+RGm5qOuUmY4aW;ff)HTMqmVwb5-YFRy~vfzt4HDX:511z$)f1p1b4Y-7m:Wy]*FN%)j(CV1e*yfe31-h&f*ezj3YM35!FY:v+VXGE3*bmC?nC(E]pzfJW$Y",
+":t]nZ&DUm9~quN:kbk?---{ggv+h{MO]DmVXFmGfFZmkURaUy-FDwFzlZZu@Z1Z]5DzeJH?NHq&/amahn*lqG.pG~:z:b2.Xb-3-vzFm()2?&29$f.3CYfkE",
+"(n*W!WE92F!VjTvmuaZnJE5%&zy.%jmXX5U{VJ:3.X1N{5GF!Y!Gyk:717v$2EpyG+]Na+%kw,OA9%+nE{DTJh~v5%qw2TDg*M-nG@G%uD%Wg3294CRWe9gG",
+"-C@zXnV1mD$3Dkfu9yDEDWy@]27Y9Et-AyM+zUfqn.N/%9Y@!zpj5/.2XE{)b9YGq(2y$qtkHOE9w5lq*kDqZGMmRzgO9Wn$F2~v2gk:m{XUkbDnY]GmC9$g",
+"Y]t*!&R2CMz,4)Vht]j$H]qanlm$gG:k-+Y~+%bUEf(EC]&Y+943Wnz)F]C@ugn{&:!72yZGAV1*,!fnp!,+Ew7{ey35.kO+g;)~h,~Ry1AA:UjA!z)H1D/m",
+"Z~pHfFk;etayJeZ/;R%fCuz.l7UA)wbt&qDku~e574HT*A$/Tqp&3E+$mpX3k%kZEANOf1%-]Ut97.*ebD%Y;w!71@DHt9,,FNHywCyVbDjl17XHmbl(Z{H2",
+"Yf?z9tVJn$mJ-njDeZ.*.5++vp,q:XZ4?jDOEa/ZDWW{h4)+qm9{CR$jtm-jC+MjE@wy%(~?7&?EjEm-%eTt&Dt4+tj7u5YYX9%v3M!jJm1feTWkC+9{]DM+",
+"Ey+NmqlA@%!;OAj3J2l3&E]C+y7%@/W,yb:W:Xzf~{.~?ulFvZtG1qTFpE1Ge9Fzty+9W&1(RyTl4/+X4Zq{,%vODAf:5vgqFbgzzRyD(g{O~RF*Yuu9X&G*",
+"AF9knk{NkyOGy!f@@l)bXp$~A]jFbeWuDURkbje3T@Y4j:qq/)]Tt7mfA*gp;hazp:-ubT*ffp,1YO]yjuapeZ/,,wX/O?&R9j%OWwbjhR]gw9$:n;Z9kAj@",
+"3%YWaA%AXOA.N%m)q9lUqhhCa.hljf3$w,DW&Mh+~]T?hV]GWWC3@$Elj!;hXH(7uFbtzawRVG]]lObl$Y;$Gt$eO:AJX,RV-F5(q:9q,wb{ODDjw?h/GX%%",
+")(wnh.RfzE1v&bRO,Xg?.zXhEe5pvJR4zE-W3FNe!2k,zau,CfZ(b1R9yjYZl5Nj7AH]E~(mWgE)tlOw7Y7ehJJEwT.~G:zFpDJ]O.Ay9@%HCmv-3zR;M,Ae",
+"9j9YT+h9HM4OEXXWXYH!g{+1Ff7!TGv:hAC&nhzyhgV$N**n;f%!mWf~y(j!;*M:-7J-v]4XO!uZk(XeXwXE2V@E){Ghtaaw/z,E$vpF3fJ)XkXZqZlh2p%@",
+"uR?nbmEUReebTpf)u)JYZT.*qeuTV37ylwWA?DMR/-?GO.h@(9+JbMgOw9J(k5:JG5J$&(Hg;vZwZ{n2hqMC*R4$w9aTpCbjTEX~+ye!J+4CJ7/R9)Vv9mz$",
+"GHFvWCqTYM.z4au:(jg)(U/OqN$NE%pFDfVu9mw%l,t{&j&DNj($m7-%emGftG-2R~C-m.?w]],ayY{M$a2U;{jyTj2h@$!9v+eVk9@Dv{hmf5U!F@;ket5m",
+"ul4wju++zt1f:G!zjeYbR*Z~~C7gVYDuhNy%z?+u;j,e77:9m*pWnttTV,v{~qAmEeu4V4U;EZ4am$uXhzD&+zT*3%XvTu!g?2XgfWe{;YgwNm;m/!N7ARF,",
+"]H(+zA41e)e@h/?/uZ?3(!yGp4++?H~VXzY7Cgbh)5@t]?b,%aXzl+T92YE{U-tt]?JE:j?~:UZV*{y)!uX5/U$]Z~m%eAj5*.MVgE{D2(7p14Hy.NCyEJF?",
+")f;GV1G)MzD*M.yk9?]W:uRqF)J;!+ztVD5*abb3vw+MXH7A/lNyNWO)N9m-M~z7%q4wNn~?,aN~21leUu:pu]~vwU%$Oft2uwZmRO{bgW!:HCph9+H(3naW",
+";5@)h*ahb{U+]]:N!EC?X7g7kfG5MYj!NU{/EH1kg-JY5R371pV]]j5M9a;CCVz;*yN3+TaJV9m{fXWA3p~Xty1GuXFAMCpW4WqH4A,gun/a(5kNhzEWHApa",
+"-{bjp74ET.!jZaEt/EA%4DheC2)E(h-E&ZU3jG!t*%%k.HH%zqyZEJR/,uDD(k3;;e42Y$13A4J9]v&&Z*qghbY$uG!M4!2FF+5&Nm7V5Vhl]aXk%nqRVn*.",
+"329@/h5X&*2jw!,)qU@+E-/nb+-pTjX,1uFwN~2u-]O!lu?X?~!D-UatHWMf+qXXGDj14lWRAE3R4N]12!zgmJ:9ZDk$t!f!hla&G~,nZ5*++)$:&G1hz(@$",
+"wV7R*O@~M]yHOVWg3VbuZNTnbk7NR15jWRqH(9-*%O:z;24n,f,z3%nGYb?-O-v{wEEw.nbm.MzO:7vXeg4bH7Y*Uh]tl.f1bj;]4wO(bFVD{3E/j5ye;H(2",
+"RR~bGV@(q/N4T35&RHn-;OYFlG$V,vl5lV;tT,{jX5NXnyJG!.b@n/Wp3y;t5:!DZVZ:X@G91D9qTe7@@yU,-Vgl@wa+et-1E3qVeu@{X9JWG&)u,enYv&Yh",
+"tm2:YZXtl1Dehp5f/OZAZ&4jl*AE1D/45vfNyfRUYY&~Gm]wR4m5DZ2G&5VkM!%h@Dtk!w&Cye739m%()b/JH$9!N]W&tgHn(th;7*A1OX%2$.OzCl$zX!jj",
+"pA*wh]FW4N+VWt5:Oju3Z)NRb:AFk)hmu-YwhNlMORCyHHk%OAg]&7mNZ9a453T.mVFb+R()F3hkkCu5]u;D*+G)vE3TwMvW:2-(CUEGkbv3YG:4jRfjWy$]",
+"qX;UqbJ!5-luOyRtZkUy5pq~ggO],3nDHfDt$a;;;9Az?Ej4*enp%~!3JHZ$1{AeOv1aW*J@9E+kV:TMmg%]bCuY~Ua@3Y5a&?g+f@9JX{p($m.U&k)O(!zD",
+"FFG*lbW]zp~]CO,/VZaM2kAtk!Cfaf]mOz*+%4h~)bh5qfA3;V*Gz~V.+!D99~g!({EU5%?3hq!M%]uv9@7$97kVafnF/j1:7ypMzAT+.9bvvgw*j!jm&n3q",
+"*{]tfyWG,;Ut1]?1y$.VZpGwlp;%y.,&jpn$hgj{@efE/kjWTpXMJk41zD~yuWG*~Fm&kl74(nUW99UTn+lqW$jTZHj?(TeFy$yh&ag:4%%lb/J,g!~N-C,V",
+"pY!)TR/yOuU1%Z&YG*bq{);.NkEkWV73RqW%qw%/uaME$Zf;mM+hjACtyabeG~1/v:jnu)9MhwY(]hUXupX?nMh5?T.-+UCv:eR%z?D2R7J7eG2Vwf4OEuug",
+"bY5R*-pCzg$yG%VM9lpO5.hm*VmH{+(Y*WCv+Z5vt:fnFE(m:am%@*3OEFj4RC;y*W;GRz7HXW-Wf9bM$){Z){~7nU+E,,Abgn&%~yhGF:O4V7Ofn&w(~uWJ",
+"A/q:Rym+VGq4@DMfmYG%4/WDY@MbgRW-1&vWz.VOgv:wj)XUyzp+%nA;3aDC&ey:3l(qkuA3XA/$bpZbAGM2,/p9AD?f?DHMT.*:JqAD$]W?+!@{A7-A?79C",
+"gG?*e@*b,H4)7;/hWjf)*$ng.u)j9M?%~Aq]VWzV*aU@:5uGUFT(Y{5)Ch&9H]y+taJ...a7&:/DHhwfG!231O+X1n4R{YT2Dlb@v$EMmjeRDU]EbTYD]e(l",
+"UDq;en55{baagjbwwZ*257RVf1A?GaV~(9137%E~{EqkDRAnl)N!)!?-H]Oq2m%Jg4-yj;AkW2aEwa%YafW&RRkue:?2v&b;*HJjvE/5JZlkV$9Fk;*T),ZW",
+"&fk5)z%-U(4Y(9X1yMq%kn@O3EZUqX--3eM(f/C)3CNbRnbDqk5213:$2OX-DG;YGftX@T$U5h+)7CH15qOzu$M4vfOq:wY@v59DkkG&4T-4+OU%l:euH$Aw",
+"O5;!y:C]EzR/?U;3W{.)eq$y/yXk7!ef(]]+Gp*&4,O7j+pjfq)k?7291*G(&J:;,m?$t)+kHq*!5/hU$unA~/:EVmXJ+wVG%nh+{]U-FMOF-?fk+A$3!gp,",
+"45m1UWXaE?q)vn{5HRT-!*y7~lJ%hMf~~tAv&kRD7v.NNZ(%.J*$l;m$X{eEY7Cu{mgE&$:5J-EuG!]*?kgbAa)7t&.ZWy%uaN.FUF]h$p3~DfOE.uuV4-:W",
+"J@((!GlC:1hahOw&;g:-D%-h~kN.%Hbu!e/N3gRgbgC&5b~1h@7efCln1(~(97((Wu5tC;H%U@5(H!]C,%v&O$]pOka%Yq5?bCF5JT!MnuJHGwWqt+1OZ.J)",
+"Xm*-RY~5$Wt79,)@*?hFlA!hfngj-pAtA~Cv:b!:V*qX7D.a5pm]m);AV%XN?ZGRuDC?$MRvV~hh5k{%(m,,,%T{/z(EF9fbe7$CpZTanjmb:ah(]${N*RTu",
+"?RU5*-wDFGEhXt1]9?Vz;F~~bJ-uuE]t4jVGwN5)vT)bjfgM7wj)F%UuH;5bpue-V*;M-RW&gU9;;Y1,Clj.jYJ1AkhwjYWy&p~$,Zz1:,eT]VZXjyEGZ@%k",
+"g!C{kRyO4%Ojt7C.AbanREOO7Eph.pZvOl3p$,gET]zw(VbV@!$Ep{(+:w/pvpUypb;+u+wF2hX*)hl$G12Z-9j,/gUVE%E%t~U-@9kq!kU,;O?g4GC3u1&.",
+":m,AG;!]!7)M7V)7wMaWzl,XlVk~uZ]:yhtFqzHXCkppemz,-*1Z?gf.%N~t+t3/]lqw:hR+2?p~-!m*.m]7Glj1wf$legf:Z7$;7UGl:uCJO13nXT]Wtv9k",
+"h~-An22lh,/C+Y/9E;/w$:(~D4jzN!/Tn,D/D9NMNEFae+FEm$ZO*u]qaO!vf?H/alOH9~nA&yH4Tu1+3T5Xe9;Hu(-V.aXqV,aDaXZbZ&klujkhXvbAg9]/",
+"-WT?-{nOU/;MUvHNyC&jabhNMG{pw;k(:NM(k3:G$bz])T)1%R5q)UunA4($:9N4%Wv~U5,aURv!7%uHNACe4]h&]D7fZ:+Uang5v$]*:YvWR*+$j%$gMD~9",
+"l1CyC3EYvnh+OJgg{RUfa2/hCnb,{g.;:*n9hpual:O)jE$ObZ&&()peU!ky4Mep4VY{R5FO,m&wObTpy7%n(l2)zapWgfXmnV%z{,11NAqy)JbVbWq{{!{%",
+"mf-Fp(h(!,2fU!CDR9Z.tt2CATV(m{E~G+tt;3w(?Z{C%)pkb4*-{qW?Eb&YA@D4JNJGMYZmCT1CYNpJa7bE]j!h*UXGFA,yn4mW3~2q42J7%Gf5G.mjY/ug",
+"+@;%.uNvf?,(UC2Y$3-NX5tZH-15G]OzTUkyvZZ3:,vUmY7:pn;pmUz+uN-&9X)T7Rm@4Hh&y@!zHJRgjADNm)mb?-ymV?hGN9!2/?a/,(Jy:D7%XR{)?,!f",
+"H9Wab*Gv-RqgU$u?.ek5)nuz*fwMWD~HC9zDD~hwO/O+):G{n!Z$C7v:RCtbleRgXO*Dk4%%?AC.He?vAR~9.h&v:ZGz1(9w)w-!?DJJXGGw)?Ff):NF1-3G",
+"wXHqjYkRZz~M..U&mwj?bN2OmfY3qvtDT.:TW*:UNjz!WHtnEVh1??)!nyTYV+]??3G~1ZEb*g:1vyyuVVh]%F*9bUv&CJpWy:O9Ct5kUWvhNwvDt/Y]*jz!",
+"$:Y3Jun~?7U4Zj{.9f;aRA-YAJ).D/*uUbTnFw]+h{/2J5gaJ2;mDU*zNOfGVv~q7&zXN:Y7,~(AlJYCZt,zwVGmq/eJfuGuN%guN]N(u!7l!tjt;9!,{5]]",
+"vR/(?fA?C]Na3awOC9UD*3q7N$l+yF7JeyM7,]klFG%?g-J7t.q]Uj(15a{euWW~.A{G55N%)T95Wn@Y*F;T{J4gE::g15lY]~v$vYW!mw?E9v.j{&ebC2(@",
+"4vM3HGGC4J4TuOjbWAMpCDMpH54Jy,q5:qk$7:;D5D*?DT2{AlzkMAvYkNyEqjWM1k:Aj@V~E)qjkHDEW,Ok+~~ufVvEgt!Tv%tAV~.qZ@3f%++:zpC]WZZ(",
+"$;H5HV!ugHzH(~eaF~):15N-25AEvT*?Hhz{jMm&W&EGqR!5TkMO2uCze,R;A(Tn{Mql/5~7Vt):/GveMlNONag3:v!jtR%uF*?G-,avmZ!.Y&3&q&ODYXTN",
+"ug+{a.bp:G+h5e+;F)GyYF2D7U-q&v5{)Rm$z1Vm&wgu)zkl+-C7]mj;T7!U&&bEM:9H1:Eg!kyU)5t%Oj!k3*R7OyW+2,MCUV@(,GXEFe${b?t;puV$D?W{",
+"-n$,XahEN(ej+y)~Nb)RvOtO&/lyjV%DkhA~{4!1%pp&DJYVf5wy-5k;lHu&%9!R*Na43CMp*-%vO$w7hEu!7zae/t%l9j7z4N5*&nl~T-T&.R3(G(na{F-G",
+"VU-;J(,h)&vw?-f7J:)~U/(&p&9flJ(3n2u]](2W1]R*b.F~nn)1u,A:FfElhCWNMyMhn+AY:~pp-b&UCgm&FaUgMnq!RDE-~D,Mu~DC+E/&MYNM/Z&~+%RN",
+"-aTaH1h)FD)z.2guU+NwgN319JfM-f9A$@X*M44-U2Jy5(49R1e@lU*1O~]$HA5//(NZ!5]C2Y*{fM5W)!(@wam(F{&m+R(u$.]q&j-%-Y$h?/-l,{X%M]jp",
+"&)q%$m@*JR)/Nvl/CFe{q1n~O*.kz(z?(Dj{ew.{tF)DAz;n-y9O$2mHh,b)nz5%*{:kyY*zfW]/OwJ7:{llqH4%(/WNONW+NO:YF1ECjC2ve-1aC2&Hf1@-",
+"p!e5&?e,h/+,luMzFkf/UMa2&R9*e@:41!tX@J7:mnM%yHnn1WUG!OhXMp4v.m{53XO*W]Cafp?,,g~pn.A(J.!2!v?f5yqJ.Yl)w%~D$hYvwAt.C@1NnFm?",
+"&*jFz54{v;fZD7(bEU-~&/k7m,jUq&1F2MlRbv3Jnl)*&:HTAD:N$J,e;qNV]$O74qqpen1a(HW$3!VH:n:1VZ7NM&N)Z(h$%$$@RE3yDY/UUeX]:f/$+vp3",
+"5eTCE/p/p/1v?gw3*1/UVajaz!t1%2lap7WE]n)%W4$uW{Aj&;uRzVAf4)A$kRYm,&JH5l]j+.@a(;Rgvn@jRga?R4/yJGYT@U4CWtV/R*OtY?zC319Z&y(?",
+"9l.WHk.lfFNCv{GV9eX5-V~X:T:2!.D~Xe*T4j4{DGlUYy@/:D:M+,V*+YH/EnJXy&D/aqkg)qga$W!)wk,G4y%7e5g(4G~%XTjnabgv,G,OOWy3*X1WlT+E",
+"]~UT5,EmM{+z(*-A.*Ty.OgeOGtj/ah,2ee]Y4&g+nC!+JE4yfp&kkEqRXEetE~jVW!H):l:ZbH{C.3UADFC]U(GhpJ-gUOF!q9:5FZT2H@(V3XFj5$)1~?+",
+"e1HnDj1Y&NwGzD?T5!;pWD7,kR,TCy;JO.JA:HU7$gv39tabzE791Y!m&hz&FaUO%?/qk*~~m9hU$Gk?9vn@Rle7$4UFJXhD(gO*zCm.C]A?3?9pO)/%3m-9",
+"y.kvMZ?!F-fw*JuGYqF~nW&Jv{mY@3enwCDhzb$-NRkm+fm,A!1FY.yZ(mUJ9)CpU21X~MpfT;Yq@Cnpu9A]mOeYt-ue1bFNGU?4mzDqF!H1{*bjE1eC27t@",
+"];(5vt&m*FU/AgaM!OzqjWAA9e;~)&$ZeZu-g3$emm+m.Eb)93ORy?XY2mk:tJ@XjTUM/mN*&p%zp(f;NGq~lj~mqYfNTHa?*ty2;7RUg75HUe%t-,pFCXaf",
+"uR,nDf]5Z.Ym!tb%!9l7@{Fhhm,a%,5g1m&DW(5]5+p,!:%%E4(32baOf!bJv.p?e*Z.Rw-2NR%Ul$FpD5*&?%:juH{;;DfMlu(&h4ke)u9*,yb?2gM~j7.b",
+"bU:(2zD(22NCm1{q+;OjDjZ5$%kT*.RVX;Rg)?.1-?&/k7]Ch$4*N:5.D*qflH]M2%:H,TW;(/l]p:+kp/+hn1DXG?Zyyw4e5A%Oe!:X-/tOya.nh:.ORgv.",
+"l&yOnw{9+n$al$ER:Z?VhNGan!pjAgGYeWJ:TO:OU4mR!R942p]pl-y%1l/E@wMJqklZzOwME2qYFaf(W5@Ae@5X/{4ZFY2.DU(&AnGOT@DeTUbUlC2W3%+t",
+"MbRM!fZCj?NHAWC:RvW/~Z/ZywYH&U{EZmlj&+@!JT@,ll~y.m53Vgp:1hfX.{z+jbHT(.e5C{fYV.]%U~p5+9ujwmz?g:;1N~v5U]l$$5.)W/@pqMWZ{y.f",
+"AvMO-l;-jF]?7FT&km!?vO3k%);t,yWN;m!W&anvuq94Av)nngXVbF:+hCyXuN**Jb2C@UX{3aVaqk9EH3&,y+jR]ugzN)j(z;-E(Z!&my~~hqCp.T&G*)RM",
+")g3la.5(,$mz~Of;GaRG?va4w2z:gZNV;Re4(y.-zR4+,2~awk+(7O(!~@@.2T;V~WgV!YZ(4h4m57Ak*!$&X-7;lDD/!+*)O!Xv$b&CphANE@un7qNM7Alg",
+"/phtaG:EYZ%wwu%W{:nfUnX?ZGU?4&@MeC:(-jpu:ZT@aJuy4@/T)D%hXq]U{NVYeT-*vVn2nF2g7E?DnfH57,)eWH/whDHWC):m&H2pVk&nN.-E~)25vDf;",
+"X/~h:bNEj%-aH$g7q$.mTYDG*;&yv&k/kVz{evzN5bHAZMn?$/Tga$+zNN*Z-W{.)TMuVU*fl/Fgz;q1fwN$f9)3,R.495J?-npgnUp1Y@3G)9-V(nA;EMb1",
+",e@HE/k7h,?ZC?@qY]!HyNNZyTaMnR*lt&$G)14jh{kD3j!fOD?F/m)493%+?Gnn;aR@H1wT@b2l~2;j&kN!JF54mtYlJGnO4+4F$ERG;jYz/7&D11YG!Zt.",
+"jlftH;kZD*O%!/eEMT,,)JXEm*mkj-VD?H,C:Z7amz(EGm2U75VDz@ZJl-+$gZ@t:;A/mb3jqyDmFk$e:NVjD~HEbZ?(pM,12kWH&f@4ZOvA$,F4?{X:euwR",
+"YJFlZ*3Egj):Rj*](jDhWO74W2gwwOD!/A%.Ohq+l.{+yglZ;/R2.?lylfRW]Z@!7RuDt:39y4T7@eCg?qtbDDZ%!2+%hMT-@f?1MZu?&+(UD))R3qOUZ.Gk",
+":va*5XCV&9X3/:hmF;5pF(MJWMWH9@)nn+En]e,D!C{lZ.Fm1O%+eCHz{Gh&WUaj;+vbMDZnl/%auDa{p$71AfV1nvA(M471vaD((NtH.HC?kEn%yJ:)+j]1",
+"5lyOZ?vm!uEYtg2On$RMY5tVZkyqT.a1mkJ?%Wq]3;Y!el)fV:G,;;2J::5h$Oh&.(ZwR$j/%VfJ,&1g!$%GuyCGT:yEyMaWYm.,39)k+Mu,u-/3/RH()(an",
+"G!%/tV(?v./)@VGEJ?H:taf-3M:4hW4$mOl%].fa(FaN9FCb1l;AEH(z{+mz(-ZFv%U4XkG1REm$z(j%O73GDA15]OZ(&z9~OG(EmpE]MD?vwg:E9GYA.JaE",
+")u]E!{ZbE$C,*U{CktW9fE*n?@3:*/4bllRUJp+Ru1%wXAj{Y*&yMJE7EXwE@!vC@VC4qm9j~)t5nhg)9%VR;E,fwR~bZ3&npO/.w-Mf4JD;{&,l+n2JgJHz",
+"A]*WpTgTRUYpOJ&X@ZbZXGWaH7W%1zbeRk,Jpw5GaO,;$Nn*V7y7mh+E.MwAF]H2yM/a(hwmZC3l:FU(OjhevWzR1wWw$)GTTpAj4)T7@]k?!JpOYkUUz2gz",
+"+wmpF]!C?ugb~T2*@2{(UYeg,&;Dw(hCyGeT%wRn.g?@z*ZFp.Auy2e4EGbp*2m,HWZJeHmV:m&+j@A)1!z/DRan7YVUV4Y9DJ?tTD(mMm/qlEfj1avg?,HW",
+"X5,&G.7jqG.uw*XXO]p:k~3m~@TOu2uTVaebDWJ!3-g%9eg:tZM(5fUYzbA.7-VwCXREHg.NG)R&a$A{74qqZV?e$$wn:n;(%tfp)2Xa{ANfF2qne%fD%faT",
+".7OZ+N{G@q-,kq~Mt&2+f9Dw$J?MyJ/3k~2Jw-p)b(&;m$a(9YA3ywTkHAnX?3jHpel:/O,?]j.g3NMnJqOtpe:].FHz/j9RV]u7;FXmnRN5gmU9Cajn7fYa",
+"4t)9mavgJn;1~5(haZ1,y]77*qlqYyz2+MpX$/V.@a)HWJGCMGEwgD;y;/NhW~@a*E4$F+:whO-N/ORDJ!UJWYt:/:wu,guGV@HgZ**DF2T/fNkUF,k)pvTg",
+"5J9m9lgpO17hJ+GWJGvRuAhOtEtA1q!5V9t+bw4,aj7ReH?DWG+.Ak9&W;C3Nq39fDNYeTbpZM,*lVD;u5m5/Z{?uT-(k{V4aN7:zN,]~7fl;2.$!U&]f7gg",
+"f*vFvu-H{~(HONC?$Zm)-:27Z{H9yz@ffq:YHh3Et+eO~]]~:kw,vgm1@!{E*.*YA,zn&$H)5EX%Ab2O:DO(ADVwfmH)?k7$jgTG*ag:m*f$.z3%25;WF~NF",
+"f9h)n-A{W%fu{Xl2k.9*%f3&,qvpJA&EJ/9lYw]mZ,%H*W,2!n(.e!&twW)!&;,Xuem!2UV$OnUXfRJtkGjyn?nj5zEUN(+;/AtCX@D]:)J4*Y1{lt+e.f/l",
+"UH2+Rn!hG{G9]Gn]bDg5hJ(nfmZv]:lA9qUFpEA{D7NtEG7VfgEkY;mCl.X(1kalgGEU3X4MvkOJq*Za(2fJ5v3/YH,,M1/Y:&AH/~wa1C1@C1.ywg,+k?$H",
+"O9Wkwq*vmNty9*uR2Al?~l(;R$Hn{b.tX;3.+TjJ?HF.VlUXWfj7;R-pvXlXlkDY?Ca{42CbRwRt-JE{1a(bu4O9YH4VCXNk&h@F1R:Zke{+]*C@@Z$zTmO-",
+",M9A(k-meX/GkMleH{@h@JZRvX$WVD;]@O(GE,byNY(v{q*kh{-;Eqw)b&/uu$b-mgbtHl&*Me~ml%3qf5e+qH&{$h415k?utb47%j~g:W-*,{V$Y~V5U*!V",
+";G7NAjjNahH)&2n-O((ZaGWTAZ@9/q?Tv3g7)+plV&WMbRDe7!X%,V~hzp-**3XWua9DF~UOCjm/;2ElD2($WklCqvXgvAjZ.-N:,kgZyw@(GM@2e&C7%5tA",
+"R*2V{pzOwq9w~X*n)2t+:bFHe-m+]t!)v]X2,?-m(-4VUWe7?D@kpylkO;7&&4lka!+Ve;utGb!Ryy1p(*lF/)4*4me$97@lC{.{%Ebezm]TWnX!1zh&C1u$",
+"vzO:,qahhwGRv5:wM+U5E@+2-]yqn+/,,5w+5{)CwXgfM!NCbv!{/gfeauJAeE)uq*EhY1Xn7e$2uFUN2q)FMeMaFO7W1v2XZ*mq1:)ZnRT,-5];*eztme]T",
+"UztXa~;mJ$;a@kW%.w7y-3h3b35NM-*UEUUDCG9X1J7RkZY!GDNzN5bMZb:m]4ENTF%]42h+EDblw*mgD&1~qW~;,X1q4]Z.ewGghA1H7)tE2Ff5W]Hw%V42",
+"&mff5a&*J,On:W!J-qe5yqOb%O]wWwe$n%]V*uDOR@w*-&:D,4+RMjJU&/J~&E;.w,]p{@n3O&.taMV(n.Cvn2-::9jYpa)F17!ZUHMHjb921E?U*:v]nA?$",
+"X2(!$,Y?-NX!$%Cy{l/hUVlAun?ynMYbvX$]CH7Azw4e53)2p1m$Da1vjGX5*;hmE5O]jgaHuEw4%UCUYEC~&m]]HM%{nHn+FJ!%5XTmmYm%A5U/ZCpz3UzU",
+".D4R]&2h)EXN3Fu!!g/Fkymv4n1lgZ1j9RD@9G;Ra1V.n]]4nUXpwpk;Ob4!$kD-NV,)F9JX&G],XzR;?Z,WCNZ.RZ)ZyWfY3O!kl7,f-v{@EtqN;$G+{CkD",
+"Ul4H-Xwg%/gXmpOuY@NM&*12f7CRH*wHAN$?1qa{A$*2gCggbNqzWMN-m*bR9@52XW$@g3Otz{y1*wAX/k:)G1ZXEq~az5e-.RVVTV{2Ala*3-Ch,HpUOef/",
+"$]GEJOh,yVf5;yR-N&jV2v$ZV.hzjlg1pq@~3YnpVhE4fWq!@jJg27+T(aqR:Rj(~XE(+O%-**C{j2-l!@9*+v$jVXtmZfRaqC9yp@9*{7gV?9zjlN2MG4jw",
+"ARw*TD)Y~AuUpt7WV(hj5fpyf5bMVXCqU3&n!,gg@*v5MA@:y{nwA(!Y@jTjJvvR?k~Tkvly$~V.;zT@)n3Vy$C,(+H*Ohu:.4Ay~?Vu4]YTO+.1k%+mG+(n",
+"ZflMNVlR&Vwv{4j-%Z::4Y3/u4u%{~NO-wmVZTA@42pRtn)f!3GDTT1f~w-%(~*Ck44{EZf;T-4(+@FM&AGD+W(T.AVktuw-:Gj(GDFwn)Nu$mX$W{Uf)Yt{",
+"g+g;f%:m2kehyn9;?$5alyqN2{Uj]Xla1(R!qzzw,lw%NZ:an4V)gVfl)yNj~NeYW-j*R)-T-GE$.U~w;~%:%TmUa(TGZ]3DbwwT&1TY3k+D9~mukHTUCH51",
+":@H.UT~UYXNg1:](fzTANjbUpl4n@h7{?9aO*Ru&Ong)VFDXTjGhO{N!b;m@FD:(e!V*Hp(FHuAE*k-$VV,HR$CNHW%*n,~YXNWbN:Eg5:)glTA$J2:hbX()",
+"z{l%Z(5$E:*eqG$G]ne~uN!C73kCyMYgw:JmHJ*ECv-EXY$OVl9Ahkhk4q?!TV1G47!kzlMRJ:$t+]UwhlYl.&e{H?g~up!:GaCv+19vne%)gawp1?5zbA5w",
+"b{7p%&aZGXfl:5C(FWHavmhl:qlZk;+v;T$eYE539py{WOg-fTt*t4A51ll!Nl&9f):&4Ha*@W;h5%N-zl]&bzyyj{E(N*@gqb!w)2jle{y.&OVg*Ez5/)le",
+"mDhWUgF/U$y4A,HfuRbMne%4?m3F:~FUUk!GYkn/Z*valzHg4JvEuk!G(,TkA9mNXa/Jbqp&El~eJH?4v.H-fEjY1Xv537G%v]qZl!RbgY/7l?R%5e!lZ]hJ",
+"Y;H1Rw7VDt;f+ZMa3*!jkmy?pe7p]p:f~G.EhZVJ%;5-aGAa,TEWF]qHW%Eu.M7;5k47-7XpUvDlG,M/wpfN9.-y]U/eY~Ogz{+7!!79?+4fGe$w&+f-+EYa",
+"HUW({-7nUl4ev:zX+7JMkV/v&+H&nV)lvMy2)$wR)qX!hy$)O:)e]W%+j3Gv(bEm&m(3%Z&]b$(@kjh$$FllzDY&mY+n]W-$he7wp@@Y~yZ-AT;gJZzth3Ff",
+"3,ykn%y4kn(:Ht-wuhTnjVVltbTjhuC$FO3N@t1J3fe.hU+D4?%DO%YGUlT!$q*hqTplm*:,]NY-$V&l:Jk,W1J{el,XOE@h+]!N,q)nC%.thNm(hm/hqvg.",
+";5ZC5u9,]&C!9!h:?3J(DUV%??UZHlGHfeVHVuTeAJ),~OeEAp:YGNM)~w(tAA1DZN?-:q-pH9VwF&2lG74,eRA+wvlg7;mFYAXRJ&ww{WyGTz-D?nW/5/p*",
+"?*4h.Fhe3Y~*Df:%p49~WXV?U(elW~Wbvf%{ClWz;3?G*]Rga4?-TW7W,,u~(l-A$.4u.)UEevw(j4Cp/Z2yAfZXZA;F27Dk4O~]b?uAMk5yEy?&Dv%nNtlj",
+"5W,*j:j??yWA!OUV@2*e2?-3qWC!CMpUtU/~mDF3+/3F)Cl:3z+9H5+(*l1,@Zv:*z{HFM;1.R752k?*eV:JuT~C$mX*@{.O!D7+C4@l$&k7v2YDVUfXY]bD",
+"eluVTebMlM(9~9DaHq@-:Tyw*&G!+a{!aWzmCEJ4?-XWtYC+v-ekfC1E($nC3C4?khC%NJTVw35b{Z2{wmDYf2FD,;mRJaRqqzXTZy,4Xm/Gpe($Z]UwO9w,",
+"&M.YmT,9g-7%?:j,{;:;u+Xnhwq]{uZTeNbX,j@R-Cmy7l-AF99A79/e?t5%EF(JW?Je7)b,2fZO%t~7m33AU$-~G&&pfmV)NRz%VCf,V+@EXXq*kWNEH$kX",
+"GUpUqk-TC]5nZjZR!hl*2:{JElGM/fAu;G*H@a!~-4X/RqT!G.R/!H(5tmyD&,f*HaCM+THzv{{G3(AnG3nt!mG?${@;3~VAk&/-.ujNWW~1C!G9pVp@ZY)4",
+"b$:XytDzmyzRb-$CR(%qHHY+&e]RUD@(h(;J?XU.2]w:MF]G;,Mew@Em;WYhhR.mwea5t~XlY&RR-V-Em1FZqJy4(-/?D-2nWNCpz{aDfhpD5J{9Vf/e&g3N",
+"]9**jU?t34D%39bF$HXO;-19(fuA1l2uW$O4gX9)7bRt-$2]5.9ym.Z5JhN&DUD:JX.RM-@NV4V7jAvU5w%v-Z2XTm~2*+y5@N37?7lFw7XU/lbYFX?RJTH/",
+"h2HR)(Ff+u7M..XNmXvDmG],,-7XDW{R*R7wz)w(mklH{jgY;~mjh*RA7GWh@3(pTEp?5/-Z$@OHJCgvUuTG2h)wq?4)~a;]jl$:-9l3(D)/G*zJJeFR%3U!",
+"DEVV7!!m$uyTef.9bm@umvR~e+]m!@MOptqXVl.lMv*j&UJ()j.JDny:W7$!RVEbYu:t$Ha{p4z2zFZ!/e%1M@D&A{GGpVMmXfZMZ*XMwO%XqGGk-Z{D~M9M",
+"N$yhOlJON&VRz@MM2VDHVu!l(gA&5l/u34Naj)n-(+4,eaX1ZVW3O)Rn-HOE3h$95?H&,JeCYw&])(bFzCeag/4-%3aR/Cq;1ppE,]A~a+FUDVM%;(w9&DZb",
+"Y*$]pwEGmGzCJpvl,R)vZ*wqt.1E/t&XYp+/JvC]v{5?*O1?%uj3l9T;l/Tb(wa]mgmXWJmtaF,uat)hR$Xu(Ggl1JYDphu]gXETv!JZH*3jqe(uly4F5n-?",
+"/U1f*~)j3)91A4q((hnzV9Cea{jmfVFY{yaeaE+!:AGAG@w.Cpn1j9J]W(/$;Z!w!wRC5Uw;z@{w;W.CNp4$p{AEHH+(TFj&(MpHq,Ue)$(RZg@le91$ZkH!",
+"1a4$Mz]+nCW@5*m4WFZ@1X)@N@pO%A?AvJ)F]b3EvqtW)tj&CvYe@4Ab(RJ?D?~q-tZ1V.Jm~!*C;j4Rtaf:Mq)1;JG7*5/lWCl/!Ru&]jwRe.l{Yh;qRJ7X",
+"g.@;q]nUX)4yaTFF/J{nHq{NjH(RD4**M~%O!Wglawt4h,3uJAUjmyXffO:AOu:zFwqy,;GO.Fz9pk(+.ZtwmeGvJW:D{(nMtjTCe%9ZVHVOl,b:k~%jaCbv",
+"bpEa,Fm]OY&VaJ:]!vbVlq@wyYvE9EHkvZ+JhJD5,vh~)H+eR(CN;(aWW4j$Tgq)$blGw4b*tHT&Jz&$/q;Cw-%A5gwXCG,;FDwZ13]!55EDY%+/wkgv)*1Z",
+"gXw+Wu~*HRvb){)+y5XtYuHthT$29Ou@/-OERvuCRqt!]Gbwu5hAl$y?al)fU]pnM]{m2y(!7.w-7g9jC-J!9,5/O9?bC;u{7F$,X7X$Z17a9~aNe,@,va:n",
+"?MnX)~F5&@jV42/gw,,Z@My+~,!W5Dk,FDZX)j!zThOF9Jwt(7u*FW:V4FUT!4;C*.Tm~R)CGaGRm$ypakkWpk-jW/5t*5{yZ;OgguDC1ytw@E.OYZ!tNpw9",
+"5U$@R]5!q]EEnUvAawl~V*5zJG~ZWvfAUmC5pRbHV*+Cq(UJE7u,blftJ%$z:7WDn@HX+pDz;T,DGqq;ghm]CC&&5~97Dnq*C$.?UjY+j&YGN1qFpk.WT.D*",
+"t(;U4w7l3n(&A,RWbtCez7n7f+O,,tGahC,%ChvVkbTUu,&Y1M:*&GZE*XWpqkRV5Wzh,C?Ygb9V+kY5TC)WYJRyUzg&1-!m@qG!w$HlTE@flX(@u)W?wfYl",
+"]~!lCFg,!Zkuu4@Xj/,&.Cv79)el){.DT],g$~]!fOW?-/%7vH&G2q4aAMFlwbUN@YD1NOXTEb!3,a/X/]VajDuq;ujY+@bMH.~~bkMTO4/v!NWh%;V,/UO-",
+";tGjARb$wFu-9v&R(/anpFAmhj/AmlfGg:95ZAkJOYyhDAp1$H/:!huq/Y+b&uA.~:fC~]3]&%aY,kUbq3Hq&?3nHkzwGehAHpMF$Uqfy)TGFtu;@jWawOyE",
+"2lq1j7@13%l:/phWjbTW9(~/UpV7!Wf7V7&/Jl7UHGY9%G-;ObAJvu:ZODk;7X@&Taf]gnC7)AJ!jW.+/GNaG:b/va5%3G)Z2V.75C4Y4u:3?R/(!-u4lOF~",
+"ng@O?*pze&zA)?pF)JO:?OMZga/h.Zmw+7R,t*vYOY*1wHyb;$WM+FJZ1Hu,+uV5H.~gOzEfC4]jE]qCz/Z+jw@]q17!9AGm1W3wyqC%7Xb9Z&R+,j(ZF@GC",
+"ba@gYhWF!w?Vahguk;EUMeG&?C@W&vyy-Fl!RV7jE9/,{EYbUX4-7yG&{4n@jll1ACUte4zaHywM;h/MJ$12+]1n.v+?@/+YvR*!,heTqHn1e:EaY!?Vql$:",
+"*$qRUYANMXVegwG/l~uYv@pV3,v&5kM4bwkq;,&.2flOUtq/~VtF33zj:*ga7tkn!:JNp4EjD$+14jb{3Mt{fV+aghwbYv/lV&&$p;aNflj/1jvzg4:J9R{m",
+"GJCaF!4l!*-7(-9X]v(+!G7CV24&jag?abAje]hFX3Fay-W{/A)j&Cb):k?n]g~E).m$N3!D;ptWq1AfCfk%C.+)h:~bvAm4gW/-X))4-Cql@zA+H(2z{%yn",
+"f]f?*EgD&V!mZNbgmvX,$v(b+Xqu+hHDe+7m%jGwU-wjvnFYk5w)DeZ{kzT:(57])k~kb9Y,lM;;YZW&:7Vk!tl2l4&F.hV2?XlaZ$aZRpkkm]JZAbEF(M;:",
+"C2NEwZNNl/(ehHG~:7(W.yq&uaZ;(3mf4*y:7Y:UTOOGzA73H5HM@;aVNmMuMY&)EO/1GlX3qwGt19.pllOUtX?&!pwDk,HZ]amv9bMHAe~ff];n/{FGv*nA",
+"*N!]aHA@;.a)EDTM+FY)$*~tHm:2/A?;GgjTt,n(DEbRO)YN*]Mu)]pbXN%/,.A-.eNM@gF(m2TM)a7FF:(C4.Ay?~ugHMZ2MW?e@7Y@&GvX$jaqefbe$D4G",
+"V;m(/5)ATzEk%9TuOnE,JX9*D-Y$)C%-a*kMJ@g@Gzh2**n:E7;(*AD]zNh4eAm~1:1?N;v:U9MAhX5ZaYZ9y*nH.q.H//)34je49N4]qYNvu+~]n/1MNY7C",
+"25vG;2bm(Am5b9jwpfq*l2uu*lfyq]FG+!-{D(bvZ%HnkXCOV]N(fF?A*AjkkvzNeFt4%3lmY@Oj{!2HTJj){]W/yY$ZMf&F(kXw&(F/]O9M!ZO+jmaW-.la",
+"+J9VuR/5A+.7U%.Z)?zgyDWf+nDnV!5+jT:(k.eHV(.5:@fNzOZfXM2(./)zU{Az(ypFe-&99OawGGZU?u3:T7$HmnkM-nn-Nh7])We?lz2zZ49tJ2CvY(a3",
+"n9t/fukuge~%w!NRC~J45z/%ZNGfvkUJ)y,:]**V5(ae~{pTH9%X];n3h2,R3E+hzDn2YwOMMZ,eXuHU?fVb$?*447km5aO$&kV/aaFw*~JmC9aapE?.v@N3",
+"NJN/gmhv$aql5N%,vp5fq2lZ?+,nA1&FND%V+v.wv2F!Ut3ge$2t!C9H9Xpuzt7A,:N4w$J7%U$@C~p,)AXVT-;,thZ?5,,vT9-UpV2heJybeEe9DaXCmeqY",
+"uHqkE4J7%W~YYeh&]b+@X-m77*hgEb!$gtHMq;!4&UHW2WF-$u34?JbAWJ%j5nYZqg,uT;V]m+XjtWTpENDT9$w1,W%m*D-bw~g@h&@)p,a1)jF$kg9Wwa)h",
+"Dn{fnYkeT{R5qA+j{(Z1)*E1/pOnt!Y&gCpGklV9OY(ADO1HlUmmNETY4WVHwAUaUmeyynJ-ZnJO2?.44AH&/M9:pfXM%]3?!%$N,!ZwYXpyv*7WmXn{hulT",
+":;j1hh(yE/M;!9.XZXA(f33tHYnuN{nRgwXRM%v.za5$kz?5t{zO2ll{eu*q1;GjW:a]f2~v5p,&J~gN{NqYHbZw$C+p{1q?Wf:q($kHv9X4ff~u9W{VTy3m",
+"H;hm5mYR7AuApG9b%AqaN7-:$g]({A4z(v29kH(v-$YXm,yJ5+j4pZNpngzXmk7!?tF.y,F1379g/.w+)UC3%y5v]9f$%,7FUzO](lZ@-14qY4~;A@eUwyG!",
+"VN7mWEfvDYODMjDn@.9OYEhn]N2YEj,UAM55*va!k9{MqzagCv;lT)w.(1ZzN*~E+R1wtlte(jj.q1j5z&Gf2R)lM*uh~FyCy)alWTEN);W,)W]uzWCJvq:+",
+")gzYOVa@V,;Z)*M:VEH597:u2t)fqaEV@k3Nv19NWhMe(1e!G-)N@7WGqz$HWOTMw2h+J2z7/j3m:t;7p;l9WAybyjC45*DnJk+FgEXfpU*T;+mG{,q;C5$2",
+"RXwf(H%f9(R~W-Zu5Mvl&],kAXN$4nJWYD{/,;R9y-5Wk$lzz]bvM,apfHNjwM3Wa/vW2Rj1]~43u{A~wMWOkv]H4OmM]{.3X5Aenwz(aM&TYC.&M$b2M:j~",
+"Dz)k3nquE{yT*pwnG%&F*w%)zt-wVOpwkApYWuqCwy-$mfTn7*!)Czt&;A&!qulF7YaVTX:ubyA2mG!qZuw4uCX5t3q&FRYHp9G,qk1RNN57uAzuG7nY)R)(",
+"Zt&tRygUjGpFAA3HT5bE(2%/lpq&lXz(25]!1-2%@%hWu2FZqJzu2jn@mUeEOq$,]9pAkpb&.vM.@Oj*R]vpV1RFtFv+Dn]X9,&R3URJY?a,!H+5-VmY@),W",
+"7-Y~!ul1k%?uwb~%/e!~;/m*O$jf(YgvF.Uj14y&Z1Eyfqpk9+R&Z{9plR;qggj92-te3nmt?:Zg%&3HpnD;7y)e(f!Cq&E!&?Y,9p+:XN&-G5(;Ty%$;Zy,",
+"F9pV:7RDug]?5Z$CU,h2@TFywRWGauCHy&ZkuU3)GUpYbge.afVt(,3*R)&~//;OAY/qGJW&$9lNF$z*]13:V$)n31C3-)2qVhCk4.$Y{R{5)TybR~W!UW*:",
+"4jH4VG$,n%JJ1NR,Rav]mjvk+1XC/7ee@n$HOh%fn{9wzJDfeM+mkv4)M)U3eeTk$Wap2j3wjnpO)7(z3tGYNlMAyzA5bX4ql*G+)95j*k@a!vUG;-{Gz-/Z",
+"7FTyO!-!AGZ2bE&TC?p(tzAllV.V$ugDTH/*egJRZeFb,jV,Z%bAa7yZ&n4C+~uA:ek&~lVJDj-7p2(Yaw&mOn:9hmRU~1u~pN$-$k&/Akeujp1l1:]UvU)y",
+"TTZ3mWjmuR+khpA~a*kUYOyXt]-%lntk(2T{]GAnJMul:p(l3-wD4hfHE@ZfEH79u.n211H@XCpfE-]ATZY?Oh:$&G1&WG@Rb!ffYwpm1EGF)H27j$EDbWM&",
+":WhlMa*;X;Y2hH!l/&aG~D*g{u7pDHylq5]9JTjf.hVbFMjg4qp;+y(eMDUuvXjp/z.EWe{4]RpuG*T-)+aCX%D(~u~ubAZnWZVfClmWjNYY&TT9N?(;H?U+",
+"~Yk(D(W$]-2b]7E9Uzv57h3W$*1pJTO?)F:,@*]!Mk)(3*XnCD95@u/f{vY/Cqkbm@5v!E(b;z$VfgMmUtCFZV(uG@Cpp;ROtUz/q4gqD{*ZF~hXDO2V{Mhz",
+"R/t!/.4wUTw-p,Y%yAE$Z{@(qE]@y.]*q5b)!;eV7G&):NefONz3Xma7mUZ.7Ewt{&:51NJyWlJ*3W.aDVfj:j]H+.Vfp2]jhN44jY1Zwq&ea.UbE.egwY(a",
+"zVhOj2&Nma5;FO;.wU%9~GDmO37]Wlz!1bJnRqf2ORZ@R*k3:b~*e],pl;~qt*pGa1e9k532Oe/9eY&H.EqXjn~M]::.1?7@1;)ul]wN21*Vj,VA73.vqzZR",
+"{9U3,jzwk2E%FtTv)Cq5ZH9*tMzaYYpEF(G!glp11M7:plht*5v~JC5VM%a$+$C2%EfZXtUl+nM;j+?A,Xv@Ynk33$kXOTn7f,Vk?2t!bap9n:E?2C*ham,F",
+"-uh.34w?2OZ!.qe73?{;RmZh*Za&%mTG$qyX~:5)f!Y)ZU4O+*q3%Vmuu5mf))ybmYY~$WbmtaX]~y/U7VYy:+{*zC+3Hz7,g%j25k;NT%/UAn.Of*?EYE*7",
+"!vnMpJl{{7OFtlz19y]v{E&qu]h:!a&??)YjaDM/,Y5qA3ufh91X.OCH(~?:VvgvEZMZ2Yf**.@D+3hv7f!M9Un//4M*eE$m)n.?-{-ZuCRf9b3O39byD9/@",
+"b-pwhE]R)bC--4V!5gEZaCTb5{9myq:pTH/yZzk5aG;p:b11GX!vAOb.+nhlR-29Auf)fa2VM3Z3,FEazt!A],bhO{Uh+ZuCN+hwD4Ja!@n75@1ykMmfFy@C",
+"*YD(p,+5!uX2y-(UEyJW3ub)?fF,++kF~j;@%k7v{vOC{1TyJpC]eCHHp{@!ua:,*Ne!A$,w,JO?2HejuE37RlpOG/5nXb&EkV/v~GUU7Z+;H/D(vaE;gVu4",
+"3+@jggCGAyW9;]3p*9F2.pMk)UJ;/nwytng1ZEk9H/t&NOfNNk:zU!ER3m91A{D+;A(*1:Hup*H?R%p;DqlkkXFj7{WE~2;Y92;.7]/&b-OU+.vGwy?kn)Gh",
+"GkM@%%wz]laEH)k;O@A/:R/7e*Vl2Ww,-U4ln++-AhW*]9VT3{l*+quO@M1Gna,Mv&qR3U{3A1f-jg7g~*m{kUzpl2$U$M$Vv2.J4&jFtGz9F,:*u%W+2v.E",
+"!yG,t+!-.JW.k5!Mf]Hv.zhDwE??bt:)RFN]uq]b5)Vp;@XXNv.gp5HuUF,Ctq?+uazD5]A)C2w!Tw-O{f-&Zj,ah2/bTGH@nt4$H(E$@gDY-k/XRq]W(U7{",
+"U3?.Xk]HYq$YTfRfp;4M%~T@EZDfttT.~JN4Onw@Zk!(MhNHm*Tlb?CGayZ+):1V~@%:yq:)Mu)aap(%Wg%W4@7ZgzDJE$pAUk*:5/)A&2.bfjvl:vnEyyY9",
+"Z)4/3MtygTGkR,g&N7hCW2Rh$5{]]XX9f?/!g(~?t;-v2.egWjp,D3Yq;*W;VO+C@.zmDwX$X@fuw4/Ae:4%E+!N/A@j-qDb@-%&E&O-qE@!Jm:vCFJ;:5m/",
+"FDg!-$@aYukfnRFA-nbz7gON@n(Dy~:Etnykf!wA;E,*e;ZV4upfvjg+7Fj{59$tmR9pAqEhha$;!XuTGh!/zvy7AfvFD?$H.$e(J.WqMqXXgknkl?H!;Cq2",
+"f{nytgabCwObX,tTYvhb+zAwh~H@h~u5JyXzNMnEg9~j!,.mX&~!OC{jp4&j,&VGuW(AGJkC.ERNT(W71wJ272VV:;,l]$ylh;W,E+:g&!HOun]Cu]Umff??",
+"HF@yO3Eb:~@E1gRDOfOEh+hwR7W3gmm1y:GH{D.u@:CftHb?jAuFlV12mu5vgb~]2fp(v*3w.m?Vuf2~Fm,Dy$V;AFu.~a@,X5)t*2V)hFZ/:)enme(MYHq@",
+"D)tbnVZT{79V:b(VR{94%l5(7v7GYvTg/JGjvm$HD7.Wy%JwmEuEpp.Wm;f:$;T,5R.3qpw.WFT7;4qM&Ufe5-W@v)*O1E1Y:/1E/{qky/C$yJ2yjFt,G.Tq",
+"h:pH!m]4XOuuC$]Vn(GeG)7)~TMXM5R&/;uO/yAp7jWDT;a+DjEN~DE%THgn12M75R$uE&RM&.9AauFt*OUO$FAe:.5EAn,yge+,9RC]F1Zjz-CG.GFmnpgz",
+"p:V.gU(;1%q?]+ue%q112&-q:pgk.bH2R2A./jWtJyOVNEzpTaXe{~)zfh2/jOXlkgVbRy))b/15pEq$wG,1a1pyjjjUaEwYf.%4!uZ3qY;YY%7nvEb9C-JT",
+"k@FW?TzEMeHpewTh3f4b(7lT$G;7Ew]y:~{G$D($?n@]N$z~mf$~-fg*eT{u-phTgehW);Rgg1kNXlqH3*&kq:lAH;vw*213k-F:{f.twWnNqhl522R{3C%(",
+"1Eezb:nvkR4.m(nH?7alaZXny%1FYUO;(?b(-@:n%99n4&U2{paTmtEVjjh?k7@vFw&?(O&J4!z%7]p:bq?Flf;yG.nmWyXpRqqn4m!WFj(Z5Nvz-MmvfuME",
+"gHj~eG/:YH2F?3@gGzWpNe1C;jbJ3.JO.h+RfMZjRTe&%Tv+4@@).R?(a1V5DMC?/v(T:.Nqj+-kZEb7k;WRD2n,pZbvFwhe2kqaFG47%ljO,N]-+k3J2E%~",
+"p!z4TRVYF..YF?&-JkzC)N2Mun-H-.@%]qTn4yZ$Nf.,wnl*Y]&/wN:+;57%vW7aVll2JMavjyNHe-ay(p$v$$vAqvN)f&tf/WfuvEWwXCa{74k%N&Jy4Tzy",
+"%:R~7{Z?M3V1DTECFJ@,J1yj]pGyg?@vN.NGp!hebgMqD-nAqjYWu*!!CE*X,$3M)DU~MyEn;J4/ZM(W-gnUYmpyfv+zJkAn&DgjJO9Tv-aeJ@&fMZACg.nq",
+"Xag(D:!HpbwJ!UpVAJ3yph/WYh&EHhhy3TzGlyHj,7WEgV;/194-$9DAy4,/q/-YWlVyyb%4@buN/7NDZ]~AF?*h;H4:G)3A)nAb.7l({gV@Zk~%-j3:&&zM",
+"pM/~{bjY?h]a,1f~/C/D1a+%h2C29qp9gu,XHwYq2OZC;+wv?l3,CH;-G(:A@@wG3*%21mf~WRl(wNMW*j/EkV5]F&+?g/VTmeREqpugk-2MbV/5]:)Wn1tT",
+"!(?y?URvqC5X/7RCD$D14@/TuJj*A]u4XY!mA?;VUCF/XUvTOT.X(%N%-/U&2D!@%$a{V:(p,.OykFhOU23AH!hVRTG1VlaqWv(fGOMRGtlpM*V3m:p~Cy/g",
+"u:.~WvWf)XuU/uw1CUHRm]n&N*wG,l*h(Y?H1?:H?T]*%1k)(!fzq4Z3n5E@qf$wl2%OyZWt/zalq&WT{3:J%JhWhmR~X?t{nvtRW{mmJ!5Ttk/{tNnENOtn",
+"hmyEC)Rvh2NWpwmlVEtWEagG4AaEm)vOG+-vmEG:1Df*R%+m.;RyGG7kt1yaw7vpbF$:aaY@]ZYa]%q{UW$ZvGF?$$NG2f9OlqFDOF*ek7;+l@CnNtgJ-A!A",
+"YYT]5-,1:O,:.qb;AV9e3wAa,ONXqNAfT3b,aM5ghTTR55mD(4lEf!b;vu(CbC&gtav@TqW&UJ4H:+$Abb:93Hbm(qX@FFXTFlY:OHVC9$Ehj9TaN~YXmf;h",
+"gUR,R.;2-!{,jp&Xk79Ema:Nb*u4Mz+tJUbEY*/,,GWnECv+$;lb(G+~(+C2Hm)Y(2Eq4,fvm@~Xkek(,3pwz22%U{V/a/bu@*?V;fMk!UMyWMXGYYj4~M@$",
+"+,/Gf]?@YMqa?Un)A+N;MgvvD3&+uE{DVNH3/htnvb$Y9.!j2{y%~-G%gYbmv)Mv&!uaa14fuw&V~.4u7V:pv~nRht]{fE.UpRWUva5nR!+;;W+En+;a)NDO",
+",,?~Hn72~yz-nV9%(p-Myg&m.f7jFZ71fZq.]lXD+fJO3f@-91?u!Wm&z3TD3{!$NJtXnDN.k]V]O9jEe(-/()hel.2e35*t.tyqJJ9kRluJpWDNfRZGv@k5",
+"Y]%UY?W9v:eWOO)2Awz@y3WvDTtwH;9(OFMZe73eg!qF:.)pZF?vaR:X+mFmpFw{F(w(2(EhEZ?hR1;ez(,NpZ7X2J)U*:~3lgZkA]FeeV2U?JCaAMaF~bHR",
+":;JeVEZ+ZkR]Rz?XqtWpzNg5V;n@W/MzZJMA{Z*3aYg1&j/NUN(2jjGfD%5b:af7O1z?gaV{G,EemYOq(@njzte.TR!]uCD*+k-D*;gYtf57TREpU+;T4!%D",
+"ERVDJ?GO5,Xehwn1U@gJblDtaMlGMX2jytwv:9f%Wpk@)Mnl,n+bERXgp!%4Tz(JGfUFOb?!7DaATY+kMj{TmMMX$A*a4k;]!yfYw{+J*wuq@7(h4522py%T",
+"7?!$:b;4lHNR+O&A*E*k*D)y(l%fb{M@l*q.N.lVAhC.a2uX1~+?WF;gk4hule~5h?/AA$lb2aAAUF+-w49?@NH@&v,~1bl~(g&{eq{@j5pw5~]1EH]@.p:X",
+"q)zW$WuO%ZXZp3w95pT)HTT9!E5z/:bt,Tk+1jF1V+]9aX:n$WEAly:epma4aRH;:Zy~hj7yVpvZqg$Ue$*]R$.JC;p:R?4?m*)q:qgXqGHUW45j1q(z5.Fk",
+"1~f~(J(Afmkp(yTXm$$$.j37OU!M+X]D+T(C*t!!+?!/g@:A@,1t?Fa!],qf!VF2ZVRFbU)fqDJwGv]aVzzH%M5~X91&z~RU$H9AwRFRU3z7$OF%y{(,5Cv-",
+"9W*y3y.V.jHfebDmET3y.Jlk7R)p@y!!H7ZyX(O$eUJ,+Fg!{(,OC~2RlM!9Ge9-914vz:&b)Fa?GM3WEmuDh.37WGG?vbb.F&&h]@YbGA9?yklen~A7y/EA",
+"jpqe@l,mkO4gYu(uZ7MJ77f]$bAWNlDk$fGwZk,(E,TvGF.$-t~CpeO3ly*uGjv%eqMGEAEefG5$52a/7egl,(GO]]UM+3V7,@4m]ZY)]FU2&&pNf;@{tR4A",
+"7bYA!)RM!34/{2g*E9FJhzDeJ3heXU)kwlXVU&FpZRk{uJ+;Fn$4Mk%a?74nGHFv!b*vjNFg/n4!U%mj~X{)CCk?D@jmbCC71t5CH)ta5*-4FNw;WE+$GTU,",
+"7FX9au3EC::.qhO1V(.!WkD3&5f2Ug*19FUz2(Agf?hCD%G:$q/2OA{?XRH]mR:1T,/)fv@Y-n;NpOzRmw1y)gnaz?THR{UZNRT{@&M%m.!v{t1;ZUD)UJ%.",
+"WDwgWC2X(v.:/WHpAFXl*NM.gF%ly5T2lg9{J*w1-)HO~;.p5l{lYptw!~(jn@/Tv4jHlk*a,O-u1h4,On.g14hGVm+$qfZR:~ObZ*.:nkVO?z%YC)FZz-w;",
+"b@qee237TyeE%74VRCMNf%C*tuA2qp;2nN:/(R{OHj*,n{,ptCNg,.n~a$$Xa;%b~A3O{?f,z-k]Eja5&nww5X,F@ZpE5UF7+J{3,]g,)pUh&-f7]$j?v+k{",
+",-W7kW:RYWegRly:*F.vb~ZAfA;2!j+--7VGJflA7uG,Uv]3:DF33:wf&?t)%z)t1EhEw;WMuN3yX;HYl3Xu2khj&w,&~D$e7R$jkkyW1C,CJ,A{V?A9w/)@",
+"!N&5@fp%:b+:&FXXu/t7&YueZ1&$D$*gV59e$un,%%%3EtR!?MM3Oz]1q5&W;fu?k~!twT!e&M9MukE(l:@5JeCFFUNOY4aH/74!]E3z*kw$u7MjFf{qp;2A",
+"D4)V%z3@OnbUqZ?aqF$q$f-T55CfOh]$y{j;-D2/]En!YN;&-Ga~vT$2f+:z4ObH59.t/9uOmqC&)aG5aWR7@gAOU,HJ7%g:+kbXuU&pG3G)t{g%b-{pU&95",
+"Al]UNvFtUfu-@aEm+,;mpy9?vk3/Eu*JG.{%hTZD;qVv~C3HA+!{uf;.H&.3eG{3JlYtvve4g-DyO!M+&z21h&hfhYJ3{Ug+O!.Xlmtpt{G!-Yl%(]2,mz2E",
+"j(ja7-:72:]z2hf]J{e2@Hw$7bh,q{ujUZlGYGqhqG+7ff+y&Gv{UgGf!-O$mbE4C,k+RMHGHt*?zm~wYk/fZa+7pWz9JH3H)Tkhf2vD?l~bp?4!GtAg]-;l",
+"C2/X;UJRUuaykOT*%-F{Zz:b/;ug5]bbH9:.*~.CETA5Jf]&.Afmt~]bN]au5/neHpw+hJ,(/Rq3%lH2a!EhM:j1D:(nWq{wClzwC)U~hA);Zfzq!UJD++3b",
+"wH@9.eE($qeOCt)GO)!,9ZhlUF43gWJ]/J&U$RCXgJtJlT@fyhmpeRb4h*+*h&;jN.U73+5!OWN:Wz1{uYE*)+!$%Cv1qXH*9$Ru+bC]Y5?2hV?jMO(VCvOA",
+"/hay-YOFl+E1wlE%g:V1a74u~DR5UZfabfHW:@7:2vWRh-p.2X2!Z:&{b1(jgm{jNCl&Zwny%Jztee9-:U4CO)+mNm7~F)7hkj~O$/GjvD+{Zkk-MHaAUDZ@",
+"2J7%5?{4@qC5n)N9NgATXAf?XU)CYTJFy5Ov-+@Mm&!;(X.,:J..2//:v;U1N~j5my(JT)y9T4t]&m$f,wT]3G??eA;Oh4Mp!@F:{&gjGU!g+hEE!e&Z);D]",
+"wF1CuF@EYe@H1g::~:J$(agJ7!eD!JYJwlh7JX?aWm?A7{9fefE{(uTMN?F$.Jb{]e$jtN5$*;jyO/Ee9jY,~WEC*/{)!OO+9::yHMefhwnnUjW~/4mAZz1&",
+"gjRF-@G$~$~eMzM7~U&;lA+wvXuj4yDD!tN1.3Whpm~CjCwwlfb*{52G!+D:eX~2+JGak;/NqHeJ5z3AZ?aMO7Hb;/F23&2M&zU4JRXClq$Fe)vH3/2WlkH$",
+"-Cth!].jmUUC;Mne~Te/Eytw{:)ak7R;g/jCeh.bW$$R4Y%UjUy7fMpE7(hzp+H;X1/(%?.O?ZR$A{lM5CRYu4RXMZ3ab@,Y2aXm2$yhA;vA2VHeDT99eVH-",
+"~45,e5~$kFFq2H7m4~fU7m()z%e)kE)(RYp@jbw{jGut-DbpFg~z*y%47*Rzb{3@3mklhu,eF1~!u%7)TAY]XCaWOv-TJ?{Xh{2v3Ujq1OztDU&yl~jM3Y@5",
+"VXn%Fj)F3U:&G7JX.z.2;vV@T~]~+2ET]7wtv4yyb+k{3(,F$m7~(+V+;7EDM-;(E(b$?)l2CWMlO~uu(y+7J&lh59j%WCET?(7RUE7Wm11lF+v+AZFCR.U(",
+"%tWD$:Rpev-tW$~%7lEg&f$u9$l)+zXRmE5$;hHO9T@U3Fg{U?MYEh)1b~3q*2HE$jR-!AgY,JTj@yGmfy+yFn2h1;vbme2wF/VHV~hejVvfD{*]wCav72;f",
+"tg?z~yD!VeWqR!)E:Nhg%~NR]9-,4v.Wgy%wp7puO&OX1V.7ZYf)y:4*(N:qhMwfww/3/m&T/NVpj4))A-uj%W++9YeXtv)q{mA5DqYby)wEF*N;&47NmFqf",
+".9MGnu(F7zV$?Ez3YA.9{?H(!:tOu+ZG@Dl(w]1,3-HnDHTTMb-:mWvljvN1m&.&;/)D$Je,Rq:w%?,M&ek1~,M)l?5OEuE]*DE;JVp/b{!GaJ3u4kb/DT)-",
+"thON/9]u3TO-$wn{*4~*XgC2Y*qRm!+lbnJ/2T)V-RJh:FOp@aFJUvY]$CE(:Z~zkhA]q.9!])F:NO;4;,{v:j11wyqE-yMR5RUN+1&&t,GY@T~VyU7t-&VJ",
+"9TM9ZX*h9XCjW@e3mf]uR{;.;RYt3:;R?@@fn%3CO1@(a/-z1fOwZq3*mkUg/uyUTYW!R5WHqhh3)3l3ACFt7t.5*++@4X)@!Az!2{zwV4:tNt{qv9]ZHnC-",
+"TRFXufme1//N*?!b{:5JOu)A;{{3k)p9HlH+XkU@pz:FXu!G+7,yv:e$e~CNY9h{3fyw2hON5Y.khhN@yget*3lUCUlf*..f?fUejfqE{{p@AGq4Oq)?,4yp",
+"D*tV2C7;OJ.C+:NtAJ37A91WCbCRXD.@OTZmTneHl-jbtuvn]{?O(Z9TzF]n9V+a!;*mXU]?UWYDZ]?aAwO)N-?y)X@alwf-p9l/FA(%n$Rj@T$/XvUzj:Mm",
+"tTf?GGq-Tw/MlFN]Zg(YXg47U-:/.at4n$DJ*5ne*]Vf~7amtF&M)@EG)OUGG(gXf7@jMyw)3qXGtAJGF7CJ+4.;gGDv!Eb]qtMpAZCnja-lOu2NZE5-Vam%",
+"(+!T-&nlEUT55Rf/A-)9@yU/JY9a9T5mW4G$74gY:Wyq?5Y&lntk-/GDe)F@*{Ce+l+vukOjyY5la:GRl+HZuM.;:ylt5FNqUtYEXn!tu~f@DN)+5XmhV!;C",
+"JnU47JfCgUy1Mft3gbl*!lU,~3X:A@wVy)gE?jpWbnT$Fl)MZ@gCXX2Y5be*Ru.y7an%b%AT94lb!W4ND{AGE(/H~z+9N?Fl;3//O7Nkh?z{1HXhFUMYk)qa",
+"~b&zR1j~{TfGJY.U]9Al4lfgJWR!mMJ{agA@W;t?:q5(5Vpv23hH@Ew(J]q1XRFglCFf1CYN)w/yX@Y!hGe~kp,C2v5433m)NJ]J@y,3vem%gVk+Dz%gV!N$",
+"F~YMDHXaV9m$uMVYD(5~yZkttDv,ZwY+Weh~?N{9~Jl3JOM~Ee&%g~;RDG&h:T7nU3AYC~39aNqq!pj@-vTtn(;]!/t5H?,.G-&D$Ov;a/C&y;bRhXzAlVFH",
+"{N4eYvMl:-jkFU9q+2q4f!w4-9OfXkmteXeeZm3?:k{M!T15@hWpt-NOz7!a!h*bEfM)(u1DGbTt7D%71vE&?vk:~Z2mh?DOkb5v3,gX3f5Dk,X-u.g(.5??",
+"jN.lME~{pO3t9h@m31Raze(:71kR;*TWN$nMNw@Rqy(OlfNFJgWjjhW{f-;4:FO+//Fzat+]1GD*yVtCkg;Z32~9~e%wpVfRz7)z1+qJ1bNNufV]a+3X13Mm",
+"we!zVn%RXb.f)lhAjWYZ*XRGjTm4qD%Ygjewmk%bwFm(&(v?4OOa4{,bHYY{m5k/C)bk3*1~]nzYn&q-%YWmM9unO{Vz.g)n~DbUFO,-$h5De1:ZUtAwgOg!",
+"mjf+D@bZ.$2;R2RtEaMwn4;,~Z7-!OCCe*l%4eetWRbFC@gzZ4J+fCmn,1)njX!4FEn.7;UM5RFOR+7&;Y1FumkU:T,5J17{mfCg$WHkgt5GEMmDh-p:emRW",
+"RR4;9?AZ+WqyvwfkR?km?)&py:11-p73yy2]kz]b9yT(/~tZJ-DeE%Fy41!z?qR$a)F*1&gZ3b3C.+ja79u),F/-]fk(!Oh1FZ1v$N!wM,fW7bgj4bW@+1+C",
+"fy*CAGAA4q%$,R;~M:DR37@J.VeH$5ye]]teZM(wX@y/{kYylYf~tnm{1!9$Nl5Hh+vAN:(*F&*kX3*jJjt)m%Xn$Om~.DZ9*-W1YNhN2*R)!yam?!$aTRJk",
+"J3M9uT1WG~+YGz4(eAjwu%Hlkz{]fk9v+zC7&?(WVO,gE4T5kpwU(1nRFj%uC:fVy-{gG7tbfvpV?Cj!Xmma&WXg,RfMz?N*)@YlXEW9p4-b;eewCgp.DV7;",
+"7E$@9T.3u3%(:n&H(:%;,@7kh,~GOaZUugyEh/A7bu!G-lwM;qugX22+,UWV@$4,fJfYE2qmU()XzH@GhfUW;;TAb5RjNy92W753~,+t.E*M~ZkyODDpz:tw",
+":2jF.hFw@Y.2Uuwg{wO]f~:2z2a-H2?RTO1O;hXGgnV/]mTU4ZCR:vj15FCR2!2k+Ou*tkpvyX(UnbgGf$A)+tG4@&EnAMVpX/hy{pZqn;:XHMD!thC]O%T$",
+"Gw1N99Xwf~z,v{EpzEF/~(O)-XOhv-hD]kO3a.:q)AmeY!nwVj?1j3jR(n&lTh2H2wAZGOv(@hE*VkHW/EHC2aDG+nhnR(My%YDpwC?y:GMG5-f7p]n:@-hf",
+"?~Xj4%pWfJOYTzmHlq7/NYkl3N$G&&{fYey*l*A.e?@y~E7UJNJ]DWJ?b]NNk:7J;N?%uE5w~mh4)y5J,E@fF]9bAZkGDFk5ku$,~%eVJa(nY:Oa9f-GG*@~",
+")43DfqCp?MG~tlX/%A@w{E+OR2z%Tw:M*eOn;nVX~Nh7-5!g9%m;]Cu2pG*$THw$E4.+2Ra7yRZ~W1:1(Uw/?;Ft*.~Fh!Hftv5m;H.)CVqV,/+:g~7h~(A9",
+"E$mJq+NZ+z?{e.t@OZ.z])Hm~%:Vmua{%.f.19uOG:pbz/&,$YNn&NN3-95nG2wFvzObpqt3wh(+uRJ9kf~jWY]lO/~?mt.FNW/JH;Rf4Mg:yf(H+aXtZN)C",
+"{agwhRbH{pXm2~t]m+9!UY357Z4U.MM%~:1]]l)@m-nl?O+)D?{v+-nN;!q?Z-+wJ~e:g2)?$.WC+vjgVv@OD)4HYkV!T*W]:g.Oq+2UOXh~yhqOWvna@{*f",
+"3ZJgA5$ROVCURk.bVtvqDA&33F+@3*4?VlGDCyHyuuRa;fq%,V:XTM+Am/5.NMV,y@NhTZHXaR-C{kwHT~/~;Z!E.:G$2alt1?+4A)w&,-mVM?~fFh9v;Gpl",
+":MXnl.~Da1~Fm,pR-DXZOG7?!w@b+1fn5~jVpEu7a~Ea4lkV@97AnHjb4U%p*v;{/lM+j/%!{Z3gH@na,33~%J$.&94j]btyWtf?p$pVF7:t.jq&Zb,7kv(R",
+"7k3kUDwm]9~!+WhRm1hZY**MAhmH)@,nhqA&~N7F9/GhGDzkO{ONUjFv2Y.M;k,*!1-l%Fu{{GuOC%YpX9*{5{~R(@kk])1UqFXGCF!neqAJ4&9AhmEYwzl!",
+"]V@!OH%!WF$]EVbWMf{7E2OZGC/yDaVta,&FUaEZw{Xq2tV$UYTU,A.e2%2a3gq$-lefthF~p,pC-g/uX@+3;FC3b4fNv,!XYZ~Ep~1@h]wM9%]f/q;fam9%",
+"m!q(+Fq1N&;hpyM@W;E7awuu:,Ol,JMb/9](%hT!CCO.fHH/jOWq?XyYOu2%5vHWwMUZO5~q,h)Wj4uA@UhOWhR@.:mR5fjj(,UTwj((;uRW!+blj{G??7@5",
+",?h7JhqU-]Y9(Nkpf-yZaefaf5D*:wbE;?4~eE2{.{n.lq~eUz4Umwp)NTaeRgV!Gp?)7?~FAnNtH7%HUW/O%1+q4(lq./%,gHantMOhV$Awnkh)%&/Wv*4e",
+":(wpj4@M9(TYCg&:3R-h4(yw?7qu.D%lqY)+vw1jh~V,V@,(F9+Y]v+lgRGDJ&pUu.wGEXmRw:@(e.gVT)y!mg:GOOh4?hRC/5lJ{+nlFyJ2GO;ypy,j5~Nb",
+"2pJDMWbO:3l$9ezT]O~-G+m7vAF(ypnDq77vv$OU5b!eel%WyWl?Zkb:*NHgG{@EyRmbX4)A(%(FbAfYeZ4pR3-mzO2(mH;t)M(lFa{Gh@GvE%1+-;q*eyHE",
+"Z1,@,3~1GhlqJ%N,EE//4b,1{R-,3XYqH12JW+E@5fDtVa5@NM@m,HM@R,uqN!ReaF-E{9D(FN2;na!DZtbm$CU(wY~eu{A(y!*VyppUR1na?Xn1&aUvXWRW",
+"7HMY9Uf!/?:X%YgeF@XCEO512)%bE*1:M1MCOh.F7E%(J(]v2@]bjkh{7-wl.(gFOMq5-vA9,N7wX7z!+m5l/Az1C$5CjYmf5j~Ev1@RUMgZnqD?F2w@*mpZ",
+"*/R375@V2FhfZD5y:/kfE2gag1w5]OaU;2+mO((mgJ;Wv.;Ctl]T~b@v?5]34U;e*5z3eGEv]mh%juD/",
+})
 
- 
-local GUI_NAME = "ClipperHub_TempeteUI"
-local G1
-pcall(function() if getgenv then G1 = getgenv() end end)
-G1 = G1 or _G
-local G2 = _G
+local _f = {}
+for _i = 1, #_c do _f[_c:sub(_i, _i)] = _i - 1 end
 
-local Players = game:GetService("Players")
-local lp = Players.LocalPlayer
-
-local function envGet(key)
-    if G1 and G1[key] ~= nil then return G1[key] end
-    if G2 and G2[key] ~= nil then return G2[key] end
-    return nil
+local _g, _h = {}, 1
+local _p = 1
+while _p <= #_e do
+	local _x = _f[_e:sub(_p, _p)]
+	local _y = _f[_e:sub(_p + 1, _p + 1)]
+	local _s = _e:sub(_p + 2, _p + 2)
+	local _t = _e:sub(_p + 3, _p + 3)
+	_g[_h] = _x * 4 + math.floor(_y / 16)
+	_h = _h + 1
+	if _s ~= "=" then
+		local _z = _f[_s]
+		_g[_h] = (_y % 16) * 16 + math.floor(_z / 4)
+		_h = _h + 1
+		if _t ~= "=" then
+			_g[_h] = (_z % 4) * 64 + _f[_t]
+			_h = _h + 1
+		end
+	end
+	_p = _p + 4
 end
 
-local function envSet(key, value)
-    if G1 then G1[key] = value end
-    if G2 and G2 ~= G1 then G2[key] = value end
+local _xor = bit32 and bit32.bxor or function(u, v)
+	local r, bit = 0, 1
+	for _ = 1, 8 do
+		if (u % 2) ~= (v % 2) then r = r + bit end
+		u = math.floor(u / 2)
+		v = math.floor(v / 2)
+		bit = bit * 2
+	end
+	return r
 end
 
-local function findExistingGui()
-    local ok, gui = pcall(function()
-        local parent = (gethui and gethui()) or game:GetService("CoreGui")
-        return parent and parent:FindFirstChild(GUI_NAME)
-    end)
-    if ok and gui then return gui end
-    local pg = lp:FindFirstChild("PlayerGui")
-    return pg and pg:FindFirstChild(GUI_NAME)
+local _m, _n, _bl, _al = {}, #_g, #_b, #_a
+for _i = 1, _n do
+	local _v = _xor(_g[_i], ((_i - 1) * 7) % 256)
+	_v = (_v - string.byte(_b, ((_i - 1) % _bl) + 1)) % 256
+	_m[_n - _i + 1] = _v
 end
 
-local function simpleNotice(titleText, descText, buttons)
-     
-    local CARD = Color3.fromRGB(14, 18, 28)
-    local PANEL = Color3.fromRGB(24, 33, 52)
-    local BLUE = Color3.fromRGB(48, 145, 255)
-    local BLUE_DARK = Color3.fromRGB(18, 72, 150)
-    local TEXT = Color3.fromRGB(232, 240, 255)
-    local MUTED = Color3.fromRGB(140, 160, 192)
-    local RED = Color3.fromRGB(255, 96, 112)
-
-    local parent
-    pcall(function() parent = (gethui and gethui()) or game:GetService("CoreGui") end)
-    local function findOld()
-        local a = parent and parent:FindFirstChild("BFE_Notice")
-        if a then return a end
-        local pg = lp:FindFirstChild("PlayerGui")
-        return pg and pg:FindFirstChild("BFE_Notice")
-    end
-    local old = findOld()
-    if old then pcall(function() old:Destroy() end) end
-
-    local gui = Instance.new("ScreenGui")
-    gui.Name = "BFE_Notice"
-    gui.ResetOnSpawn = false
-    gui.IgnoreGuiInset = true
-    gui.DisplayOrder = 2147483647
-    local ok = pcall(function() gui.Parent = parent end)
-    if not ok or not gui.Parent then
-        local pg = lp:FindFirstChild("PlayerGui")
-        if pg then gui.Parent = pg else return end
-    end
-
-    local vp = workspace and workspace.CurrentCamera and workspace.CurrentCamera.ViewportSize
-    local nw = math.min(340, (vp and vp.X or 360) - 24)
-    local frame = Instance.new("Frame")
-    frame.Size = UDim2.fromOffset(nw, 178)
-    frame.Position = UDim2.new(0.5, -nw / 2, 0, 20)
-    frame.BackgroundColor3 = CARD
-    frame.BorderSizePixel = 0
-    frame.Parent = gui
-    local c = Instance.new("UICorner"); c.CornerRadius = UDim.new(0, 18); c.Parent = frame
-    local s = Instance.new("UIStroke"); s.Color = BLUE; s.Thickness = 1.2; s.Transparency = 0.45; s.Parent = frame
-
-    local accent = Instance.new("Frame")
-    accent.Size = UDim2.new(1, 0, 0, 4)
-    accent.BackgroundColor3 = BLUE
-    accent.BorderSizePixel = 0
-    accent.Parent = frame
-
-     
-    local badge = Instance.new("Frame")
-    badge.Size = UDim2.fromOffset(34, 34)
-    badge.Position = UDim2.fromOffset(14, 16)
-    badge.BackgroundColor3 = BLUE
-    badge.BorderSizePixel = 0
-    badge.Parent = frame
-    local bc = Instance.new("UICorner"); bc.CornerRadius = UDim.new(0, 10); bc.Parent = badge
-    local clip = Instance.new("Frame")
-    clip.Size = UDim2.fromOffset(4, 9)
-    clip.Position = UDim2.fromOffset(25, 2)
-    clip.BackgroundColor3 = CARD
-    clip.BorderSizePixel = 0
-    clip.Rotation = 38
-    clip.Parent = badge
-    local cc = Instance.new("UICorner"); cc.CornerRadius = UDim.new(0, 2); cc.Parent = clip
-    local letter = Instance.new("TextLabel")
-    letter.Size = UDim2.fromOffset(34, 34)
-    letter.BackgroundTransparency = 1
-    letter.Text = "C"
-    letter.TextColor3 = CARD
-    letter.Font = Enum.Font.GothamBold
-    letter.TextSize = 21
-    letter.Parent = badge
-
-    local title = Instance.new("TextLabel")
-    title.Size = UDim2.new(1, -62, 0, 30)
-    title.Position = UDim2.fromOffset(58, 17)
-    title.BackgroundTransparency = 1
-    title.Text = titleText
-    title.TextColor3 = TEXT
-    title.Font = Enum.Font.GothamBold
-    title.TextSize = 15
-    title.TextXAlignment = Enum.TextXAlignment.Left
-    title.Parent = frame
-
-    local desc = Instance.new("TextLabel")
-    desc.Size = UDim2.new(1, -28, 0, 58)
-    desc.Position = UDim2.fromOffset(14, 62)
-    desc.BackgroundTransparency = 1
-    desc.Text = descText
-    desc.TextWrapped = true
-    desc.TextColor3 = MUTED
-    desc.Font = Enum.Font.Gotham
-    desc.TextSize = 12
-    desc.TextXAlignment = Enum.TextXAlignment.Left
-    desc.TextYAlignment = Enum.TextYAlignment.Top
-    desc.Parent = frame
-
-    local n = buttons and #buttons or 0
-    if n > 0 then
-        local bw = math.floor((nw - 28 - (n - 1) * 8) / n)
-        for i, b in ipairs(buttons) do
-            local danger = (b.variant == "danger")
-            local btn = Instance.new("TextButton")
-            btn.Size = UDim2.fromOffset(bw, 34)
-            btn.Position = UDim2.fromOffset(14 + (i - 1) * (bw + 8), 130)
-            btn.BackgroundColor3 = danger and RED or PANEL
-            btn.Text = b.text
-            btn.TextColor3 = TEXT
-            btn.Font = Enum.Font.GothamBold
-            btn.TextSize = 12
-            btn.BorderSizePixel = 0
-            btn.AutoButtonColor = true
-            btn.Parent = frame
-            local br = Instance.new("UICorner"); br.CornerRadius = UDim.new(0, 9); br.Parent = btn
-            local bs = Instance.new("UIStroke"); bs.Color = danger and RED or BLUE; bs.Thickness = 1; bs.Transparency = 0.55; bs.Parent = btn
-            btn.MouseButton1Click:Connect(function()
-                pcall(function() gui:Destroy() end)
-                if b.callback then pcall(b.callback) end
-            end)
-        end
-    end
-    task.delay(12, function() if gui.Parent then pcall(function() gui:Destroy() end) end end)
-    return gui
+local _stage = {}
+for _i = 1, _n do
+	local _v = (_m[_i] - ((_i - 1) % 251) - 23) % 256
+	_stage[_i] = string.char(_xor(_v, string.byte(_a, ((_i - 1) % _al) + 1)))
 end
+local _stream = table.concat(_stage)
 
-local function showAlreadyNotice()
-    simpleNotice(
-        "Script sudah berjalan!",
-        "UI Bike For Eggs masih aktif. Tutup jendela lama lewat tombol X, atau tekan Tutup Paksa kalau UI lama tidak bisa ditutup.",
-        {
-            { text = "OK", callback = function() end },
-            { text = "Tutup Paksa", variant = "danger", callback = function()
-                local old = findExistingGui()
-                if old then pcall(function() old:Destroy() end) end
-                envSet("BFE_V5_Running", nil)
-                simpleNotice("Script lama ditutup", "Sekarang jalankan ulang script ini untuk membuka UI baru.", {
-                    { text = "OK", callback = function() end },
-                })
-            end },
-        }
-    )
+local _box = {}
+for _i = 0, 255 do _box[_i] = _i end
+local _j = 0
+for _i = 0, 255 do
+	_j = (_j + _box[_i] + string.byte(_key, (_i % #_key) + 1)) % 256
+	_box[_i], _box[_j] = _box[_j], _box[_i]
 end
-
-local existingGui = findExistingGui()
-if envGet("BFE_V5_Running") == true and not existingGui then
-    envSet("BFE_V5_Running", nil)
+local _ri, _rj, _out = 0, 0, {}
+for _i = 1, #_stream do
+	_ri = (_ri + 1) % 256
+	_rj = (_rj + _box[_ri]) % 256
+	_box[_ri], _box[_rj] = _box[_rj], _box[_ri]
+	_out[_i] = string.char(_xor(_stream:byte(_i), _box[(_box[_ri] + _box[_rj]) % 256]))
 end
-if envGet("BFE_V5_Running") == true or existingGui then
-    showAlreadyNotice()
-    return
-end
-local function createBFEUIAdapter()
-
-    local startedAt = os.clock()
-    local logLines = {}
-    local debugGui, debugFrame, debugLabel
-
-    local function addLog(message)
-    	message = tostring(message)
-    	table.insert(logLines, message)
-    	while #logLines > 9 do
-    		table.remove(logLines, 1)
-    	end
-    	if debugLabel and debugLabel.Parent then
-    		debugLabel.Text = table.concat(logLines, "\n")
-    	end
-    	print(message)
-    end
-
-    pcall(function()
-    	local plr = game:GetService("Players").LocalPlayer
-    	local pg = plr and plr:FindFirstChild("PlayerGui")
-    	if not pg then return end
-
-    	debugGui = Instance.new("ScreenGui")
-    	debugGui.Name = "ClipperHub_Debug"
-    	debugGui.IgnoreGuiInset = true
-    	debugGui.DisplayOrder = 100
-    	debugGui.Parent = pg
-
-    	debugFrame = Instance.new("Frame")
-    	debugFrame.Size = UDim2.fromOffset(340, 150)
-    	debugFrame.Position = UDim2.fromOffset(12, 44)
-    	debugFrame.BackgroundColor3 = Color3.fromRGB(8, 10, 18)
-    	debugFrame.BackgroundTransparency = 0.1
-    	debugFrame.BorderSizePixel = 0
-    	debugFrame.Visible = false
-    	debugFrame.Parent = debugGui
-    	local dc = Instance.new("UICorner")
-    	dc.CornerRadius = UDim.new(0, 8)
-    	dc.Parent = debugFrame
-    	local ds = Instance.new("UIStroke")
-    	ds.Color = Color3.fromRGB(0, 150, 255)
-    	ds.Thickness = 1
-    	ds.Transparency = 0.3
-    	ds.Parent = debugFrame
-
-    	debugLabel = Instance.new("TextLabel")
-    	debugLabel.Size = UDim2.new(1, -16, 1, -16)
-    	debugLabel.Position = UDim2.fromOffset(8, 8)
-    	debugLabel.BackgroundTransparency = 1
-    	debugLabel.Text = ""
-    	debugLabel.Font = Enum.Font.Code
-    	debugLabel.TextSize = 10
-    	debugLabel.TextColor3 = Color3.fromRGB(180, 225, 255)
-    	debugLabel.TextWrapped = true
-    	debugLabel.TextXAlignment = Enum.TextXAlignment.Left
-    	debugLabel.TextYAlignment = Enum.TextYAlignment.Top
-    	debugLabel.Parent = debugFrame
-
-    	local logBtn = Instance.new("TextButton")
-    	logBtn.Size = UDim2.fromOffset(44, 26)
-    	logBtn.Position = UDim2.fromOffset(12, 12)
-    	logBtn.BackgroundColor3 = Color3.fromRGB(17, 23, 38)
-    	logBtn.BorderSizePixel = 0
-    	logBtn.Text = "LOG"
-    	logBtn.Font = Enum.Font.GothamBold
-    	logBtn.TextSize = 11
-    	logBtn.TextColor3 = Color3.fromRGB(120, 205, 255)
-    	logBtn.Parent = debugGui
-    	local lc = Instance.new("UICorner")
-    	lc.CornerRadius = UDim.new(0, 6)
-    	lc.Parent = logBtn
-    	logBtn.MouseButton1Click:Connect(function()
-    		debugFrame.Visible = not debugFrame.Visible
-    	end)
-    end)
-
-    addLog("[ClipperHub] mulai...")
-
-    local Players = game:GetService("Players")
-    local TweenService = game:GetService("TweenService")
-    local UserInputService = game:GetService("UserInputService")
-
-    local player = Players.LocalPlayer
-    if not player then error("Players.LocalPlayer tidak ditemukan. Script ini harus jadi LocalScript / dijalankan di client.") end
-    local playerGui = player:FindFirstChild("PlayerGui") or player:WaitForChild("PlayerGui", 5)
-    if not playerGui then error("PlayerGui tidak ditemukan pada pemain.") end
-    local camera = workspace.CurrentCamera
-
-    local CONFIG = {
-    	Name = "ClipperHub",
-    	Version = "1.3",
-    	LogoAsset = "rbxassetid://139596267825162",
-    	ToggleKey = Enum.KeyCode.P,
-    	Width = 700,
-    	Height = 440,
-    }
-
-    local TAB_ICONS = {
-    	Home       = "rbxassetid://7733960981",
-    	Pengaturan = "rbxassetid://7734053495",
-    	Kontrol    = "rbxassetid://7734058803",
-    	Visual     = "rbxassetid://7734021595",
-    }
-
-    local C = {
-    	bg        = Color3.fromRGB(8, 10, 18),
-    	bgSoft    = Color3.fromRGB(13, 17, 28),
-    	panel     = Color3.fromRGB(17, 23, 38),
-    	card      = Color3.fromRGB(23, 31, 50),
-    	cardHover = Color3.fromRGB(31, 43, 70),
-    	blue      = Color3.fromRGB(0, 150, 255),
-    	blueDeep  = Color3.fromRGB(0, 95, 190),
-    	blueSoft  = Color3.fromRGB(55, 180, 255),
-    	text      = Color3.fromRGB(238, 245, 255),
-    	dim       = Color3.fromRGB(145, 160, 195),
-    	line      = Color3.fromRGB(35, 55, 90),
-    }
-
-    local Tempete = {
-    	Theme = C,
-    	Settings = { Animate = true, Duration = 0.18, Hover = true, NotifyDuration = 3 },
-    }
-
-    local function make(className, props, parent)
-    	local inst = Instance.new(className)
-    	for key, value in pairs(props) do
-    		inst[key] = value
-    	end
-    	if parent then
-    		inst.Parent = parent
-    	end
-    	return inst
-    end
-
-    local function round(inst, radius)
-    	local corner = Instance.new("UICorner")
-    	corner.CornerRadius = UDim.new(0, radius or 8)
-    	corner.Parent = inst
-    	return corner
-    end
-
-    local function outline(inst, color, thickness, transparency)
-    	local stroke = Instance.new("UIStroke")
-    	stroke.Color = color or C.blue
-    	stroke.Thickness = thickness or 1
-    	stroke.Transparency = transparency or 0.35
-    	stroke.Parent = inst
-    	return stroke
-    end
-
-    local function inset(inst, px)
-    	local pad = Instance.new("UIPadding")
-    	pad.PaddingTop = UDim.new(0, px)
-    	pad.PaddingBottom = UDim.new(0, px)
-    	pad.PaddingLeft = UDim.new(0, px)
-    	pad.PaddingRight = UDim.new(0, px)
-    	pad.Parent = inst
-    	return pad
-    end
-
-    local function stack(inst, gap)
-    	local list = Instance.new("UIListLayout")
-    	list.FillDirection = Enum.FillDirection.Vertical
-    	list.SortOrder = Enum.SortOrder.LayoutOrder
-    	list.Padding = UDim.new(0, gap or 8)
-    	list.Parent = inst
-    	return list
-    end
-
-    local function tween(inst, goal, duration)
-    	if Tempete.Settings.Animate then
-    		local info = TweenInfo.new(duration or Tempete.Settings.Duration, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
-    		TweenService:Create(inst, info, goal):Play()
-    	else
-    		for key, value in pairs(goal) do
-    			inst[key] = value
-    		end
-    	end
-    end
-
-    local function hover(btn, normal, over, isActive)
-    	btn.MouseEnter:Connect(function()
-    		if Tempete.Settings.Hover and not (isActive and isActive()) then
-    			tween(btn, { BackgroundColor3 = over })
-    		end
-    	end)
-    	btn.MouseLeave:Connect(function()
-    		if Tempete.Settings.Hover then
-    			tween(btn, { BackgroundColor3 = (isActive and isActive()) and C.blueDeep or normal })
-    		end
-    	end)
-    end
-
-    local function safeCall(fn, ...)
-    	if type(fn) ~= "function" then return end
-    	local ok, err = pcall(fn, ...)
-    	if not ok then
-    		warn("[ClipperHub] " .. tostring(err))
-    	end
-    end
-
-    local function draggable(handle, target, connections)
-    	local active = false
-    	local start, origin
-    	table.insert(connections, handle.InputBegan:Connect(function(input)
-    		if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
-    			active = true
-    			start = input.Position
-    			origin = target.Position
-    		end
-    	end))
-    	table.insert(connections, UserInputService.InputChanged:Connect(function(input)
-    		if not active then return end
-    		if input.UserInputType ~= Enum.UserInputType.MouseMovement and input.UserInputType ~= Enum.UserInputType.Touch then return end
-    		local delta = input.Position - start
-    		target.Position = UDim2.new(origin.X.Scale, origin.X.Offset + delta.X, origin.Y.Scale, origin.Y.Offset + delta.Y)
-    	end))
-    	table.insert(connections, UserInputService.InputEnded:Connect(function(input)
-    		if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
-    			active = false
-    		end
-    	end))
-    end
-
-    local TabMT = {}
-    TabMT.__index = TabMT
-
-    local function addCard(tab, height)
-    	local frame = make("Frame", {
-    		Size = UDim2.new(1, -4, 0, height),
-    		BackgroundColor3 = C.card,
-    		BorderSizePixel = 0,
-    		LayoutOrder = tab._order,
-    	}, tab.Frame)
-    	tab._order = tab._order + 1
-    	round(frame, 9)
-    	local stroke = outline(frame, C.line, 1, 0.35)
-    	table.insert(tab.Window._strokes, stroke)
-    	table.insert(tab.Window._cards, frame)
-    	return frame
-    end
-
-    function TabMT:AddSection(title)
-    	local frame = make("Frame", {
-    		Size = UDim2.new(1, -4, 0, 26),
-    		BackgroundTransparency = 1,
-    		LayoutOrder = self._order,
-    	}, self.Frame)
-    	self._order = self._order + 1
-    	local label = make("TextLabel", {
-    		Size = UDim2.fromScale(1, 1),
-    		BackgroundTransparency = 1,
-    		Text = "-- " .. tostring(title) .. " --",
-    		Font = Enum.Font.GothamBold,
-    		TextSize = 12,
-    		TextColor3 = C.blueSoft,
-    		TextXAlignment = Enum.TextXAlignment.Left,
-    	}, frame)
-    	inset(label, 4)
-    	return frame
-    end
-
-    function TabMT:AddLabel(text, height)
-    	local frame = addCard(self, height or 36)
-    	local label = make("TextLabel", {
-    		Size = UDim2.new(1, -24, 1, 0),
-    		Position = UDim2.fromOffset(12, 0),
-    		BackgroundTransparency = 1,
-    		Text = tostring(text),
-    		Font = Enum.Font.Gotham,
-    		TextSize = 12,
-    		TextColor3 = C.text,
-    		TextWrapped = true,
-    		TextXAlignment = Enum.TextXAlignment.Left,
-    	}, frame)
-    	return label
-    end
-
-    function TabMT:AddButton(text, callback)
-    	local button = make("TextButton", {
-    		Size = UDim2.new(1, -4, 0, 42),
-    		BackgroundColor3 = C.card,
-    		BorderSizePixel = 0,
-    		AutoButtonColor = false,
-    		Text = "",
-    		LayoutOrder = self._order,
-    	}, self.Frame)
-    	self._order = self._order + 1
-    	round(button, 9)
-    	local stroke = outline(button, C.line, 1, 0.35)
-    	table.insert(self.Window._strokes, stroke)
-    	table.insert(self.Window._cards, button)
-
-    	make("Frame", {
-    		Size = UDim2.fromOffset(3, 20),
-    		Position = UDim2.fromOffset(0, 11),
-    		BackgroundColor3 = C.blue,
-    		BorderSizePixel = 0,
-    	}, button)
-    	make("TextLabel", {
-    		Size = UDim2.new(1, -30, 1, 0),
-    		Position = UDim2.fromOffset(14, 0),
-    		BackgroundTransparency = 1,
-    		Text = tostring(text),
-    		Font = Enum.Font.GothamSemibold,
-    		TextSize = 13,
-    		TextColor3 = C.text,
-    		TextXAlignment = Enum.TextXAlignment.Left,
-    	}, button)
-
-    	hover(button, C.card, C.cardHover)
-    	button.MouseButton1Click:Connect(function()
-    		safeCall(callback)
-    	end)
-    	return button
-    end
-
-    function TabMT:AddToggle(text, default, callback)
-    	local frame = addCard(self, 44)
-    	make("TextLabel", {
-    		Size = UDim2.new(1, -70, 1, 0),
-    		Position = UDim2.fromOffset(12, 0),
-    		BackgroundTransparency = 1,
-    		Text = tostring(text),
-    		Font = Enum.Font.GothamMedium,
-    		TextSize = 13,
-    		TextColor3 = C.text,
-    		TextXAlignment = Enum.TextXAlignment.Left,
-    	}, frame)
-
-    	local state = default == true
-    	local box = make("TextButton", {
-    		Size = UDim2.fromOffset(44, 24),
-    		Position = UDim2.new(1, -56, 0.5, -12),
-    		BackgroundColor3 = state and C.blue or C.bg,
-    		BorderSizePixel = 0,
-    		AutoButtonColor = false,
-    		Text = "",
-    	}, frame)
-    	round(box, 12)
-    	local knob = make("Frame", {
-    		Size = UDim2.fromOffset(18, 18),
-    		Position = state and UDim2.fromOffset(23, 3) or UDim2.fromOffset(3, 3),
-    		BackgroundColor3 = state and Color3.new(1, 1, 1) or C.dim,
-    		BorderSizePixel = 0,
-    	}, box)
-    	round(knob, 9)
-
-    	box.MouseButton1Click:Connect(function()
-    		state = not state
-    		tween(box, { BackgroundColor3 = state and C.blue or C.bg })
-    		tween(knob, {
-    			Position = state and UDim2.fromOffset(23, 3) or UDim2.fromOffset(3, 3),
-    			BackgroundColor3 = state and Color3.new(1, 1, 1) or C.dim,
-    		})
-    		safeCall(callback, state)
-    	end)
-    	return frame
-    end
-
-    function TabMT:AddSlider(text, min, max, default, callback, decimals)
-    	min = min or 0
-    	max = max or 100
-    	decimals = decimals or 0
-
-    	local frame = addCard(self, 64)
-    	make("TextLabel", {
-    		Size = UDim2.new(1, -90, 0, 20),
-    		Position = UDim2.fromOffset(12, 7),
-    		BackgroundTransparency = 1,
-    		Text = tostring(text),
-    		Font = Enum.Font.GothamMedium,
-    		TextSize = 12,
-    		TextColor3 = C.text,
-    		TextXAlignment = Enum.TextXAlignment.Left,
-    	}, frame)
-    	local valueLabel = make("TextLabel", {
-    		Size = UDim2.fromOffset(70, 20),
-    		Position = UDim2.new(1, -80, 0, 7),
-    		BackgroundTransparency = 1,
-    		Text = "",
-    		Font = Enum.Font.GothamBold,
-    		TextSize = 12,
-    		TextColor3 = C.blueSoft,
-    		TextXAlignment = Enum.TextXAlignment.Right,
-    	}, frame)
-
-    	local track = make("Frame", {
-    		Size = UDim2.new(1, -28, 0, 6),
-    		Position = UDim2.fromOffset(14, 40),
-    		BackgroundColor3 = C.bg,
-    		BorderSizePixel = 0,
-    	}, frame)
-    	round(track, 3)
-    	local fill = make("Frame", {
-    		Size = UDim2.fromScale(0, 1),
-    		BackgroundColor3 = C.blue,
-    		BorderSizePixel = 0,
-    	}, track)
-    	local knob = make("Frame", {
-    		Size = UDim2.fromOffset(14, 14),
-    		AnchorPoint = Vector2.new(0.5, 0.5),
-    		BackgroundColor3 = Color3.new(1, 1, 1),
-    		BorderSizePixel = 0,
-    	}, track)
-    	round(knob, 7)
-
-    	local function apply(value, notify)
-    		value = math.clamp(value, min, max)
-    		local ratio = (max > min) and ((value - min) / (max - min)) or 0
-    		fill.Size = UDim2.fromScale(ratio, 1)
-    		knob.Position = UDim2.fromScale(ratio, 0.5)
-    		valueLabel.Text = string.format("%." .. decimals .. "f", value)
-    		if notify then safeCall(callback, value) end
-    	end
-
-    	apply(default or min, false)
-
-    	local dragging = false
-    	local function update(input)
-    		local pos = track.AbsolutePosition.X
-    		local size = math.max(1, track.AbsoluteSize.X)
-    		local ratio = math.clamp((input.Position.X - pos) / size, 0, 1)
-    		apply(min + ratio * (max - min), true)
-    	end
-
-    	track.InputBegan:Connect(function(input)
-    		if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
-    			dragging = true
-    			update(input)
-    		end
-    	end)
-    	table.insert(self.Window._connections, UserInputService.InputChanged:Connect(function(input)
-    		if not dragging then return end
-    		if input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch then
-    			update(input)
-    		end
-    	end))
-    	table.insert(self.Window._connections, UserInputService.InputEnded:Connect(function(input)
-    		if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
-    			dragging = false
-    		end
-    	end))
-    	return frame
-    end
-
-    function TabMT:AddTextBox(placeholder, callback)
-    	local frame = addCard(self, 56)
-    	local box = make("TextBox", {
-    		Size = UDim2.new(1, -24, 0, 36),
-    		Position = UDim2.fromOffset(12, 10),
-    		BackgroundColor3 = C.bg,
-    		BorderSizePixel = 0,
-    		Text = "",
-    		PlaceholderText = tostring(placeholder),
-    		PlaceholderColor3 = C.dim,
-    		TextColor3 = C.text,
-    		Font = Enum.Font.Gotham,
-    		TextSize = 13,
-    		ClearTextOnFocus = false,
-    	}, frame)
-    	round(box, 8)
-    	outline(box, C.line, 1, 0.35)
-    	box.FocusLost:Connect(function(enterPressed)
-    		if enterPressed then safeCall(callback, box.Text) end
-    	end)
-    	return box
-    end
-
-    local loaded, loadError = pcall(function()
-    function Tempete:CreateWindow(opts)
-    	opts = opts or {}
-    	local name = opts.Name or CONFIG.Name
-    	local version = opts.Version or CONFIG.Version
-    	local logoAsset = opts.Logo or CONFIG.LogoAsset
-    	local viewport = camera and camera.ViewportSize or Vector2.new(1920, 1080)
-    	local baseW = math.min(opts.Width or CONFIG.Width, viewport.X - 32)
-    	local baseH = math.min(opts.Height or CONFIG.Height, viewport.Y - 32)
-    	local baseSize = UDim2.fromOffset(math.floor(baseW), math.floor(baseH))
-
-    	local uiHost = playerGui
-    	pcall(function()
-    		local h
-    		if type(gethui) == "function" then
-    			h = gethui()
-    		elseif type(get_hui) == "function" then
-    			h = get_hui()
-    		elseif type(syn) == "table" and type(syn.protect_gui) == "function" then
-    			h = game:GetService("CoreGui")
-    		end
-    		if h then uiHost = h end
-    	end)
-
-    	local gui = make("ScreenGui", {
-    		Name = "ClipperHub_TempeteUI",
-    		ResetOnSpawn = false,
-    		IgnoreGuiInset = true,
-    		DisplayOrder = 2147483646,
-    	})
-    	pcall(function()
-    		if type(syn) == "table" and type(syn.protect_gui) == "function" then
-    			syn.protect_gui(gui)
-    		end
-    	end)
-    	pcall(function() gui.Parent = uiHost end)
-    	if gui.Parent ~= uiHost then
-    		uiHost = playerGui
-    		gui.Parent = uiHost
-    	end
-    	addLog("[ClipperHub] ScreenGui dibuat di " .. tostring(uiHost.Name))
-
-    	local main = make("Frame", {
-    		Name = "MainWindow",
-    		Size = baseSize,
-    		Position = UDim2.fromScale(0.5, 0.5),
-    		AnchorPoint = Vector2.new(0.5, 0.5),
-    		BackgroundColor3 = C.bg,
-    		BorderSizePixel = 0,
-    		ClipsDescendants = true,
-    	}, gui)
-    	round(main, 14)
-    	local mainStroke = outline(main, C.blue, 1.5, 0.35)
-
-    	local topbar = make("Frame", {
-    		Name = "Topbar",
-    		Size = UDim2.new(1, 0, 0, 58),
-    		BackgroundColor3 = C.bgSoft,
-    		BorderSizePixel = 0,
-    	}, main)
-    	make("Frame", {
-    		Size = UDim2.new(1, 0, 0, 2),
-    		BackgroundColor3 = C.blue,
-    		BorderSizePixel = 0,
-    	}, topbar)
-
-    	local logoBox = make("Frame", {
-    		Name = "LogoBox",
-    		Size = UDim2.fromOffset(44, 44),
-    		Position = UDim2.fromOffset(8, 7),
-    		BackgroundColor3 = C.card,
-    		BorderSizePixel = 0,
-    	}, topbar)
-    	round(logoBox, 10)
-    	outline(logoBox, C.blue, 1, 0.3)
-    	local logo = make("ImageLabel", {
-    		Name = "Logo",
-    		Size = UDim2.fromOffset(32, 32),
-    		Position = UDim2.fromOffset(6, 6),
-    		BackgroundTransparency = 1,
-    		Image = logoAsset,
-    		ScaleType = Enum.ScaleType.Fit,
-    	}, logoBox)
-
-    	make("TextLabel", {
-    		Name = "Title",
-    		Size = UDim2.new(1, -170, 0, 24),
-    		Position = UDim2.fromOffset(62, 10),
-    		BackgroundTransparency = 1,
-    		Text = name,
-    		Font = Enum.Font.GothamBold,
-    		TextSize = 19,
-    		TextColor3 = C.text,
-    		TextXAlignment = Enum.TextXAlignment.Left,
-    	}, topbar)
-    	make("TextLabel", {
-    		Name = "Subtitle",
-    		Size = UDim2.new(1, -170, 0, 18),
-    		Position = UDim2.fromOffset(63, 34),
-    		BackgroundTransparency = 1,
-    		Text = "Tempete UI  |  v" .. version,
-    		Font = Enum.Font.Gotham,
-    		TextSize = 11,
-    		TextColor3 = C.dim,
-    		TextXAlignment = Enum.TextXAlignment.Left,
-    	}, topbar)
-
-    	local minBtn = make("TextButton", {
-    		Name = "Minimize",
-    		Size = UDim2.fromOffset(30, 30),
-    		Position = UDim2.new(1, -80, 0.5, -15),
-    		BackgroundColor3 = C.card,
-    		BorderSizePixel = 0,
-    		AutoButtonColor = false,
-    		Text = "-",
-    		Font = Enum.Font.GothamBold,
-    		TextSize = 18,
-    		TextColor3 = C.text,
-    	}, topbar)
-    	round(minBtn, 8)
-    	local closeBtn = make("TextButton", {
-    		Name = "Close",
-    		Size = UDim2.fromOffset(30, 30),
-    		Position = UDim2.new(1, -44, 0.5, -15),
-    		BackgroundColor3 = C.card,
-    		BorderSizePixel = 0,
-    		AutoButtonColor = false,
-    		Text = "x",
-    		Font = Enum.Font.GothamBold,
-    		TextSize = 16,
-    		TextColor3 = C.text,
-    	}, topbar)
-    	round(closeBtn, 8)
-    	hover(minBtn, C.card, C.blueDeep)
-    	hover(closeBtn, C.card, Color3.fromRGB(200, 45, 60))
-
-    	local body = make("Frame", {
-    		Name = "Body",
-    		Size = UDim2.new(1, 0, 1, -86),
-    		Position = UDim2.fromOffset(0, 58),
-    		BackgroundColor3 = C.bg,
-    		BorderSizePixel = 0,
-    	}, main)
-    	local sidebar = make("ScrollingFrame", {
-    		Name = "Sidebar",
-    		Size = UDim2.new(0, 158, 1, 0),
-    		BackgroundColor3 = C.bgSoft,
-    		BorderSizePixel = 0,
-    		CanvasSize = UDim2.fromScale(0, 0),
-    		ScrollingDirection = Enum.ScrollingDirection.Y,
-    		ScrollBarThickness = 4,
-    		ScrollBarImageColor3 = C.blue,
-    		ScrollBarImageTransparency = 0.3,
-    		HorizontalScrollBarInset = Enum.ScrollBarInset.None,
-    		VerticalScrollBarInset = Enum.ScrollBarInset.None,
-    		Selectable = false,
-    	}, body)
-    	local sidebarList = Instance.new("UIListLayout")
-    	sidebarList.FillDirection = Enum.FillDirection.Vertical
-    	sidebarList.SortOrder = Enum.SortOrder.LayoutOrder
-    	sidebarList.Padding = UDim.new(0, 8)
-    	sidebarList.Parent = sidebar
-    	local sidebarPad = Instance.new("UIPadding")
-    	sidebarPad.PaddingTop = UDim.new(0, 12)
-    	sidebarPad.PaddingLeft = UDim.new(0, 8)
-    	sidebarPad.PaddingRight = UDim.new(0, 8)
-    	sidebarPad.Parent = sidebar
-    	make("Frame", {
-    		Name = "Divider",
-    		Size = UDim2.fromOffset(2, math.floor(baseH) - 86),
-    		Position = UDim2.fromOffset(158, 0),
-    		BackgroundColor3 = C.line,
-    		BackgroundTransparency = 0.5,
-    		BorderSizePixel = 0,
-    	}, body)
-    	local content = make("ScrollingFrame", {
-    		Name = "Content",
-    		Size = UDim2.new(1, -160, 1, 0),
-    		Position = UDim2.fromOffset(160, 0),
-    		BackgroundTransparency = 1,
-    		BorderSizePixel = 0,
-    		CanvasSize = UDim2.fromScale(0, 0),
-    		ScrollBarThickness = 4,
-    		ScrollBarImageColor3 = C.blue,
-    		ScrollBarImageTransparency = 0.3,
-    		HorizontalScrollBarInset = Enum.ScrollBarInset.None,
-    		VerticalScrollBarInset = Enum.ScrollBarInset.None,
-    	}, body)
-
-    	local footer = make("Frame", {
-    		Name = "Footer",
-    		Size = UDim2.new(1, 0, 0, 28),
-    		Position = UDim2.new(0, 0, 1, -28),
-    		BackgroundColor3 = C.bgSoft,
-    		BorderSizePixel = 0,
-    	}, main)
-    	local statusLabel = make("TextLabel", {
-    		Name = "Status",
-    		Size = UDim2.new(1, -130, 1, 0),
-    		Position = UDim2.fromOffset(14, 0),
-    		BackgroundTransparency = 1,
-    		Text = "Siap. Ketuk logo ClipperHub untuk buka/tutup UI.",
-    		Font = Enum.Font.Gotham,
-    		TextSize = 11,
-    		TextColor3 = C.dim,
-    		TextXAlignment = Enum.TextXAlignment.Left,
-    	}, footer)
-    	local keyHint = make("TextLabel", {
-    		Name = "KeyHint",
-    		Size = UDim2.fromOffset(110, 28),
-    		Position = UDim2.new(1, -120, 0, 0),
-    		BackgroundTransparency = 1,
-    		Text = "ClipperHub",
-    		Font = Enum.Font.GothamBold,
-    		TextSize = 10,
-    		TextColor3 = C.blueSoft,
-    		TextXAlignment = Enum.TextXAlignment.Right,
-    	}, footer)
-
-    	local toasts = make("Frame", {
-    		Name = "Toasts",
-    		Size = UDim2.fromScale(1, 1),
-    		BackgroundTransparency = 1,
-    	}, gui)
-
-    	local window = {
-    		Gui = gui, Main = main, Topbar = topbar, Body = body,
-    		Sidebar = sidebar, Content = content, Footer = footer,
-    		Logo = logo, StatusLabel = statusLabel,
-    		Tabs = {}, ActiveTab = nil, Visible = true, Minimized = false,
-    		Scale = 1, Rebinding = false,
-    		_surfaces = { main, topbar, body, sidebar, footer },
-    		_cards = {}, _strokes = { mainStroke }, _connections = {},
-    	}
-
-    	table.insert(window._connections, sidebarList:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
-    		sidebar.CanvasSize = UDim2.new(0, 0, 0,
-    			math.max(sidebar.AbsoluteWindowSize.Y, sidebarList.AbsoluteContentSize.Y + 24))
-    	end))
-    	table.insert(window._connections, content:GetPropertyChangedSignal("AbsoluteWindowSize"):Connect(function()
-    		if window.ActiveTab then
-    			content.CanvasSize = UDim2.new(0, 0, 0,
-    				math.max(content.AbsoluteWindowSize.Y, window.ActiveTab.Layout.AbsoluteContentSize.Y + 24))
-    		end
-    	end))
-
-    	function window:SetStatus(text)
-    		statusLabel.Text = tostring(text)
-    	end
-
-    	function window:Notify(message, duration)
-    		local index = #toasts:GetChildren()
-    		local y = 66 + index * 56
-    		local toast = make("Frame", {
-    			Size = UDim2.fromOffset(300, 48),
-    			Position = UDim2.new(1, -16, 1, -(y - 8)),
-    			AnchorPoint = Vector2.new(1, 0),
-    			BackgroundColor3 = C.panel,
-    			BackgroundTransparency = 1,
-    			BorderSizePixel = 0,
-    		}, toasts)
-    		round(toast, 10)
-    		outline(toast, C.blue, 1, 0.3)
-    		local bar = make("Frame", {
-    			Size = UDim2.fromOffset(4, 48),
-    			BackgroundColor3 = C.blue,
-    			BackgroundTransparency = 1,
-    			BorderSizePixel = 0,
-    		}, toast)
-    		local label = make("TextLabel", {
-    			Size = UDim2.new(1, -28, 1, 0),
-    			Position = UDim2.fromOffset(16, 0),
-    			BackgroundTransparency = 1,
-    			Text = tostring(message),
-    			Font = Enum.Font.GothamMedium,
-    			TextSize = 13,
-    			TextColor3 = C.text,
-    			TextTransparency = 1,
-    			TextWrapped = true,
-    		}, toast)
-    		tween(toast, { BackgroundTransparency = 0, Position = UDim2.new(1, -16, 1, -y) }, 0.2)
-    		tween(bar, { BackgroundTransparency = 0 }, 0.2)
-    		tween(label, { TextTransparency = 0 }, 0.2)
-    		task.delay(duration or Tempete.Settings.NotifyDuration, function()
-    			if toast.Parent ~= toasts then return end
-    			tween(toast, { BackgroundTransparency = 1, Position = UDim2.new(1, -16, 1, -(y - 16)) }, 0.25)
-    			tween(bar, { BackgroundTransparency = 1 }, 0.25)
-    			tween(label, { TextTransparency = 1 }, 0.25)
-    			task.wait(0.3)
-    			toast:Destroy()
-    		end)
-    	end
-
-    	function window:Toggle(force)
-    		if force == true then
-    			window.Visible = true
-    		elseif force == false then
-    			window.Visible = false
-    		else
-    			window.Visible = not window.Visible
-    		end
-    		if window.Visible and window.Minimized then
-    			window:Minimize(false)
-    		end
-    		main.Visible = window.Visible
-    	end
-
-    	function window:Minimize(force)
-    		if force == nil then
-    			window.Minimized = not window.Minimized
-    		else
-    			window.Minimized = force == true
-    		end
-    		body.Visible = true
-    		footer.Visible = true
-    		minBtn.Text = "-"
-    		main.Visible = not window.Minimized and window.Visible
-    	end
-
-    	function window:SetScale(scale)
-    		window.Scale = math.clamp(scale, 0.6, 1.25)
-    		main.Size = UDim2.fromOffset(math.floor(baseW * window.Scale), math.floor(baseH * window.Scale))
-    		for _, tab in ipairs(window.Tabs) do
-    			window:RefreshCanvas(tab)
-    		end
-    	end
-
-    	function window:GetTab(tabName)
-    		for _, tab in ipairs(window.Tabs) do
-    			if tab.Name == tabName then
-    				return tab
-    			end
-    		end
-    		return nil
-    	end
-
-    	function window:RefreshCanvas(tab)
-    		if not tab then return end
-    		task.defer(function()
-    			if window._destroyed or window.ActiveTab ~= tab then return end
-    			local height = tab.Layout.AbsoluteContentSize.Y + 24
-    			content.CanvasSize = UDim2.new(0, 0, 0, math.max(content.AbsoluteWindowSize.Y, height))
-    		end)
-    	end
-
-    	function window:RefreshSidebar()
-    		sidebar.CanvasSize = UDim2.new(0, 0, 0,
-    			math.max(sidebar.AbsoluteWindowSize.Y, sidebarList.AbsoluteContentSize.Y + 24))
-    	end
-
-    	function window:SelectTab(tab)
-    		if not tab then return end
-    		window.ActiveTab = tab
-    		content.CanvasPosition = Vector2.new(0, 0)
-    		for _, other in ipairs(window.Tabs) do
-    			local active = other == tab
-    			other.Active = active
-    			other.Frame.Visible = active
-    			other.Button.BackgroundColor3 = active and C.blueDeep or C.card
-    			other.Label.TextColor3 = active and C.text or C.dim
-    			if other.Icon then
-    				other.Icon.ImageColor3 = active and C.text or C.dim
-    			end
-    			other.Accent.Visible = active
-    		end
-    		window:RefreshCanvas(tab)
-    		window:SetStatus("Tab: " .. tab.Name)
-    	end
-
-    	function window:SetTransparency(alpha)
-    		alpha = math.clamp(alpha, 0, 1)
-    		for _, inst in ipairs(window._surfaces) do
-    			inst.BackgroundTransparency = alpha
-    		end
-    		for _, inst in ipairs(window._cards) do
-    			inst.BackgroundTransparency = alpha
-    		end
-    	end
-
-    	function window:SetBorder(on)
-    		for _, stroke in ipairs(window._strokes) do
-    			stroke.Transparency = on and 0.35 or 1
-    		end
-    	end
-
-    	function window:SetDarkMode(on)
-    		main.BackgroundColor3 = on and C.bg or Color3.fromRGB(16, 22, 38)
-    		topbar.BackgroundColor3 = on and C.bgSoft or Color3.fromRGB(22, 30, 50)
-    		body.BackgroundColor3 = on and C.bg or Color3.fromRGB(16, 22, 38)
-    		sidebar.BackgroundColor3 = on and C.bgSoft or Color3.fromRGB(22, 30, 50)
-    		footer.BackgroundColor3 = on and C.bgSoft or Color3.fromRGB(22, 30, 50)
-    	end
-
-    	function window:AddTab(tabName, icon)
-    		local tab = { Name = tabName, Window = window, _order = 0 }
-
-    		local button = make("TextButton", {
-    			Name = "Tab_" .. tabName,
-    			Size = UDim2.new(1, -16, 0, 40),
-    			BackgroundColor3 = C.card,
-    			BorderSizePixel = 0,
-    			AutoButtonColor = false,
-    			Text = "",
-    			LayoutOrder = #window.Tabs + 1,
-    		}, sidebar)
-    		round(button, 8)
-    		local tabStroke = outline(button, C.line, 1, 0.35)
-    		local accent = make("Frame", {
-    			Size = UDim2.fromOffset(3, 22),
-    			Position = UDim2.fromOffset(0, 9),
-    			BackgroundColor3 = C.blue,
-    			BorderSizePixel = 0,
-    			Visible = false,
-    		}, button)
-    		local iconImage
-    		if icon then
-    			iconImage = make("ImageLabel", {
-    				Name = "Icon",
-    				Size = UDim2.fromOffset(18, 18),
-    				Position = UDim2.fromOffset(10, 11),
-    				BackgroundTransparency = 1,
-    				Image = icon,
-    				ImageColor3 = C.dim,
-    				ScaleType = Enum.ScaleType.Fit,
-    			}, button)
-    		end
-    		local label = make("TextLabel", {
-    			Size = UDim2.new(1, iconImage and -44 or -30, 1, 0),
-    			Position = UDim2.fromOffset(iconImage and 36 or 14, 0),
-    			BackgroundTransparency = 1,
-    			Text = tabName,
-    			Font = Enum.Font.GothamSemibold,
-    			TextSize = 13,
-    			TextColor3 = C.dim,
-    			TextXAlignment = Enum.TextXAlignment.Left,
-    		}, button)
-    		hover(button, C.card, C.cardHover, function() return window.ActiveTab == tab end)
-
-    		local frame = make("Frame", {
-    			Name = "Page_" .. tabName,
-    			Size = UDim2.fromScale(1, 1),
-    			BackgroundTransparency = 1,
-    			Visible = false,
-    		}, content)
-    		local layout = stack(frame, 10)
-    		inset(frame, 10)
-
-    		tab.Button = button
-    		tab.Accent = accent
-    		tab.Icon = iconImage
-    		tab.Label = label
-    		tab.Frame = frame
-    		tab.Layout = layout
-
-    		layout:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
-    			if window.ActiveTab == tab then
-    				window:RefreshCanvas(tab)
-    			end
-    		end)
-    		button.MouseButton1Click:Connect(function()
-    			window:SelectTab(tab)
-    		end)
-    		pcall(function()
-    			button.TouchTap:Connect(function()
-    				window:SelectTab(tab)
-    			end)
-    		end)
-
-    		table.insert(window.Tabs, tab)
-    		table.insert(window._cards, button)
-    		table.insert(window._strokes, tabStroke)
-    		window:RefreshSidebar()
-    		if #window.Tabs == 1 then
-    			window:SelectTab(tab)
-    		end
-    		return setmetatable(tab, TabMT)
-    	end
-
-    	function window:Destroy()
-    		if window._destroyed then return end
-    		window._destroyed = true
-    		for _, connection in ipairs(window._connections) do
-    			connection:Disconnect()
-    		end
-    		gui:Destroy()
-    		floatGui:Destroy()
-    	end
-
-    	draggable(topbar, main, window._connections)
-
-    	local floatGui = make("ScreenGui", {
-    		Name = "ClipperHub_Float",
-    		ResetOnSpawn = false,
-    		IgnoreGuiInset = true,
-    		DisplayOrder = 2147483647,
-    	})
-    	pcall(function()
-    		if type(syn) == "table" and type(syn.protect_gui) == "function" then
-    			syn.protect_gui(floatGui)
-    		end
-    	end)
-    	pcall(function() floatGui.Parent = uiHost end)
-    	if floatGui.Parent ~= uiHost then
-    		floatGui.Parent = playerGui
-    	end
-
-    	local floatBtn = make("ImageButton", {
-    		Name = "FloatToggle",
-    		Size = UDim2.fromOffset(52, 52),
-    		Position = UDim2.fromOffset(12, 130),
-    		BackgroundColor3 = C.card,
-    		BorderSizePixel = 0,
-    		AutoButtonColor = false,
-    		Image = CONFIG.LogoAsset,
-    		ImageColor3 = Color3.new(1, 1, 1),
-    		ScaleType = Enum.ScaleType.Fit,
-    	}, floatGui)
-    	round(floatBtn, 15)
-    	outline(floatBtn, C.blue, 1.5, 0.25)
-    	floatBtn.MouseButton1Click:Connect(function()
-    		window:Toggle()
-    	end)
-    	draggable(floatBtn, floatBtn, window._connections)
-
-    	task.spawn(function()
-    		while not window._destroyed do
-    			task.wait(1)
-    			if gui.Parent ~= uiHost then
-    				pcall(function() gui.Parent = uiHost end)
-    			end
-    			if floatGui.Parent ~= uiHost then
-    				pcall(function() floatGui.Parent = uiHost end)
-    			end
-    			if floatBtn.Parent ~= floatGui then
-    				pcall(function() floatBtn.Parent = floatGui end)
-    			end
-    			gui.DisplayOrder = 2147483646
-    			floatGui.DisplayOrder = 2147483647
-    			gui.Enabled = true
-    			floatGui.Enabled = true
-    		end
-    	end)
-
-    	minBtn.MouseButton1Click:Connect(function()
-    		window:Minimize()
-    	end)
-    	closeBtn.MouseButton1Click:Connect(function()
-    		window:Toggle(false)
-    	end)
-
-    	table.insert(window._connections, UserInputService.InputBegan:Connect(function(input, processed)
-    		if processed then return end
-    		if input.KeyCode == CONFIG.ToggleKey then
-    			window:Toggle()
-    		end
-    	end))
-
-
-    	return window
-    end
-    addLog("[ClipperHub] UI siap dalam " .. tostring(math.floor((os.clock() - startedAt) * 1000)) .. " ms")
-    end)
-
-    if not loaded then
-    	local message = "[ClipperHub] ERROR: " .. tostring(loadError)
-    	addLog(message)
-    	if debugFrame then debugFrame.Visible = true end
-    	pcall(function()
-    		local plr = game:GetService("Players").LocalPlayer
-    		local pg = plr and plr:FindFirstChild("PlayerGui")
-    		if not pg then return end
-    		local g = Instance.new("ScreenGui")
-    		g.Name = "ClipperHub_Error"
-    		g.IgnoreGuiInset = true
-    		g.Parent = pg
-    		local f = Instance.new("Frame", g)
-    		f.Size = UDim2.fromOffset(440, 140)
-    		f.Position = UDim2.fromScale(0.5, 0.5)
-    		f.AnchorPoint = Vector2.new(0.5, 0.5)
-    		f.BackgroundColor3 = Color3.fromRGB(35, 12, 18)
-    		local t = Instance.new("TextLabel", f)
-    		t.Size = UDim2.new(1, -20, 1, -20)
-    		t.Position = UDim2.fromOffset(10, 10)
-    		t.BackgroundTransparency = 1
-    		t.Text = message
-    		t.TextColor3 = Color3.fromRGB(255, 220, 220)
-    		t.TextWrapped = true
-    		t.Font = Enum.Font.Code
-    		t.TextSize = 13
-    		task.delay(15, function()
-    			g:Destroy()
-    		end)
-    	end)
-    end
-    local PAGE_ICONS = {
-        home    = "rbxassetid://7733960981",
-        egg     = "rbxassetid://8997385940",
-        gear    = "rbxassetid://7734053495",
-        target  = "rbxassetid://7734052925",
-        gallery = "rbxassetid://7734021469",
-        map     = "rbxassetid://7733992829",
-        log     = "rbxassetid://7733964370",
-        info    = "rbxassetid://7733978098",
-    }
-
-    local BFEUI = {}
-    BFEUI.__index = BFEUI
-    local Page = {}
-    Page.__index = Page
-
-    function BFEUI.new(cfg)
-        cfg = cfg or {}
-        pcall(function()
-            local old = getgenv and getgenv().ClipperHubWindow
-            if old and type(old.Destroy) == "function" then old:Destroy() end
-        end)
-        local self = setmetatable({
-            cfg = cfg,
-            pages = {}, pageOrder = {},
-            current = nil, onPageShow = nil,
-            destroyed = false, toasts = {},
-            width = CONFIG.Width, height = CONFIG.Height,
-        }, BFEUI)
-        local ok, win = pcall(function()
-            return Tempete:CreateWindow({
-                Name = cfg.title or CONFIG.Name,
-                Version = cfg.version or "5.9",
-                Logo = "rbxassetid://" .. tostring(cfg.logoAssetId or "139596267825162"),
-                Width = CONFIG.Width,
-                Height = CONFIG.Height,
-            })
-        end)
-        if not ok or type(win) ~= "table" then
-            error("Gagal membuat UI ClipperHub: " .. tostring(win))
-        end
-        self.window = win
-        self.gui = win.Gui
-        pcall(function()
-            if getgenv then
-                getgenv().ClipperHub = Tempete
-                getgenv().ClipperHubWindow = win
-                getgenv().BFE_V5_UI = self
-            end
-        end)
-        return self
-    end
-
-    function BFEUI:page(id, label, iconName)
-        if self.pages[id] then return self.pages[id] end
-        local tab = self.window:AddTab(label or id, PAGE_ICONS[iconName])
-        local page = setmetatable({ id = id, title = label, tab = tab, ui = self }, Page)
-        self.pages[id] = page
-        self.pageOrder[#self.pageOrder + 1] = page
-        tab.Button.MouseButton1Click:Connect(function()
-            self:showPage(id)
-        end)
-        if not self.current then self:showPage(id) end
-        return page
-    end
-
-    function BFEUI:showPage(id)
-        local page = self.pages[id]
-        if not page then return end
-        self.current = id
-        self.window:SelectTab(page.tab)
-        if self.onPageShow then pcall(self.onPageShow, id) end
-    end
-
-    function BFEUI:minimize()
-        self.window:Minimize(true)
-    end
-
-    function BFEUI:show()
-        self.window:Toggle(true)
-        self.window:Minimize(false)
-    end
-
-    function BFEUI:setActive(v)
-        pcall(function()
-            self.window:SetStatus("Auto Steal: " .. (v and "Aktif" or "Mati"))
-        end)
-    end
-
-    function BFEUI:toast(text, kind)
-        local prefix = kind == "warn" and "[!] " or (kind == "error" and "[x] " or "")
-        self.window:Notify(prefix .. tostring(text), 3.2)
-    end
-
-    function BFEUI:destroy(reason)
-        if self.destroyed then return end
-        self.destroyed = true
-        envSet("BFE_V5_Running", nil)
-        pcall(function() self.window:Destroy() end)
-        pcall(function()
-            if getgenv then getgenv().ClipperHubWindow = nil end
-        end)
-        if self.cfg.onDestroy then pcall(self.cfg.onDestroy, reason or "destroy") end
-    end
-
-    BFEUI.Destroy = BFEUI.destroy
-
-    function Page:section(text)
-        return self.tab:AddSection(text)
-    end
-
-    function Page:addLabel(text, opts)
-        opts = opts or {}
-        local label = self.tab:AddLabel(text, opts.height or 36)
-        if opts.color then label.TextColor3 = opts.color end
-        if opts.size then label.TextSize = opts.size end
-        return label
-    end
-
-    function Page:note(text, color)
-        local label = self.tab:AddLabel(text, 44)
-        if color then label.TextColor3 = color end
-        return label
-    end
-
-    function Page:divider()
-        local line = make("Frame", {
-            Size = UDim2.new(1, -4, 0, 1),
-            BackgroundColor3 = C.line,
-            BorderSizePixel = 0,
-            LayoutOrder = self.tab._order,
-        }, self.tab.Frame)
-        self.tab._order = self.tab._order + 1
-        return line
-    end
-
-    function Page:frame(h)
-        return addCard(self.tab, h or 120)
-    end
-
-    function Page:button(text, cb, opts)
-        local button = self.tab:AddButton(text, cb)
-        if opts and opts.variant == "danger" then
-            button.BackgroundColor3 = Color3.fromRGB(88, 26, 38)
-        end
-        return button
-    end
-
-    function Page:buttonRow(items, h)
-        local frame = addCard(self.tab, h or 46)
-        local list = stack(frame, 8)
-        list.FillDirection = Enum.FillDirection.Horizontal
-        list.HorizontalAlignment = Enum.HorizontalAlignment.Center
-        local count = math.max(1, #(items or {}))
-        for i, item in ipairs(items or {}) do
-            local button = make("TextButton", {
-                Size = UDim2.new(1 / count, -8 / count, 1, 0),
-                BackgroundColor3 = item.variant == "primary" and C.blueDeep or C.card,
-                BorderSizePixel = 0,
-                AutoButtonColor = false,
-                Text = "",
-            }, frame)
-            round(button, 8)
-            make("TextLabel", {
-                Size = UDim2.fromScale(1, 1),
-                BackgroundTransparency = 1,
-                Text = tostring(item.text or ""),
-                Font = Enum.Font.GothamSemibold,
-                TextSize = 12,
-                TextColor3 = C.text,
-            }, button)
-            button.MouseButton1Click:Connect(function()
-                safeCall(item.callback)
-            end)
-        end
-        return frame
-    end
-
-    function Page:toggle(text, initial, onChange)
-        local frame = addCard(self.tab, 44)
-        make("TextLabel", {
-            Size = UDim2.new(1, -70, 1, 0),
-            Position = UDim2.fromOffset(12, 0),
-            BackgroundTransparency = 1,
-            Text = tostring(text),
-            Font = Enum.Font.GothamMedium,
-            TextSize = 13,
-            TextColor3 = C.text,
-            TextXAlignment = Enum.TextXAlignment.Left,
-        }, frame)
-        local state = initial == true
-        local box = make("TextButton", {
-            Size = UDim2.fromOffset(44, 24),
-            Position = UDim2.new(1, -56, 0.5, -12),
-            BackgroundColor3 = state and C.blue or C.bg,
-            BorderSizePixel = 0,
-            AutoButtonColor = false,
-            Text = "",
-        }, frame)
-        round(box, 12)
-        local knob = make("Frame", {
-            Size = UDim2.fromOffset(18, 18),
-            Position = state and UDim2.fromOffset(23, 3) or UDim2.fromOffset(3, 3),
-            BackgroundColor3 = state and Color3.new(1, 1, 1) or C.dim,
-            BorderSizePixel = 0,
-        }, box)
-        round(knob, 9)
-        local function render()
-            box.BackgroundColor3 = state and C.blue or C.bg
-            knob.Position = state and UDim2.fromOffset(23, 3) or UDim2.fromOffset(3, 3)
-            knob.BackgroundColor3 = state and Color3.new(1, 1, 1) or C.dim
-        end
-        box.MouseButton1Click:Connect(function()
-            state = not state
-            tween(box, { BackgroundColor3 = state and C.blue or C.bg })
-            tween(knob, {
-                Position = state and UDim2.fromOffset(23, 3) or UDim2.fromOffset(3, 3),
-                BackgroundColor3 = state and Color3.new(1, 1, 1) or C.dim,
-            })
-            safeCall(onChange, state)
-        end)
-        render()
-        return {
-            frame = frame, object = frame,
-            get = function() return state end,
-            set = function(v) state = v == true; render() end,
-        }
-    end
-
-    function Page:dropdown(text, options, initial, onChange)
-        local frame = addCard(self.tab, 46)
-        local click = make("TextButton", {
-            Size = UDim2.fromScale(1, 1),
-            BackgroundTransparency = 1,
-            BorderSizePixel = 0,
-            AutoButtonColor = false,
-            Text = "",
-            ZIndex = 1,
-        }, frame)
-        make("TextLabel", {
-            Size = UDim2.new(0.48, 0, 1, 0),
-            Position = UDim2.fromOffset(12, 0),
-            BackgroundTransparency = 1,
-            Text = tostring(text),
-            Font = Enum.Font.GothamMedium,
-            TextSize = 13,
-            TextColor3 = C.text,
-            TextXAlignment = Enum.TextXAlignment.Left,
-            ZIndex = 2,
-        }, frame)
-        local valueLabel = make("TextLabel", {
-            Size = UDim2.new(0.44, 0, 1, 0),
-            Position = UDim2.new(0.52, 0, 0, 0),
-            BackgroundTransparency = 1,
-            Text = "",
-            Font = Enum.Font.GothamBold,
-            TextSize = 13,
-            TextColor3 = C.blueSoft,
-            TextXAlignment = Enum.TextXAlignment.Right,
-            ZIndex = 2,
-        }, frame)
-        local idx = math.clamp(initial or 1, 1, math.max(1, #(options or {})))
-        local function render()
-            valueLabel.Text = tostring(options and options[idx] or "-")
-        end
-        render()
-        click.MouseButton1Click:Connect(function()
-            local total = math.max(1, #(options or {}))
-            idx = (idx % total) + 1
-            render()
-            safeCall(onChange, options and options[idx], idx)
-        end)
-        return {
-            frame = frame, object = frame,
-            get = function() return idx, options and options[idx] end,
-            set = function(v)
-                idx = math.clamp(v or 1, 1, math.max(1, #(options or {})))
-                render()
-            end,
-            setOptions = function(newOptions, newIndex)
-                options = newOptions
-                idx = math.clamp(newIndex or idx or 1, 1, math.max(1, #(options or {})))
-                render()
-            end,
-        }
-    end
-
-    function Page:stepper(text, minv, maxv, step, initial, onChange, fmt)
-        local frame = addCard(self.tab, 46)
-        make("TextLabel", {
-            Size = UDim2.new(1, -140, 1, 0),
-            Position = UDim2.fromOffset(12, 0),
-            BackgroundTransparency = 1,
-            Text = tostring(text),
-            Font = Enum.Font.GothamMedium,
-            TextSize = 12,
-            TextColor3 = C.text,
-            TextXAlignment = Enum.TextXAlignment.Left,
-        }, frame)
-        local valueLabel = make("TextLabel", {
-            Size = UDim2.fromOffset(72, 26),
-            Position = UDim2.new(1, -108, 0.5, -13),
-            BackgroundTransparency = 1,
-            Text = "",
-            Font = Enum.Font.GothamBold,
-            TextSize = 12,
-            TextColor3 = C.blueSoft,
-            TextXAlignment = Enum.TextXAlignment.Right,
-        }, frame)
-        local minus = make("TextButton", {
-            Size = UDim2.fromOffset(30, 26),
-            Position = UDim2.new(1, -72, 0.5, -13),
-            BackgroundColor3 = C.cardHover,
-            BorderSizePixel = 0,
-            Text = "-",
-            TextColor3 = C.text,
-            Font = Enum.Font.GothamBold,
-            TextSize = 15,
-        }, frame)
-        round(minus, 7)
-        local plus = make("TextButton", {
-            Size = UDim2.fromOffset(30, 26),
-            Position = UDim2.new(1, -36, 0.5, -13),
-            BackgroundColor3 = C.cardHover,
-            BorderSizePixel = 0,
-            Text = "+",
-            TextColor3 = C.text,
-            Font = Enum.Font.GothamBold,
-            TextSize = 15,
-        }, frame)
-        round(plus, 7)
-        local function snap(v)
-            local s = step or 1
-            local snapped = minv + math.floor(((v or minv) - minv) / s + 0.5) * s
-            return math.clamp(snapped, minv or 0, maxv or 1)
-        end
-        local value = snap(initial or minv)
-        local function render()
-            valueLabel.Text = fmt and fmt(value) or tostring(value)
-        end
-        local function apply(v, notify)
-            value = snap(v)
-            render()
-            if notify then safeCall(onChange, value) end
-        end
-        minus.MouseButton1Click:Connect(function() apply(value - (step or 1), true) end)
-        plus.MouseButton1Click:Connect(function() apply(value + (step or 1), true) end)
-        render()
-        return {
-            get = function() return value end,
-            set = function(v) apply(v, false) end,
-        }
-    end
-
-    function Page:card(rows)
-        local frame = addCard(self.tab, 16 + math.max(1, #(rows or {})) * 22)
-        inset(frame, 8)
-        stack(frame, 4)
-        local labels = {}
-        for i, row in ipairs(rows or {}) do
-            local r = make("Frame", {
-                Size = UDim2.new(1, 0, 0, 20),
-                BackgroundTransparency = 1,
-                LayoutOrder = i,
-            }, frame)
-            make("TextLabel", {
-                Size = UDim2.new(0.54, 0, 1, 0),
-                BackgroundTransparency = 1,
-                Text = tostring(row[1]),
-                TextColor3 = C.dim,
-                Font = Enum.Font.GothamMedium,
-                TextSize = 11,
-                TextXAlignment = Enum.TextXAlignment.Left,
-                TextTruncate = Enum.TextTruncate.AtEnd,
-            }, r)
-            local valueLabel = make("TextLabel", {
-                Size = UDim2.new(0.46, 0, 1, 0),
-                Position = UDim2.new(0.54, 0, 0, 0),
-                BackgroundTransparency = 1,
-                Text = tostring(row[2] or "-"),
-                TextColor3 = C.text,
-                Font = Enum.Font.GothamBold,
-                TextSize = 11,
-                TextXAlignment = Enum.TextXAlignment.Right,
-                TextTruncate = Enum.TextTruncate.AtEnd,
-            }, r)
-            labels[row[1]] = valueLabel
-        end
-        return {
-            frame = frame, labels = labels,
-            set = function(key, text, color)
-                local label = labels[key]
-                if label then
-                    label.Text = tostring(text)
-                    label.TextColor3 = color or C.text
-                end
-            end,
-        }
-    end
-    return BFEUI
-end
-
- 
-local function boot()
-    envSet("BFE_V5_Running", true)
-    envSet("BFE_Build", "20261129-fix2")
-
-    local TweenService = game:GetService("TweenService")
-    local UIS = game:GetService("UserInputService")
-    local ReplicatedStorage = game:GetService("ReplicatedStorage")
-
-     
-     
-    local C = {
-        bg      = Color3.fromRGB(7, 9, 14),       
-        panel   = Color3.fromRGB(14, 18, 28),     
-        panel2  = Color3.fromRGB(18, 24, 38),
-        panel3  = Color3.fromRGB(24, 33, 52),
-        stroke  = Color3.fromRGB(33, 52, 82),     
-        text    = Color3.fromRGB(232, 240, 255),  
-        sub     = Color3.fromRGB(140, 160, 192),  
-        accent  = Color3.fromRGB(48, 145, 255),   
-        accent2 = Color3.fromRGB(18, 72, 150),    
-        green   = Color3.fromRGB(72, 220, 152),
-        red     = Color3.fromRGB(255, 96, 112),
-        yellow  = Color3.fromRGB(247, 190, 74),
-    }
-
-    local function inst(cls, props, parent)
-        local o = Instance.new(cls)
-        if props then
-            for k, v in pairs(props) do o[k] = v end
-        end
-        if parent ~= nil then o.Parent = parent end
-        return o
-    end
-
-    local function corner(o, r)
-        local c = Instance.new("UICorner")
-        c.CornerRadius = UDim.new(0, r or 10)
-        c.Parent = o
-        return c
-    end
-
-    local function stroke(o, color, thickness, transparency)
-        local s = Instance.new("UIStroke")
-        s.Color = color or C.stroke
-        s.Thickness = thickness or 1
-        s.Transparency = transparency or 0
-        s.Parent = o
-        return s
-    end
-
-     
-     
-    local function drawIcon(parent, name, size, color, knock)
-        local s = size or 20
-        local accent = color or C.accent
-        local cut = knock or C.panel
-        local u = s / 24
-
-        local holder = inst("Frame", {
-            Name = "Icon_" .. tostring(name or "dot"),
-            Size = UDim2.fromOffset(s, s),
-            BackgroundTransparency = 1,
-            BorderSizePixel = 0,
-        }, parent)
-
-        local painted = {}
-        local function part(x, y, w, h, col, radius, rotation, isPaint)
-            local f = inst("Frame", {
-                Size = UDim2.fromOffset(w * u, h * u),
-                Position = UDim2.fromOffset(x * u, y * u),
-                BackgroundColor3 = col,
-                BorderSizePixel = 0,
-                Rotation = rotation or 0,
-            }, holder)
-            corner(f, (radius or 0) * u)
-            if isPaint then painted[#painted + 1] = f end
-            return f
-        end
-        local function ring(x, y, d, thickness, col)
-            part(x, y, d, d, col, d / 2, nil, true)
-            local inner = d - thickness * 2
-            part(x + thickness, y + thickness, inner, inner, cut, inner / 2, nil, false)
-        end
-
-        local label
-        if name == "clipperhub" or name == "brand" then
-            part(1, 1, 22, 22, accent, 6, nil, true)           
-            part(17, 1, 3, 7, cut, 1.5, 38, false)             
-            label = inst("TextLabel", {
-                Size = UDim2.fromOffset(s, s),
-                BackgroundTransparency = 1,
-                Text = "C",
-                TextColor3 = cut,
-                Font = Enum.Font.GothamBold,
-                TextSize = 15 * u,
-            }, holder)
-        elseif name == "egg" then
-            part(7, 3, 10, 18, accent, 5, nil, true)
-            part(9, 6, 2, 6, cut, 1, -20, false)
-        elseif name == "home" then
-            part(5, 4, 14, 14, accent, 2, 45, true)
-            part(7, 13, 10, 8, accent, 2, nil, true)
-            part(10, 15, 4, 7, cut, 2, nil, false)
-        elseif name == "gear" then
-            ring(4, 4, 16, 4, accent)
-            part(10, 10, 4, 4, accent, 2, nil, true)
-            part(11, 1, 2, 4, accent, 1, nil, true)
-            part(11, 19, 2, 4, accent, 1, nil, true)
-            part(1, 11, 4, 2, accent, 1, nil, true)
-            part(19, 11, 4, 2, accent, 1, nil, true)
-        elseif name == "target" then
-            ring(2, 2, 20, 3, accent)
-            ring(7, 7, 10, 3, accent)
-            part(10, 10, 4, 4, accent, 2, nil, true)
-        elseif name == "map" then
-            part(3, 5, 6, 14, accent, 2, -8, true)
-            part(9, 4, 6, 15, accent, 2, 6, true)
-            part(15, 5, 6, 14, accent, 2, -5, true)
-        elseif name == "log" then
-            part(4, 4, 4, 4, accent, 2, nil, true)
-            part(10, 5, 10, 2, accent, 1, nil, true)
-            part(4, 11, 4, 4, accent, 2, nil, true)
-            part(10, 12, 10, 2, accent, 1, nil, true)
-            part(4, 18, 4, 4, accent, 2, nil, true)
-            part(10, 19, 10, 2, accent, 1, nil, true)
-        elseif name == "gallery" then
-            part(4, 4, 16, 16, accent, 5, nil, true)
-            part(7, 7, 8, 8, cut, 4, nil, false)
-        elseif name == "info" then
-            part(5, 9, 14, 4, accent, 2, nil, true)
-            part(8, 5, 8, 8, accent, 3, nil, true)
-            part(8, 16, 8, 4, accent, 2, nil, true)
-        else
-            part(8, 8, 8, 8, accent, 4, nil, true)
-        end
-
-        local function setIconColor(col)
-            for _, f in ipairs(painted) do
-                pcall(function() f.BackgroundColor3 = col end)
-            end
-            if label then pcall(function() label.TextColor3 = col end) end
-        end
-
-        return {
-            object = holder,
-            setColor = setIconColor,
-        }
-    end
-
-    local GC = C
-    local BFEUI = createBFEUIAdapter()
-
-     
-    local AREAS = {
-        {"Forest",         Vector3.new(597, 72, -316)},
-        {"Lake",           Vector3.new(743, 72, -419)},
-        {"Desert",         Vector3.new(950, 72, -311)},
-        {"Jungle",         Vector3.new(1188, 71, -421)},
-        {"Snow",           Vector3.new(1492, 78, -304)},
-        {"Volcano",        Vector3.new(1874, 74, -415)},
-        {"Abyss Ocean",    Vector3.new(2283, 77, -312)},
-        {"Prehistoric",    Vector3.new(2809, 74, -417)},
-        {"Cosmic",         Vector3.new(3393, 83, -312)},
-        {"Royal Kingdom",  Vector3.new(4031, 83, -414)},
-        {"Crystal Canyon", Vector3.new(4800, 83, -323)},
-    }
-    local AREA_NAMES = {}
-    for i, a in ipairs(AREAS) do AREA_NAMES[i] = a[1] end
-
-    local SORTS = {"Auto (terbaik)", "Rarity", "Value", "Progression", "Terdekat", "Berat (kg)"}
-    local RARITY = {"common", "uncommon", "rare", "epic", "legendary", "mythic", "secret", "divine", "celestial", "godly", "transcendent", "cosmic", "eternal"}
-    local RARITY_LABEL = {"Basic", "Uncommon", "Rare", "Epic", "Legendary", "Mythic", "Secret", "Divine", "Exclusive", "Exotic", "Superior", "Cosmic", "Eternal"}
-    local RARITY_NAMES = {"Semua", "Uncommon+", "Rare+", "Epic+", "Legendary+", "Mythic+", "Secret+", "Divine+", "Exclusive+", "Exotic+", "Superior+", "Cosmic+", "Eternal+"}
-    local RARITY_COLOR = {
-        Color3.fromRGB(168, 176, 198),
-        Color3.fromRGB(112, 205, 145),
-        Color3.fromRGB(104, 168, 255),
-        Color3.fromRGB(190, 130, 255),
-        Color3.fromRGB(255, 182, 82),
-        Color3.fromRGB(255, 104, 132),
-        Color3.fromRGB(255, 82, 205),
-        Color3.fromRGB(120, 232, 255),
-        Color3.fromRGB(255, 232, 120),
-        Color3.fromRGB(255, 152, 62),
-        Color3.fromRGB(255, 255, 255),
-        Color3.fromRGB(190, 120, 255),
-        Color3.fromRGB(255, 240, 160),
-    }
-     
-    local RARITY_ALIAS = {
-        basic = 1, common = 1, starter = 1, normal = 1,
-        uncommon = 2,
-        rare = 3,
-        ["super rare"] = 4, epic = 4, ["ultra rare"] = 4,
-        legendary = 5, mythical = 6, mythic = 6,
-        secret = 7, hidden = 7,
-        divine = 8, heavenly = 8,
-        celestial = 9, exclusive = 9,
-        exotic = 10, godly = 10, ["god tier"] = 10, immortal = 10, rainbow = 10,
-        superior = 11, transcendent = 11, transendent = 11,
-        cosmic = 12,
-        eternal = 13, brainrotgod = 13, ["brainrot god"] = 13, limited = 13,
-        ultimate = 13, supreme = 13, fabled = 13,
-    }
-    local VALUE_STEPS = {0, 1e3, 1e4, 1e5, 1e6, 1e7, 1e8, 1e9, 1e10, 1e12}
-    local VALUE_NAMES = {"Semua", "1K+", "10K+", "100K+", "1M+", "10M+", "100M+", "1B+", "10B+", "1T+"}
-    local PROG_STEPS = {0, 5, 10, 20, 30, 50, 75, 100, 150, 200, 300, 500}
-    local PROG_NAMES = {"Semua", "5+", "10+", "20+", "30+", "50+", "75+", "100+", "150+", "200+", "300+", "500+"}
-
-    local state = {
-        steal = false, hatch = false, sell = false,
-        area = 1, allAreas = false, autoArea = true,
-        best = true,
-        sort = 1,
-        minRar = 1, minProg = 1, minVal = 1,
-        galleryRar = 1,
-        fallback = true, strict = false, probe = true, lite = true,
-        stealDelay = 0.6, hatchDelay = 1.2, sellDelay = 1.2,
-    }
-
-    local running = true
-    local ui
-    local updateHome
-    local galleryDirty = true
-    local galleryRefresh = nil
-    local gallerySig = ""
-    local areaAutoRef = nil
-    local lastCarry = nil
-    local carryEventSeen = false
-    local categoryRarity = {}
-    local categoryProg = {}
-    local categoryValue = {}
-    local categoryWeight = {}
-    local categoryChance = {}
-    local categoryImage = {}
-    local uidCategory = {}
-    local uidArea = {}
-    local assetUidHints = {}  
-     
-    local catalog = {
-        at = -1e9, count = 0, err = 0, byKey = {}, entries = {}, keyCount = 0, rarRaw = nil, read = nil,
-        rarityNumber = {}, rarityLabel = {},
-        compactKey = function(s)
-            if type(s) ~= "string" then return nil end
-            local v = s:lower():gsub("^%s+", ""):gsub("%s+$", "")
-            v = v:gsub(" egg$", "")
-            v = v:gsub("[^%w]", "")
-            if v == "" then return nil end
-            return v
-        end,
-    }
-    local probeDone = {}
-    local probeAt = -1e9
-    local toggleRefs = {}
-
-     
-    local logs = {}
-     
-     
-    local LOG_CAP = { store = 4000, line = 3000, ui = 300 }
-    local logDirty = true
-    local logScroll, logLabel
-    local autoScroll = true
-
-    local function log(...)
-        local parts = {}
-        for i = 1, select("#", ...) do
-            parts[i] = tostring(select(i, ...))
-        end
-        local line = string.format("[%s] %s", os.date("%H:%M:%S"), table.concat(parts, " "))
-        if #line > LOG_CAP.line then line = line:sub(1, LOG_CAP.line) .. "..." end
-        logs[#logs + 1] = line
-        if #logs > LOG_CAP.store then table.remove(logs, 1) end
-        logDirty = true
-    end
-
-    local function refreshLogUI()
-        if not logScroll or not logLabel then return end
-        if #logs == 0 then
-            logLabel.Text = "(belum ada log)"
-        else
-            local start = 1
-            local hidden = #logs - LOG_CAP.ui
-            if hidden > 0 then start = hidden + 1 end
-            local view = {}
-            if hidden > 0 then
-                view[1] = "... " .. hidden .. " baris sebelumnya disembunyikan (Salin Semua untuk semua) ..."
-            end
-            for i = start, #logs do view[#view + 1] = logs[i] end
-            logLabel.Text = table.concat(view, "\n")
-        end
-        if autoScroll then
-            task.defer(function()
-                if logScroll and logScroll.Parent then
-                    local ok, size = pcall(function() return logScroll.AbsoluteCanvasSize.Y end)
-                    if ok then
-                        logScroll.CanvasPosition = Vector2.new(0, math.max(0, size - logScroll.AbsoluteSize.Y))
-                    end
-                end
-            end)
-        end
-    end
-
-     
-    local function getRoot()
-        local char = lp.Character
-        if not char then return nil end
-        return char:FindFirstChild("HumanoidRootPart")
-    end
-
-    local function teleport(pos)
-        local r = getRoot()
-        if r and pos then
-            pcall(function() r.CFrame = CFrame.new(pos + Vector3.new(0, 3, 0)) end)
-        end
-    end
-
-    local function flat(v)
-        return Vector3.new(v.X, 0, v.Z)
-    end
-
-    local function distXZ(a, b)
-        return (flat(a) - flat(b)).Magnitude
-    end
-
-    local function fmtVal(n)
-        n = tonumber(n) or 0
-        if n >= 1e12 then return string.format("%.2fT", n / 1e12) end
-        if n >= 1e9 then return string.format("%.2fB", n / 1e9) end
-        if n >= 1e6 then return string.format("%.2fM", n / 1e6) end
-        if n >= 1e3 then return string.format("%.2fK", n / 1e3) end
-        return tostring(math.floor(n))
-    end
-
-    local function fmtKg(n)
-        n = tonumber(n) or 0
-        if n >= 1e6 then return fmtVal(n) .. " kg" end
-        if n >= 1e3 then return string.format("%.2fK kg", n / 1e3) end
-        if n >= 100 then return string.format("%.0f kg", n) end
-        if n >= 1 then return string.format("%.1f kg", n) end
-        return string.format("%.2f kg", n)
-    end
-
-    local SUFFIX = {
-        k = 1e3, m = 1e6, b = 1e9, t = 1e12,
-        qa = 1e15, qi = 1e18, sx = 1e21, sp = 1e24,
-        oc = 1e27, no = 1e30, dc = 1e33,
-    }
-
-     
-     
-     
-    local function rarityOf(value)
-        if type(value) == "number" then
-            if value >= 1 and value <= #RARITY then return math.floor(value) end
-            return 0
-        end
-        if type(value) ~= "string" then return 0 end
-        local s = value:lower():gsub("[%s_%-]+", "")
-        if s == "" then return 0 end
-         
-         
-        local rn = catalog and catalog.rarityNumber
-        if rn and rn[s] then return rn[s] end
-        local best = 0
-        for word, idx in pairs(RARITY_ALIAS) do
-            local w = word:gsub("[%s_%-]+", "")
-            if s == w then
-                if idx > best then best = idx end
-            end
-        end
-        return best
-    end
-
-    local function parseValue(s)
-        if type(s) == "number" then return s end
-        s = tostring(s):lower():gsub(",", ""):gsub("%s+", "")
-        local num, suf = s:match("([%d%.]+)([a-z]*)")
-        local n = tonumber(num)
-        if not n then return nil end
-        return n * (SUFFIX[suf] or 1)
-    end
-
-    local function parseChance(s)
-        if type(s) == "number" then return s end
-        s = tostring(s):lower():gsub(",", "")
-        local n = s:match("1%s*in%s*([%d%.]+)") or s:match("1/%s*([%d%.]+)")
-        return tonumber(n)
-    end
-
-    local function ser(v, depth, seen)
-        depth = depth or 0
-        local tv = typeof(v)
-        if tv ~= "table" then
-            if tv == "string" then return '"' .. v .. '"' end
-            return tostring(v)
-        end
-        if depth >= 3 then return "{...}" end
-        seen = seen or {}
-        if seen[v] then return "{cycle}" end
-        seen[v] = true
-        local parts, n = {}, 0
-        for k, val in pairs(v) do
-            n = n + 1
-            if n > 14 then parts[#parts + 1] = "..."; break end
-            parts[#parts + 1] = tostring(k) .. "=" .. ser(val, depth + 1, seen)
-        end
-        return "{" .. table.concat(parts, ", ") .. "}"
-    end
-
-     
-     
-    local function genericEggName(s)
-        if type(s) ~= "string" then return true end
-        local v = s:lower():gsub("^%s+", ""):gsub("%s+$", "")
-        if v == "" or v == "egg" or v == "eggs" or v == "telur" then return true end
-        if v:match("^egg%s*#?%s*%d*$") then return true end
-        if v:match("^telur%s*#?%s*%d*$") then return true end
-        return false
-    end
-
-     
-     
-    local THEME_PROG = {
-        penguin = 1, walrus = 2, bear = 3, tiger = 4, mammoth = 5,
-        king = 6, yeti = 7, dragon = 8, snake = 9, cerberus = 10,
-    }
-
-    local GUID_PATTERN = "%x%x%x%x%x%x%x%x%-%x%x%x%x%-%x%x%x%x%-%x%x%x%x%-%x%x%x%x%x%x%x%x%x%x%x%x"
-    local function guidOf(s)
-        if s == nil then return nil end
-        s = tostring(s)
-        local g = s:match(GUID_PATTERN)
-        if g then return g end
-        local tail = s:match("(%x%x%x%x%x%x%x%x%x%x%x%x%x%x%x%x%x%x%x%x%x%x%x%x%x%x%x%x%x%x%x%x)$")
-        return tail
-    end
-
-     
-    local snapCache = {}
-    local snapByName = {}
-    local snapMeta = {}
-    local snapAt = -1e9
-    local snapLastErr = nil
-
-    local function netRemote(name)
-        local net = ReplicatedStorage:FindFirstChild("Network")
-        if not net then return nil end
-        return net:FindFirstChild(name, true)
-    end
-
-     
-     
-    local function applyCategoryMeta(cat, v)
-        if type(cat) ~= "string" or cat == "" or genericEggName(cat) or type(v) ~= "table" then return end
-        local key = string.lower(cat)
-
-        local pr = tonumber(v.ProgressionOrder or v.OriginalImportNumber)
-        if pr and pr > 0 and pr > (categoryProg[key] or 0) then categoryProg[key] = pr end
-
-        local r = rarityOf(v.Rarity or v.Tier or v.Grade)
-        if r > (categoryRarity[key] or 0) then categoryRarity[key] = r end
-
-        local val = parseValue(v.Value or v.Money or v.PerSecond or v.Price or v.Worth or v.Income)
-        if val and val > (categoryValue[key] or 0) then categoryValue[key] = val end
-
-        local w = parseValue(v.Weight or v.Kg or v.Mass)
-        if w and w > (categoryWeight[key] or 0) then categoryWeight[key] = w end
-
-        local c = parseChance(v.Chance or v.Odds or v.Probability)
-        if c and c > (categoryChance[key] or 0) then categoryChance[key] = c end
-
-        local im = assetIdOf(v.Image or v.Icon or v.Texture or v.Thumbnail or v.AssetId)
-        if im and not categoryImage[key] then categoryImage[key] = im end
-    end
-
-    local function indexSnapshot(t, depth, seen)
-        if type(t) ~= "table" or (depth or 0) > 6 then return end
-        seen = seen or {}
-        if seen[t] then return end
-        seen[t] = true
-        for k, v in pairs(t) do
-            if type(k) == "string" then
-                local id = guidOf(k)
-                if id and type(v) == "table" then snapCache[string.lower(id)] = v end
-            end
-            if type(v) == "table" then
-                local anyCat = v.AssetCategory or v.Category or v.PetDisplayName or v.DisplayName
-                applyCategoryMeta(anyCat, v)
-
-                local uid
-                for _, f in ipairs({"Id", "ID", "EggId", "EggID", "Uid", "UID", "Guid", "GUID", "id"}) do
-                    local s = v[f]
-                    if type(s) == "string" then
-                        local id = guidOf(s)
-                        if id then
-                            snapCache[string.lower(id)] = v
-                            uid = string.lower(id)
-                        end
-                    end
-                end
-                for _, f in ipairs({"DisplayName", "EggName", "Name"}) do
-                    local s = v[f]
-                    if type(s) == "string" and #s > 1 and #s < 48 then
-                        snapByName[string.lower(s)] = v
-                    end
-                end
-                if uid then
-                    snapMeta[uid] = v
-                    local cat = v.AssetCategory or v.Category or v.PetDisplayName or v.DisplayName
-                    if type(cat) == "string" and cat ~= "" and not genericEggName(cat) then
-                        uidCategory[uid] = string.lower(cat)
-                    end
-                    local aid = v.AreaId or v.Area
-                    if type(aid) == "string" then uidArea[uid] = aid end
-                    local pr = tonumber(v.ProgressionOrder or v.OriginalImportNumber)
-                    if pr and cat and not genericEggName(cat) then categoryProg[string.lower(cat)] = pr end
-                end
-                indexSnapshot(v, (depth or 0) + 1, seen)
-            end
-        end
-    end
-
-    local snapEventConn = nil
-    local unpackArgs = table.unpack or unpack
-    local snapLogAt = -1e9
-
-    local function argSig(args)
-        local parts = {}
-        for _, a in ipairs(args) do
-            parts[#parts + 1] = type(a) == "table" and ("(" .. ser(a) .. ")") or tostring(a)
-        end
-        return table.concat(parts, "|")
-    end
-
-    local function noteSnap(msg, verbose)
-        if verbose or os.clock() - snapLogAt > 30 then
-            snapLogAt = os.clock()
-            log(msg)
-        end
-    end
-
-    local function snapCount()
-        local n = 0
-        for _ in pairs(snapCache) do n = n + 1 end
-        return n
-    end
-
-    local function refreshSnapshot(verbose)
-        local rf = netRemote("Eggs: RequestAreaEggSnapshot")
-        if not rf then
-            if verbose then log("Snapshot remote tidak ada (ReplicatedStorage.Network).") end
-            return false
-        end
-
-        if rf:IsA("RemoteEvent") then
-            if not snapEventConn then
-                snapEventConn = rf.OnClientEvent:Connect(function(...)
-                    for i = 1, select("#", ...) do
-                        indexSnapshot((select(i, ...)), 0)
-                    end
-                    snapAt = os.clock()
-                end)
-            end
-            pcall(function() rf:FireServer(state.area) end)
-            task.wait(0.45)
-            snapAt = os.clock()
-            if verbose then log("Snapshot via RemoteEvent dikirim. Ter-index: " .. snapCount()) end
-            return true
-        end
-
-        if not rf:IsA("RemoteFunction") then
-            if verbose then log("Snapshot remote bukan RemoteFunction/RemoteEvent.") end
-            return false
-        end
-
-        local before = snapCount()
-        local areaName = AREAS[state.area][1]
-        local attempts = {
-            {},
-            { state.area },
-            { areaName },
-            { { AreaId = areaName } },
-            { { Area = areaName } },
-            { { areaId = areaName } },
-            { state.area, areaName },
-        }
-        local gotResult = false
-        local lastErr, lastRes
-        for _, args in ipairs(attempts) do
-            local ok, res = pcall(function()
-                return rf:InvokeServer(unpackArgs(args))
-            end)
-            if ok then
-                gotResult = true
-                if not lastRes or (type(lastRes) == "table" and next(lastRes) == nil and type(res) == "table" and next(res) ~= nil) then
-                    lastRes = res
-                end
-                indexSnapshot(res, 0)
-                noteSnap("SNAPSHOT RAW (" .. argSig(args) .. "): " .. ser(res):sub(1, 900), verbose)
-                if snapCount() > before then break end
-                if before > 0 and type(res) == "table" and next(res) ~= nil then break end
-            else
-                lastErr = tostring(res)
-            end
-        end
-
-        if not gotResult then
-            snapLastErr = lastErr
-            if verbose then log("Snapshot error: " .. tostring(lastErr)) end
-            return false
-        end
-
-        snapAt = os.clock()
-        galleryDirty = true
-        if verbose then
-            log("Snapshot OK, " .. snapCount() .. " egg ter-index (area " .. AREAS[state.area][1] .. ").")
-            log("Raw: " .. ser(lastRes):sub(1, 900))
-            if lastErr then log("Catatan: " .. lastErr) end
-        end
-        return true
-    end
-
-     
-    local function refreshRuntimeSnapshot(verbose)
-        local before = snapCount()
-        local areaName = AREAS[state.area][1]
-        local attempts = {
-            {},
-            { state.area },
-            { areaName },
-            { { AreaId = areaName } },
-            { { Area = areaName } },
-        }
-         
-         
-        local any = false
-        for _, remoteName in ipairs({
-            "Eggs: RequestRuntimeSnapshot",
-            "ActiveAssets: RequestRuntimeSnapshot",
-            "ActiveAssets: RequestStealTarget",
-            "Eggs: RequestAreaEggRareSpawnPresentations",
-        }) do
-            local rf = netRemote(remoteName)
-            if rf and rf:IsA("RemoteFunction") then
-                for _, args in ipairs(attempts) do
-                    local ok, res = pcall(function() return rf:InvokeServer(unpackArgs(args)) end)
-                    if ok and res then
-                        any = true
-                        indexSnapshot(res, 0)
-                        noteSnap("RUNTIME RAW [" .. remoteName .. "] (" .. argSig(args) .. "): +"
-                            .. (snapCount() - before) .. " entri | " .. ser(res):sub(1, 900), verbose)
-                        break
-                    end
-                end
-            elseif verbose then
-                log(remoteName .. " remote tidak ada.")
-            end
-        end
-        return any
-    end
-
-     
-     
-     
-    local recordLogAt, recordTryAuto, recordTryVerbose = -1e9, false, false
-    local function noteRecord(msg, verbose)
-        if verbose or os.clock() - recordLogAt > 25 then
-            recordLogAt = os.clock()
-            log(msg)
-        end
-    end
-
-    local function probeRecord(uid, cat, areaName, verbose, fullUid)
-        local realUid = fullUid or (uid and ("AreaEgg_" .. uid) or nil)
-        local key = "uid:" .. tostring(realUid or uid or cat or "-")
-        if probeDone[key] and not verbose then return nil end
-        probeDone[key] = true
-
-        local rf = netRemote("Eggs: RequestEggRecord")
-        if not rf or not rf:IsA("RemoteFunction") then
-            if verbose then log("RequestEggRecord remote tidak ada.") end
-            return nil
-        end
-
-         
-        local ids = {}
-        if realUid then ids[#ids + 1] = realUid end
-        if uid then
-            ids[#ids + 1] = "AreaEgg_" .. uid
-            ids[#ids + 1] = uid
-        end
-
-        local attempts = {}
-        for _, id in ipairs(ids) do
-            attempts[#attempts + 1] = { id }
-            attempts[#attempts + 1] = { { Uid = id } }
-            attempts[#attempts + 1] = { { uid = id } }
-            attempts[#attempts + 1] = { { Uuid = id } }
-            attempts[#attempts + 1] = { { AssetUid = id } }
-            attempts[#attempts + 1] = { { assetUid = id } }
-            if areaName then attempts[#attempts + 1] = { areaName, id } end
-            attempts[#attempts + 1] = { state.area, id }
-        end
-        attempts[#attempts + 1] = {}
-        if cat and not genericEggName(cat) then
-            attempts[#attempts + 1] = { cat }
-            if areaName then attempts[#attempts + 1] = { areaName, cat } end
-        end
-
-        local sigs = {}
-        for _, args in ipairs(attempts) do
-            local sig = argSig(args)
-            if not sigs[sig] then
-                sigs[sig] = true
-                local ok, res = pcall(function() return rf:InvokeServer(unpackArgs(args)) end)
-                if ok and res ~= nil then
-                    if type(res) == "table" then indexSnapshot(res, 0) end
-                    local gotCat = (type(res) == "table" and (res.AssetCategory or res.PetDisplayName
-                        or res.DisplayName or res.Category)) or cat
-                    applyCategoryMeta(gotCat, res)
-                    noteRecord("RECORD " .. sig .. ": " .. ser(res):sub(1, 700), verbose)
-                    if type(res) == "table" and next(res) ~= nil then return res end
-                end
-            end
-        end
-        if (verbose and not recordTryVerbose) or (not verbose and not recordTryAuto) then
-            if verbose then recordTryVerbose = true else recordTryAuto = true end
-            local list = {}
-            for s in pairs(sigs) do list[#list + 1] = s end
-            noteRecord("RECORD coba " .. key .. ": " .. table.concat(list, " | "), verbose)
-        end
-        if verbose then log("RECORD tidak ada untuk " .. key) end
-        return nil
-    end
-
-    local function debugSummary()
-        local function count(t)
-            local c = 0
-            for _ in pairs(t) do c = c + 1 end
-            return c
-        end
-        return string.format("cache=%d nama=%d kategori=%d rarity=%d value=%d weight=%d",
-            snapCount(), count(snapByName), count(uidCategory),
-            count(categoryRarity), count(categoryValue), count(categoryWeight))
-    end
-
-     
-    local function truthy(v)
-        if v == nil or v == false then return false end
-        if type(v) == "number" then return v ~= 0 end
-        local s = tostring(v):lower():gsub("%s+", "")
-        return s ~= "" and s ~= "false" and s ~= "0" and s ~= "none" and s ~= "no" and s ~= "null"
-    end
-
-    local function assetIdOf(s)
-        if type(s) ~= "string" then return nil end
-        local id = s:match("rbxassetid://(%d+)") or s:match("rbxthumb://[^%d]*(%d+)")
-        if not id and s:match("^%d%d%d%d%d+$") then id = s end
-        return id
-    end
-
-    local function scanKV(info, key, value)
-        local kk = tostring(key):lower():gsub("[%s_%-]", "")
-        if kk == "displayname" or kk == "name" or kk == "eggname"
-            or kk == "assetcategory" or kk == "petdisplayname" or kk == "petname"
-            or kk == "assetname" or kk == "category" then
-            if type(value) == "string" and value ~= "" and #value < 48 then info.name = value end
-        elseif kk:find("progression", 1, true) or kk:find("progorder", 1, true) or kk == "order" or kk == "level" or kk == "stage"
-            or kk:find("importnumber", 1, true) then
-            local n = tonumber(value)
-            if n and n > info.prog then info.prog = n end
-        elseif kk:find("chance", 1, true) or kk:find("odds", 1, true) or kk:find("probability", 1, true) or kk:find("luck", 1, true) then
-            local n = parseChance(value) or tonumber(value)
-            if n and n > info.chance then info.chance = n end
-        elseif kk:find("weight", 1, true) or kk:find("mass", 1, true) or kk == "kg" then
-            local n = parseValue(value)
-            if n and n > info.weight then info.weight = n end
-        elseif kk:find("image", 1, true) or kk:find("icon", 1, true) or kk:find("thumbnail", 1, true)
-            or kk:find("texture", 1, true) or kk:find("decal", 1, true) or kk:find("assetid", 1, true) then
-            local id = assetIdOf(value)
-            if id then info.imageId = id end
-        elseif kk:find("rarity", 1, true) or kk:find("tier", 1, true) or kk:find("grade", 1, true)
-            or kk:find("quality", 1, true) or kk:find("class", 1, true) or kk == "rank" then
-            if type(value) == "number" then
-                info.rarNum = math.max(info.rarNum, value)
-                if value >= 1 and value <= #RARITY then
-                    info.rar = math.max(info.rar, math.floor(value))
-                end
-            else
-                local r = rarityOf(value)
-                if r > info.rar then info.rar = r end
-            end
-        elseif kk:find("event", 1, true) or kk:find("night", 1, true) or kk:find("limited", 1, true) or kk:find("special", 1, true) then
-            if truthy(value) then info.event = true end
-        elseif kk:find("value", 1, true) or kk:find("price", 1, true) or kk:find("worth", 1, true)
-            or kk:find("income", 1, true) or kk:find("persecond", 1, true) or kk:find("psec", 1, true) then
-            local n = parseValue(value)
-            if n and n > info.val then info.val = n end
-        end
-    end
-
-    local function scanTable(info, t, depth, seen)
-        if type(t) ~= "table" or depth > 4 then return end
-        seen = seen or {}
-        if seen[t] then return end
-        seen[t] = true
-        for k, v in pairs(t) do
-            if type(v) == "table" then
-                scanTable(info, v, depth + 1, seen)
-            else
-                scanKV(info, k, v)
-            end
-        end
-    end
-
-    local function cleanEggName(s)
-        s = tostring(s or "")
-        s = s:gsub("^%s+", ""):gsub("%s+$", "")
-        if s == "" then return "" end
-        if s:find("^%x%x%x%x%x%x%x%x%-") then return "" end
-        if s:find("AreaEgg", 1, true) and #s > 22 then return "" end
-        if #s > 48 then return "" end
-        return s
-    end
-
-    local function looksLikeStat(txt)
-        local tl = tostring(txt):lower()
-        return tl:find("value", 1, true) or tl:find("berat", 1, true) or tl:find("weight", 1, true)
-            or tl:find("kg", 1, true) or tl:find("1 in", 1, true) or tl:find("1/", 1, true)
-            or tl:find("rarity", 1, true) or tl:find("chance", 1, true) or tl:find("odds", 1, true)
-            or tl:find("progression", 1, true) or tl:find("$", 1, true) or tl:find("coin", 1, true)
-    end
-
-    local function rarityFromText(txt)
-        local tl = tostring(txt):lower():gsub("[%s_%-]+", "")
-        if #tl > 32 then return 0 end
-        local rn = catalog and catalog.rarityNumber
-        if rn and rn[tl] then return rn[tl] end
-        local best = 0
-        for word, idx in pairs(RARITY_ALIAS) do
-            local w = word:gsub("[%s_%-]+", "")
-            if tl == w then
-                if idx > best then best = idx end
-            end
-        end
-        return best
-    end
-
-    local function eggInfo(m)
-        local themedAttr = m:GetAttribute("OurThemedEgg")
-        local petDisp = m:GetAttribute("PetDisplayName")
-        local disp = m:GetAttribute("DisplayName")
-        local modelName = m:GetAttribute("PetModelName")
-        local theme = m:GetAttribute("EggTheme")
-
-         
-         
-        local function eggTitle()
-            local v = cleanEggName(petDisp)
-            if not genericEggName(v) then return v end
-            v = cleanEggName(disp):gsub("%s*[Ee]gg%s*$", ""):gsub("^%s+", ""):gsub("%s+$", "")
-            if not genericEggName(v) then return v end
-            v = cleanEggName(modelName)
-            if not genericEggName(v) then return v end
-            return ""
-        end
-
-        local info = {
-            name = eggTitle(),
-            theme = theme,
-            prog = tonumber(m:GetAttribute("ProgressionOrder")) or 0,
-            themed = truthy(themedAttr),
-            event = false,
-            weight = 0,
-            imageId = nil,
-            rar = 0, rarNum = 0, val = 0, chance = 0,
-            texts = {}, attrs = {},
-        }
-
-        local function scanAttrs(obj, record)
-            local ok, attrs = pcall(function() return obj:GetAttributes() end)
-            if not ok or not attrs then return end
-            for k, v in pairs(attrs) do
-                if type(v) ~= "table" then
-                    if record then info.attrs[#info.attrs + 1] = tostring(k) .. "=" .. tostring(v) end
-                    scanKV(info, k, v)
-                end
-            end
-        end
-
-        scanAttrs(m, true)
-
-        local scannedIds = {}
-        local eggUid = guidOf(m.Name) and string.lower(guidOf(m.Name)) or nil
-        local function applyMeta(key)
-            local cat = uidCategory[key]
-            if cat then
-                if info.name == "" then info.name = cat end
-                local r = categoryRarity[cat]
-                if r and r > info.rar then info.rar = r end
-                local p = categoryProg[cat]
-                if p and p > info.prog then info.prog = p end
-                local v = categoryValue[cat]
-                if v and v > info.val then info.val = v end
-                local w = categoryWeight[cat]
-                if w and w > info.weight then info.weight = w end
-                local c = categoryChance[cat]
-                if c and c > info.chance then info.chance = c end
-                local im = categoryImage[cat]
-                if im and not info.imageId then info.imageId = im end
-            end
-            local aid = uidArea[key]
-            if aid then info.areaId = aid end
-        end
-        local function tryId(name)
-            local id = guidOf(name)
-            if not id then return end
-            local key = string.lower(id)
-            if scannedIds[key] then return end
-            scannedIds[key] = true
-            local data = snapCache[key] or snapMeta[key]
-            if data then scanTable(info, data, 0) end
-            applyMeta(key)
-        end
-        tryId(m.Name)
-        tryId(m:GetAttribute("UniqueId"))
-        tryId(m:GetAttribute("Guid"))
-
-         
-        local anc = m.Parent
-        for _ = 1, 3 do
-            if not anc or anc == workspace then break end
-            scanAttrs(anc, false)
-            tryId(anc.Name)
-            local okKids, kids = pcall(function() return anc:GetChildren() end)
-            if okKids and kids then
-                for _, k in ipairs(kids) do
-                    if k ~= m then
-                        local okv, isv = pcall(function() return k:IsA("ValueBase") end)
-                        if okv and isv then scanKV(info, k.Name, k.Value) end
-                    end
-                end
-            end
-            anc = anc.Parent
-        end
-
-        local desc = m:GetDescendants()
-        for _, d in ipairs(desc) do
-            local ok, attrs = pcall(function() return d:GetAttributes() end)
-            if ok and attrs then
-                for k, v in pairs(attrs) do
-                    local kk = tostring(k):lower()
-                    if kk:find("rarity", 1, true) or kk:find("tier", 1, true) or kk:find("grade", 1, true)
-                        or kk:find("progression", 1, true) or kk:find("chance", 1, true)
-                        or kk:find("weight", 1, true) or kk:find("event", 1, true)
-                        or kk:find("image", 1, true) or kk:find("icon", 1, true) or kk:find("texture", 1, true)
-                        or kk:find("value", 1, true) or kk:find("price", 1, true) or kk:find("income", 1, true) then
-                        scanKV(info, k, v)
-                    end
-                end
-            end
-        end
-
-        local bestName = nil
-        for _, d in ipairs(desc) do
-            if d:IsA("TextLabel") or d:IsA("TextButton") then
-                local txt = d.Text
-                if txt and txt ~= "" then
-                    info.texts[#info.texts + 1] = d.Name .. "=" .. txt
-                    local nl = d.Name:lower()
-                    local tl = txt:lower()
-
-                    if nl:find("rarity", 1, true) or nl:find("tier", 1, true) or nl:find("grade", 1, true) then
-                        local r = rarityOf(txt)
-                        if r > info.rar then info.rar = r end
-                    end
-
-                    if nl:find("chance", 1, true) or nl:find("odds", 1, true) or nl:find("luck", 1, true) or tl:find("1 in", 1, true) then
-                        local c = parseChance(txt)
-                        if c and c > info.chance then info.chance = c end
-                    end
-                    local kg = txt:match("([%d%.]+)%s*[kKmM]?%s*kg")
-                    if kg then
-                        local n = parseValue(kg)
-                        if n and n > info.weight then info.weight = n end
-                    elseif nl:find("weight", 1, true) or nl:find("mass", 1, true) then
-                        local n = parseValue(txt)
-                        if n and n > info.weight then info.weight = n end
-                    end
-                    if nl:find("value", 1, true) or nl:find("price", 1, true) or nl:find("worth", 1, true)
-                        or nl:find("income", 1, true) or nl:find("second", 1, true)
-                        or tl:find("value", 1, true) or tl:find("coins", 1, true) then
-                        local v = parseValue(txt)
-                        if v and v > info.val then info.val = v end
-                    end
-                    if nl:find("progression", 1, true) or nl:find("level", 1, true) or nl:find("stage", 1, true) then
-                        local n = tonumber(txt:match("%d+"))
-                        if n and n > info.prog then info.prog = n end
-                    end
-                    if nl:find("name", 1, true) or nl == "title" or nl:find("eggname", 1, true) then
-                        if #txt > 1 and #txt < 40 and not looksLikeStat(txt) then bestName = bestName or txt end
-                    end
-                    if not info.event and #tl < 40 then
-                        if tl:find("night", 1, true) or tl:find("event egg", 1, true)
-                            or tl:find("limited", 1, true) or tl:find("spawn khusus", 1, true) then
-                            info.event = true
-                        end
-                    end
-                end
-            elseif d:IsA("ImageLabel") or d:IsA("ImageButton") then
-                local id = assetIdOf(d.Image)
-                if id and not info.imageId then info.imageId = id end
-            elseif d:IsA("Decal") or d:IsA("Texture") then
-                local id = assetIdOf(d.Texture)
-                if id and not info.imageId then info.imageId = id end
-            elseif d:IsA("ValueBase") then
-                scanKV(info, d.Name, d.Value)
-            end
-        end
-
-        if bestName then info.name = bestName end
-        if genericEggName(info.name) then
-            local th = cleanEggName(theme)
-            if not genericEggName(th) then info.name = th end
-        end
-        if info.name == "" then
-            info.name = "Egg" .. (info.prog > 0 and (" #" .. tostring(info.prog)) or "")
-        end
-
-        local nm = tostring(info.name):lower()
-        if not info.event and (nm:find("night", 1, true) or nm:find("limited", 1, true)
-            or nm:find("event", 1, true) or nm:find("special", 1, true)) then
-            info.event = true
-        end
-        if info.rar == 0 then
-            local r = rarityFromText(info.name)
-            if r > 0 then info.rar = r end
-        end
-        if info.prog == 0 and type(info.theme) == "string" then
-            info.prog = THEME_PROG[string.lower(info.theme)] or 0
-        end
-
-         
-         
-        local function applyCatalog(name)
-            if type(name) ~= "string" or name == "" then return end
-            local rawKey = string.lower(name)
-            local cmpKey = catalog.compactKey(name)
-            local e = catalog.byKey[rawKey] or catalog.byKey[cmpKey]
-            if not e then
-                for _, ent in ipairs(catalog.entries) do
-                    if ent.keys and (ent.keys[rawKey] or ent.keys[cmpKey]) then
-                        e = ent
-                        break
-                    end
-                end
-            end
-            if not e then return end
-            if info.name == "" and not genericEggName(e.name) then info.name = e.name end
-            if e.rar > info.rar then info.rar = e.rar end
-            if e.prog > info.prog then info.prog = e.prog end
-            if e.val > info.val then info.val = e.val end
-            if e.weight > info.weight then info.weight = e.weight end
-            if e.chance > info.chance then info.chance = e.chance end
-            if e.imageId and not info.imageId then info.imageId = e.imageId end
-            if e.event then info.event = true end
-        end
-        applyCatalog(info.name)
-        applyCatalog(petDisp)
-        applyCatalog(disp)
-        applyCatalog(modelName)
-        applyCatalog(theme)
-        applyCatalog(m.Name)
-
-        local nd = snapByName[tostring(info.name):lower()]
-        if not nd and disp then nd = snapByName[tostring(disp):lower()] end
-        if not nd and theme then nd = snapByName[tostring(theme):lower()] end
-        if nd then scanTable(info, nd, 0) end
-
-         
-         
-        if eggUid and not genericEggName(info.name) and not uidCategory[eggUid] then
-            uidCategory[eggUid] = string.lower(info.name)
-        end
-        if eggUid then applyMeta(eggUid) end
-        if info.name == "" then info.name = "Egg" .. (info.prog > 0 and (" #" .. tostring(info.prog)) or "") end
-        if info.rar == 0 and info.name ~= "" then info.rar = rarityFromText(info.name) end
-
-        return info
-    end
-
-    local infoCache = setmetatable({}, { __mode = "k" })
-    local function eggInfoCached(m)
-        local c = infoCache[m]
-        if c and (os.clock() - c.at) < 4 then return c.info end
-        local info = eggInfo(m)
-        infoCache[m] = { at = os.clock(), info = info }
-        return info
-    end
-
-    local function eggPos(m)
-        local h = m:FindFirstChild("Hitbox", true)
-        if h and h:IsA("BasePart") then return h.Position end
-        local ok, cf = pcall(function() return m:GetPivot() end)
-        if ok and cf then return cf.Position end
-        local p = m:FindFirstChildWhichIsA("BasePart", true)
-        return p and p.Position or nil
-    end
-
-    local function nearestArea(pos)
-        local best, bd = 1, math.huge
-        for i, a in ipairs(AREAS) do
-            local d = distXZ(pos, a[2])
-            if d < bd then best, bd = i, d end
-        end
-        return best, bd
-    end
-
-     
-     
-    local eggCache = { at = -1e9, folder = nil, all = {}, byModel = setmetatable({}, { __mode = "k" }), conns = {} }
-
-    local function cachedEggEntry(m, pos)
-        local e = eggCache.byModel[m]
-        if not e then
-            e = { m = m }
-            eggCache.byModel[m] = e
-        end
-        local uid = guidOf(m.Name)
-        e.pos = pos
-        e.uid = uid and string.lower(uid) or nil
-        e.areaId = m:GetAttribute("AreaId")
-        return e
-    end
-
-    local function collectEggModels(container, out, depth)
-        if not container or (depth or 0) > 6 then return end
-        for _, child in ipairs(container:GetChildren()) do
-            if child:IsA("Folder") then
-                collectEggModels(child, out, depth + 1)
-            elseif child:IsA("Model") then
-                local isEgg = child.Name:find("AreaEgg", 1, true)
-                    or child:FindFirstChild("Hitbox", true)
-                    or child:GetAttribute("EggTheme")
-                    or child:GetAttribute("ProgressionOrder")
-                    or child:GetAttribute("DisplayName")
-                if isEgg then
-                    local pos = eggPos(child)
-                    if pos then out[#out + 1] = cachedEggEntry(child, pos) end
-                else
-                    collectEggModels(child, out, depth + 1)
-                end
-            end
-        end
-    end
-
-    local function rebuildEggCache(folder)
-        if eggCache.folder ~= folder then
-            for _, c in ipairs(eggCache.conns) do pcall(function() c:Disconnect() end) end
-            eggCache.conns = {}
-            eggCache.folder = folder
-            eggCache.byModel = setmetatable({}, { __mode = "k" })
-            pcall(function()
-                eggCache.conns[#eggCache.conns + 1] = folder.DescendantAdded:Connect(function() eggCache.at = -1e9 end)
-                eggCache.conns[#eggCache.conns + 1] = folder.DescendantRemoving:Connect(function() eggCache.at = -1e9 end)
-            end)
-        end
-        local all = {}
-        collectEggModels(folder, all, 0)
-        eggCache.all = all
-        eggCache.at = os.clock()
-    end
-
-    local function eggAreaIndex(e)
-        local aid = e.areaId or (e.uid and uidArea[e.uid])
-        if type(aid) == "string" then
-            for i, a in ipairs(AREAS) do
-                if string.lower(a[1]) == string.lower(aid) then return i, 0 end
-            end
-        end
-        return nearestArea(e.pos)
-    end
-
-    local function areaEggs(forceAll)
-        local folder = workspace:FindFirstChild("AreaEggSlotsClient")
-        if not folder then return {} end
-        if eggCache.folder ~= folder or os.clock() - eggCache.at > 1.5 then
-            rebuildEggCache(folder)
-        end
-        local out = eggCache.all
-        if forceAll or state.allAreas then return out end
-        local filtered = {}
-        for _, e in ipairs(out) do
-            if eggAreaIndex(e) == state.area then filtered[#filtered + 1] = e end
-        end
-        return filtered
-    end
-
-     
-    local function clearInfoCache()
-        infoCache = setmetatable({}, { __mode = "k" })
-        for _, e in ipairs(eggCache.all) do e.info = nil end
-    end
-
-    local function passFilter(info)
-        if state.strict then
-            if state.minRar > 1 and (info.rar == 0 or info.rar < state.minRar) then return false end
-            if state.minProg > 1 and (info.prog == 0 or info.prog < PROG_STEPS[state.minProg]) then return false end
-            if state.minVal > 1 and (info.val == 0 or info.val < VALUE_STEPS[state.minVal]) then return false end
-        else
-             
-            if state.minRar > 1 and info.rar > 0 and info.rar < state.minRar then return false end
-            if state.minProg > 1 and info.prog > 0 and info.prog < PROG_STEPS[state.minProg] then return false end
-            if state.minVal > 1 and info.val > 0 and info.val < VALUE_STEPS[state.minVal] then return false end
-        end
-        return true
-    end
-
-    local function eggScore(e, sort, rootPos)
-        local i = e.info or {}
-        local d = rootPos and (e.pos - rootPos).Magnitude or 0
-        local themed = i.themed and 1 or 0
-        local event = i.event and 1 or 0
-        local chance = i.chance or 0
-        local val = i.val or 0
-        local rar = i.rar or 0
-        local prog = i.prog or 0
-        local weight = i.weight or 0
-        local chanceScore = chance > 0 and (1 / chance) or 0
-        if sort == 1 then
-             
-            return event * 1e21
-                + rar * 1e18
-                + prog * 1e12
-                + chanceScore * 1e9
-                + math.min(val, 1e9)
-                + weight * 1e3
-                + themed * 1e6
-        elseif sort == 2 then
-            return rar * 1e18 + event * 1e15 + prog * 1e9 + math.min(val, 1e9)
-        elseif sort == 3 then
-            return val * 1e6 + rar * 1e3 + prog + event * 1e12
-        elseif sort == 4 then
-            return prog * 1e12 + rar * 1e6 + math.min(val, 1e9) + event * 1e18
-        elseif sort == 5 then
-            return -d
-        else
-            return weight * 1e9 + math.min(val, 1e9) + rar * 1e3 + prog
-        end
-    end
-
-    local lastFilterLog, lastFallbackLog, lastDataWarn = 0, 0, 0
-
-    local function pickBest(eggs, silent)
-        local r = getRoot()
-        local rp = r and r.Position
-        local filtered = {}
-        local hasRar, hasVal, hasProg, hasAny = false, false, false, false
-        for _, e in ipairs(eggs) do
-            e.info = e.info or eggInfoCached(e.m)
-            local i = e.info
-            if i.rar > 0 then hasRar = true end
-            if i.val > 0 then hasVal = true end
-            if i.prog > 0 then hasProg = true end
-            if i.rar > 0 or i.val > 0 or i.prog > 0 or i.chance > 0 or i.weight > 0 then hasAny = true end
-            if passFilter(i) then filtered[#filtered + 1] = e end
-        end
-
-        if not silent and os.clock() - lastDataWarn > 15 then
-            local miss = {}
-            if state.minRar > 1 and not hasRar then miss[#miss + 1] = "rarity" end
-            if state.minVal > 1 and not hasVal then miss[#miss + 1] = "value" end
-            if not hasAny then
-                lastDataWarn = os.clock()
-                log("Data " .. AREAS[state.area][1] .. " belum terbaca (" .. #eggs .. " egg). Ambil 1 egg dulu supaya Claim Feedback/CarryState mengisi nama + rarity, lalu Muat Ulang galeri.")
-            elseif #miss > 0 then
-                lastDataWarn = os.clock()
-                log("Data " .. table.concat(miss, "/") .. " tidak tersedia -> filter itu diabaikan. Pakai Min Progression.")
-            end
-        end
-
-        local useList = filtered
-        if #useList == 0 then
-            if state.fallback then
-                useList = eggs
-                for _, e in ipairs(useList) do e.info = e.info or eggInfoCached(e.m) end
-                if not silent and os.clock() - lastFallbackLog > 8 then
-                    lastFallbackLog = os.clock()
-                    local reason = state.strict and "Filter ketat menolak semua" or "Filter tidak menemukan kandidat"
-                    log(reason .. " -> fallback ke semua egg.")
-                end
-            else
-                if not silent and os.clock() - lastFilterLog > 8 then
-                    lastFilterLog = os.clock()
-                    log("Best Egg: tidak ada yang lolos filter. Turunkan Min / aktifkan Fallback.")
-                end
-                return nil, #filtered
-            end
-        end
-
-        local best, bs, bd
-        for _, e in ipairs(useList) do
-            local s = eggScore(e, state.sort, rp)
-            local d = rp and (e.pos - rp).Magnitude or 0
-            if not bs or s > bs or (s == bs and d < (bd or math.huge)) then
-                best, bs, bd = e, s, d
-            end
-        end
-        return best, #filtered
-    end
-
-     
-     
-     
-     
-     
-     
-     
-    do
-        local function safeRequireModule(mod)
-            local co = coroutine.create(function()
-                return require(mod)
-            end)
-            local ok, res = coroutine.resume(co)
-            if coroutine.status(co) == "suspended" then return false, "yield" end
-            return ok, res
-        end
-
-        local function addCatalogKeys(out, s)
-            if type(s) ~= "string" then return end
-            s = s:gsub("^%s+", ""):gsub("%s+$", "")
-            if s == "" or genericEggName(s) then return end
-            local raw = string.lower(s)
-            out[raw] = true
-            local c = catalog.compactKey(s)
-            if c then out[c] = true end
-        end
-
-        local function catalogInfoFromData(mod, data)
-            local info = {
-                name = tostring(mod.Name),
-                theme = nil,
-                prog = 0,
-                themed = false,
-                event = false,
-                weight = 0,
-                imageId = nil,
-                rar = 0,
-                rarNum = 0,
-                val = 0,
-                chance = 0,
-                texts = {},
-                attrs = {},
-                source = "catalog",
-            }
-            pcall(scanTable, info, data, 0)
-            if genericEggName(info.name) then info.name = tostring(mod.Name) end
-            if info.rar == 0 then info.rar = rarityFromText(info.name) end
-
-            local keys = {}
-            addCatalogKeys(keys, mod.Name)
-            addCatalogKeys(keys, info.name)
-            for _, f in ipairs({ "PetDisplayName", "DisplayName", "Name", "AssetCategory", "Category", "_id" }) do
-                 
-                 
-                 
-                local okF, v = pcall(function() return data[f] end)
-                if okF and type(v) == "string" then addCatalogKeys(keys, v) end
-            end
-            info.keys = keys
-            return info, keys
-        end
-
-        local function catalogDir()
-            local rs = ReplicatedStorage
-            return rs:FindFirstChild("Directory") or rs:FindFirstChild("Directory", true)
-        end
-
-        local function skipCatalogKey(k)
-            return k == "BaseConfigs" or k == "Types" or k == "Interface" or k == "Schema"
-                or k == "Private" or k == "_Index" or k == "Default"
-        end
-
-        local function storeCatalogEntry(name, data, verbose)
-            local info, keys = catalogInfoFromData({ Name = name }, data)
-            for _, k in pairs(keys) do
-                if not catalog.byKey[k] then catalog.keyCount = catalog.keyCount + 1 end
-                catalog.byKey[k] = info
-            end
-            catalog.entries[#catalog.entries + 1] = info
-            return info, keys
-        end
-
-         
-         
-        local function readCatalogTables(verbose)
-            local dir = catalogDir()
-            if not dir then return 0 end
-            local n = 0
-            for _, modName in ipairs({ "Assets", "BaseConfigs.Default" }) do
-                local mod = dir:FindFirstChild(modName, true)
-                if mod and mod:IsA("ModuleScript") then
-                    local ok, data = safeRequireModule(mod)
-                    if ok and type(data) == "table" then
-                        for k, v in pairs(data) do
-                            if type(k) == "string" and type(v) == "table" and not skipCatalogKey(k) then
-                                storeCatalogEntry(k, v, verbose)
-                                n = n + 1
-                            end
-                        end
-                        for key, v in pairs(data) do
-                            if type(key) == "string" and type(v) == "table" and key == "_Index" then
-                                for k, sub in pairs(v) do
-                                    if type(k) == "string" and type(sub) == "table" and not skipCatalogKey(k) then
-                                        storeCatalogEntry(k, sub, verbose)
-                                        n = n + 1
-                                    end
-                                end
-                            end
-                        end
-                        if verbose then
-                            log("CATALOG TABLE " .. modName .. ": " .. ser(data):sub(1, 900))
-                        end
-                    end
-                end
-            end
-            return n
-        end
-
-        local function readRarityModule(verbose)
-            local dir = catalogDir()
-            local mod = dir and dir:FindFirstChild("Rarity", true)
-            if not mod or not mod:IsA("ModuleScript") then
-                if verbose then log("Katalog rarity: module tidak ada.") end
-                return
-            end
-            local ok, data = safeRequireModule(mod)
-            catalog.rarRaw = ok and data or nil
-            if verbose then
-                log("RARITY MODULE: " .. (ok and ser(data):sub(1, 1200) or tostring(data)))
-            end
-            if not ok or type(data) ~= "table" then return end
-
-             
-             
-            local rarities = data.Rarities
-            if type(rarities) ~= "table" then return end
-            catalog.rarityNumber = {}
-            local maxNum = 0
-            for k, v in pairs(rarities) do
-                if type(v) == "table" then
-                    local num = tonumber(v.RarityNumber)
-                    if num and num > 0 then
-                        local label = tostring(v.DisplayName or v._id or k)
-                        catalog.rarityNumber[string.lower(k)] = num
-                        catalog.rarityNumber[catalog.compactKey(k)] = num
-                        catalog.rarityNumber[string.lower(label)] = num
-                        catalog.rarityNumber[catalog.compactKey(label)] = num
-                        catalog.rarityLabel[num] = label
-                        if num > maxNum then maxNum = num end
-                    end
-                end
-            end
-            for i = #RARITY + 1, maxNum do
-                RARITY[i] = "tier" .. i
-                RARITY_COLOR[i] = RARITY_COLOR[#RARITY_COLOR] or Color3.fromRGB(255, 255, 255)
-                RARITY_LABEL[i] = catalog.rarityLabel[i] or ("Tier " .. i)
-                RARITY_NAMES[i] = (catalog.rarityLabel[i] or ("Tier " .. i)) .. "+"
-            end
-            if verbose then
-                log("RARITY NUMBER: " .. maxNum .. " tier terdaftar.")
-            end
-        end
-
-        local function applyCatalogToMaps()
-            for key, e in pairs(catalog.byKey) do
-                if e.rar > (categoryRarity[key] or 0) then categoryRarity[key] = e.rar end
-                if e.prog > (categoryProg[key] or 0) then categoryProg[key] = e.prog end
-                if e.val > (categoryValue[key] or 0) then categoryValue[key] = e.val end
-                if e.weight > (categoryWeight[key] or 0) then categoryWeight[key] = e.weight end
-                if e.chance > (categoryChance[key] or 0) then categoryChance[key] = e.chance end
-                if e.imageId and not categoryImage[key] then categoryImage[key] = e.imageId end
-            end
-        end
-
-        local function doReadCatalog(verbose)
-            if not verbose and catalog.count > 0 and os.clock() - catalog.at < 45 then
-                return catalog.count
-            end
-
-            local dir = catalogDir()
-            local idx = dir and dir:FindFirstChild("_Index", true)
-            if not idx then
-                if verbose then log("Katalog tidak ada: ReplicatedStorage.Directory._Index.") end
-                catalog.at = os.clock()
-                return 0
-            end
-
-            local n, errN, tried = 0, 0, 0
-            catalog.byKey = {}
-            catalog.entries = {}
-            catalog.keyCount = 0
-            local okRarity, errRarity = pcall(readRarityModule, verbose)
-            if not okRarity and verbose then log("RARITY error: " .. tostring(errRarity)) end
-
-            local okTables, resTables = pcall(readCatalogTables, verbose)
-            if okTables then
-                n = n + resTables
-            elseif verbose then
-                log("CATALOG TABLE error: " .. tostring(resTables))
-            end
-
-            for _, mod in ipairs(idx:GetChildren()) do
-                if mod:IsA("ModuleScript") then
-                    tried = tried + 1
-                    local ok, data = safeRequireModule(mod)
-                    if verbose and tried <= 3 then
-                        log("CATALOG " .. mod.Name .. " [" .. tostring(ok) .. "]: "
-                            .. (ok and ser(data):sub(1, 700) or tostring(data)))
-                    end
-                    if ok and type(data) == "table" then
-                        local okEntry, info, keys = pcall(catalogInfoFromData, mod, data)
-                        if okEntry then
-                            local added = 0
-                            for _, k in pairs(keys) do
-                                if not catalog.byKey[k] then catalog.keyCount = catalog.keyCount + 1 end
-                                catalog.byKey[k] = info
-                                added = added + 1
-                            end
-                            if verbose and tried <= 3 then
-                                log("CATALOG KEYS " .. mod.Name .. ": +" .. added .. " " .. ser(keys))
-                            end
-                            info.keys = keys
-                            catalog.entries[#catalog.entries + 1] = info
-                            n = n + 1
-                        else
-                            errN = errN + 1
-                        end
-                    else
-                        errN = errN + 1
-                    end
-                end
-            end
-
-            catalog.at = os.clock()
-            catalog.count = n
-            catalog.err = errN
-            applyCatalogToMaps()
-            galleryDirty = true
-            gallerySig = ""
-
-            if verbose then
-                log("Katalog entri: " .. #catalog.entries)
-                log(string.format("Katalog dibaca: %d modul, %d gagal dari %d dicoba, %d kunci.",
-                    n, errN, tried, catalog.keyCount))
-            end
-            return n
-        end
-
-        catalog.read = function(verbose)
-            local ok, res = pcall(doReadCatalog, verbose)
-            if not ok then
-                log("Katalog error: " .. tostring(res))
-                return 0
-            end
-            return res
-        end
-    end
-     
-    local savedBase = nil
-    do
-        local b = envGet("BFE_V5_Base")
-        if typeof(b) == "Vector3" then savedBase = b end
-    end
-    local startBase = (function()
-        local r = getRoot()
-        return r and r.Position or nil
-    end)()
-    local baseCache = { at = -1e9, value = nil, src = nil }
-    task.spawn(function()
-        local t0 = os.clock()
-        while running and not startBase and os.clock() - t0 < 60 do
-            local r = getRoot()
-            if r then startBase = r.Position; break end
-            task.wait(0.5)
-        end
-    end)
-
-    local function plotBase()
-        local plots = workspace:FindFirstChild("Plots")
-        if not plots then return nil end
-        for _, plot in ipairs(plots:GetChildren()) do
-            local sign = plot:FindFirstChild("PlotSign")
-            if sign then
-                for _, d in ipairs(sign:GetDescendants()) do
-                    if d:IsA("TextLabel") and d.Text ~= "" then
-                        local hit = d.Text:find(lp.Name, 1, true)
-                        if not hit and lp.DisplayName and lp.DisplayName ~= "" then
-                            hit = d.Text:find(lp.DisplayName, 1, true)
-                        end
-                        if hit then
-                            local sp = plot:FindFirstChild("SpawnPoint")
-                            if sp and sp:IsA("BasePart") then return sp.Position end
-                            local ok, cf = pcall(function() return plot:GetPivot() end)
-                            if ok and cf then return cf.Position end
-                        end
-                    end
-                end
-            end
-        end
-        return nil
-    end
-
-    local function basePos(force)
-        local now = os.clock()
-        if not force and baseCache.value and (now - baseCache.at) < 5 then
-            return baseCache.value, baseCache.src
-        end
-        local value, src
-        if savedBase then
-            value, src = savedBase, "manual"
-        else
-            local folder = workspace:FindFirstChild("PlacedEggRenders")
-            if folder then
-                local prefix = tostring(lp.UserId) .. "_"
-                local sum, n = Vector3.new(0, 0, 0), 0
-                for _, m in ipairs(folder:GetChildren()) do
-                    if tostring(m.Name):sub(1, #prefix) == prefix then
-                        local pos = eggPos(m)
-                        if pos then
-                            sum = sum + pos
-                            n = n + 1
-                        end
-                    end
-                end
-                if n > 0 then value, src = sum / n, "egg" end
-            end
-            if not value then
-                local pb = plotBase()
-                if pb then value, src = pb, "plot" end
-            end
-            if not value then value, src = startBase, "posisi awal" end
-        end
-        baseCache.at, baseCache.value, baseCache.src = now, value, src
-        return value, src
-    end
-
-    local function setBaseHere()
-        local r = getRoot()
-        if not r then return false end
-        savedBase = r.Position
-        envSet("BFE_V5_Base", savedBase)
-        baseCache.at = -1e9
-        log("Base diset: " .. math.floor(r.Position.X) .. ", " .. math.floor(r.Position.Y) .. ", " .. math.floor(r.Position.Z))
-        return true
-    end
-
-    local areaRefs = {}
-    local function setArea(i, silent, manual)
-        i = ((i - 1) % #AREAS) + 1
-        state.area = i
-         
-        state.allAreas = false
-        if manual then state.autoArea = false end
-        for _, w in ipairs(areaRefs) do w:set(i) end
-        for _, w in ipairs(toggleRefs.allAreas or {}) do w:set(false) end
-        if areaAutoRef then areaAutoRef:set(state.autoArea) end
-        galleryDirty = true
-        gallerySig = ""
-        if not silent then log("Area dipilih: " .. AREAS[i][1]) end
-        if updateHome then updateHome() end
-         
-         
-        if not silent and galleryRefresh then pcall(galleryRefresh, true) end
-    end
-
-     
-    local function pickBestArea(silent)
-        local all = areaEggs(true)
-        if #all == 0 then return nil end
-        local root = getRoot()
-        local rp = root and root.Position
-        local scoreByArea = {}
-        for _, e in ipairs(all) do
-            e.info = e.info or eggInfoCached(e.m)
-            local ai = eggAreaIndex(e)
-            local s = eggScore(e, state.sort, rp)
-            if not scoreByArea[ai] or s > scoreByArea[ai] then scoreByArea[ai] = s end
-        end
-        local best, bs
-        for ai, s in pairs(scoreByArea) do
-            if not bs or s > bs then best, bs = ai, s end
-        end
-        if best and best ~= state.area then
-            setArea(best, true)
-            if not silent then log("Auto pilih area terbaik: " .. AREAS[best][1]) end
-        end
-        return best
-    end
-
-    local function tpArea(i)
-        setArea(i)
-        teleport(AREAS[state.area][2])
-        log("Teleport ke area " .. AREAS[state.area][1])
-    end
-
-     
-    local function promptPart(p)
-        local o = p.Parent
-        for _ = 1, 8 do
-            if not o or o == workspace then return nil end
-            if o:IsA("BasePart") then return o end
-            o = o.Parent
-        end
-        return nil
-    end
-
-     
-     
-    local promptCache = { at = -1e9, hatch = {}, sell = {}, smart = {} }
-    local function scanPrompts()
-        if os.clock() - promptCache.at < 2 then return end
-        promptCache.at = os.clock()
-        promptCache.hatch, promptCache.sell, promptCache.smart = {}, {}, {}
-        for _, d in ipairs(workspace:GetDescendants()) do
-            if d:IsA("ProximityPrompt") and d.Enabled then
-                local at = string.lower(d.ActionText or "")
-                local target = nil
-                if at:find("hatch", 1, true) then target = promptCache.hatch
-                elseif at:find("sell", 1, true) then target = promptCache.sell end
-                if target then
-                    local part = promptPart(d)
-                    if part then target[#target + 1] = { prompt = d, part = part } end
-                end
-            elseif d.Name == "SmartPromptPart" and d:IsA("BasePart") then
-                promptCache.smart[#promptCache.smart + 1] = d
-            end
-        end
-    end
-
-    local function nearestPrompt(list)
-        local r = getRoot()
-        if not r then return nil end
-        local best, bd
-        for _, it in ipairs(list) do
-            local d = (it.part.Position - r.Position).Magnitude
-            if not bd or d < bd then best, bd = it, d end
-        end
-        return best
-    end
-
-    local function smartParts()
-        scanPrompts()
-        return promptCache.smart
-    end
-
-    local function carryPrompt()
-        local r = getRoot()
-        if not r then return nil end
-        local best, bd
-        for _, d in ipairs(smartParts()) do
-            local p = d:FindFirstChild("CarryAreaEgg")
-            if p and p:IsA("ProximityPrompt") and p.Enabled then
-                local dist = (d.Position - r.Position).Magnitude
-                if not bd or dist < bd then best, bd = p, dist end
-            end
-        end
-        return best, bd
-    end
-
-    local function waitForCarryPrompt(timeout)
-        local t0 = os.clock()
-        while os.clock() - t0 < timeout do
-            local p, d = carryPrompt()
-            if p and (d or 9999) < 60 then return p, d end
-            task.wait(0.1)
-        end
-        return carryPrompt()
-    end
-
-    local function firePrompt(p, maxDist)
-        if not p then return false end
-        pcall(function()
-            p.HoldDuration = 0
-            p.MaxActivationDistance = math.max(p.MaxActivationDistance, maxDist or 100)
-        end)
-        local ok = false
-        if type(fireproximityprompt) == "function" then
-            ok = pcall(fireproximityprompt, p)
-        end
-        if not ok then
-            ok = pcall(function()
-                p:InputHoldBegin()
-                task.wait(0.05)
-                p:InputHoldEnd()
-            end)
-        end
-        return ok
-    end
-
-     
-    local busy = false
-    local stealIdx = 0
-    local lastNoEggLog = 0
-    local lastPromptLog = 0
-    local lastSnapTry = -1e9
-    local lastAutoAreaTry = -1e9
-
-    local function nearestSmartPart()
-        local r = getRoot()
-        if not r then return nil end
-        local best, bd
-        for _, d in ipairs(smartParts()) do
-            local dist = (d.Position - r.Position).Magnitude
-            if not bd or dist < bd then best, bd = d, dist end
-        end
-        return best, bd
-    end
-
-    local function doSteal(e, manual)
-        if not e then return false end
-        local i = e.info or eggInfoCached(e.m)
-        local targetUid = e.uid
-        local targetArea = AREAS[state.area][1]
-         
-        local b, baseSrc = basePos()
-
-        local fired, anyPrompt, confirmed = false, false, false
-        for attempt = 1, 3 do
-            local pos = eggPos(e.m) or e.pos
-             
-            teleport(pos + Vector3.new(0, 1, 2))
-            task.wait(0.2)
-
-            local p, pd = waitForCarryPrompt(attempt == 1 and 1.0 or 0.5)
-            if not p then
-                local sp = nearestSmartPart()
-                if sp then
-                    teleport(sp.Position)
-                    task.wait(0.15)
-                    p, pd = carryPrompt()
-                end
-            end
-            if not p then break end
-
-            anyPrompt = true
-            if pd and pd > 12 then
-                local part = p.Parent
-                if part and part:IsA("BasePart") then
-                    teleport(part.Position)
-                    task.wait(0.1)
-                end
-            end
-
-            local fireAt = os.clock()
-            for _ = 1, 3 do
-                if not p.Enabled then break end
-                if firePrompt(p, 12) then fired = true end
-                task.wait(0.1)
-            end
-
-             
-            if b then teleport(b) end
-
-            local gotConfirm = false
-            local deadline = os.clock() + 0.8
-            while os.clock() < deadline do
-                task.wait(0.08)
-                if carryEventSeen and lastCarry and lastCarry.at >= fireAt - 0.1 then
-                    gotConfirm = true
-                    break
-                end
-            end
-
-            if gotConfirm then
-                local uidOk = not targetUid or not lastCarry.uid
-                    or lastCarry.uid == targetUid
-                    or (uidCategory[lastCarry.uid] and uidCategory[targetUid]
-                        and uidCategory[lastCarry.uid] == uidCategory[targetUid])
-                local areaOk = not lastCarry.area
-                    or string.lower(tostring(lastCarry.area)) == string.lower(targetArea)
-                if uidOk and areaOk then
-                    confirmed = true
-                    break
-                end
-                if os.clock() - lastPromptLog > 4 then
-                    lastPromptLog = os.clock()
-                    log(string.format("Steal salah target: minta %s di %s, dapat %s di %s. Coba lagi.",
-                        tostring(targetUid or i.name):sub(1, 12), targetArea,
-                        tostring(lastCarry.uid or "?"):sub(1, 12), tostring(lastCarry.area or "?")))
-                end
-            elseif not carryEventSeen then
-                 
-                confirmed = fired
-                break
-            elseif os.clock() - lastPromptLog > 4 then
-                lastPromptLog = os.clock()
-                log("Prompt terkirim, sudah kabur ke base dulu sambil tunggu konfirmasi CarryState.")
-            end
-        end
-
-        if confirmed then
-            log("Prompt CarryAreaEgg berhasil: " .. tostring(i.name) .. " @ " .. targetArea .. ".")
-        elseif anyPrompt then
-            log("Prompt ditemukan tapi gagal mengambil " .. tostring(i.name) .. ".")
-        elseif os.clock() - lastPromptLog > 6 then
-            lastPromptLog = os.clock()
-            log("Prompt CarryAreaEgg tidak ditemukan (mungkin masih membawa egg).")
-        end
-
-        galleryDirty = true
-        if b then
-            teleport(b)
-            log("Kembali ke base" .. (baseSrc and (" (" .. tostring(baseSrc) .. ")") or "") .. ".")
-            task.wait(manual and 1.6 or 1.2)
-        elseif confirmed then
-            log("Base belum diketahui. Buka halaman Area lalu tekan Set Base.")
-        end
-        return confirmed
-    end
-
-    local function stealOne(manual)
-        if state.autoArea and os.clock() - lastAutoAreaTry > 12 then
-            lastAutoAreaTry = os.clock()
-            pcall(pickBestArea, not manual)
-        end
-        local eggs = areaEggs()
-        if #eggs == 0 then
-            if os.clock() - lastNoEggLog > 6 then
-                lastNoEggLog = os.clock()
-                log("Tidak ada egg di AreaEggSlotsClient untuk area " .. AREAS[state.area][1] .. ".")
-            end
-            return false
-        end
-
-        local e
-        if state.best then
-            if os.clock() - snapAt > 6 and os.clock() - lastSnapTry > 3 then
-                lastSnapTry = os.clock()
-                if refreshSnapshot(false) then
-                    clearInfoCache()
-                end
-            end
-            e = pickBest(eggs)
-            if not e then return false end
-            local i = e.info
-            log(string.format("[Best] %s | rar=%s prog=%s val=%s berat=%s chance=%s%s",
-                tostring(i.name), tostring(i.rar), tostring(i.prog), fmtVal(i.val),
-                fmtKg(i.weight),
-                i.chance > 0 and ("1/" .. fmtVal(i.chance)) or "-",
-                i.event and " EVENT" or (i.themed and " themed" or "")))
-        else
-            stealIdx = (stealIdx % #eggs) + 1
-            e = eggs[stealIdx]
-            log(string.format("[Rotasi] egg %d/%d %s", stealIdx, #eggs, tostring(e.m.Name):sub(1, 24)))
-        end
-
-        return doSteal(e, manual)
-    end
-
-     
-    local function stealEgg(e)
-        if not e then return end
-        if busy then
-            if ui then ui:toast("Masih sibuk, tunggu sebentar.", "warn") end
-            return
-        end
-
-         
-        local fresh
-        for _, x in ipairs(areaEggs()) do
-            if x.m == e.m or (e.m and x.m.Name == e.m.Name) then fresh = x; break end
-        end
-        if not fresh then
-            if ui then ui:toast("Egg sudah tidak ada. Muat ulang galeri.", "warn") end
-            galleryDirty = true
-            return
-        end
-        e = fresh
-
-        busy = true
-        local i = e.info or eggInfoCached(e.m)
-        if ui then ui:toast("Mengambil " .. tostring(i.name) .. "...") end
-        task.spawn(function()
-            local ok, err = pcall(doSteal, e, true)
-            if not ok then log("ERROR steal egg: " .. tostring(err)) end
-            busy = false
-            galleryDirty = true
-        end)
-    end
-
-     
-    local function debugCategoryOf(e, i)
-        if not e then return nil end
-        local function use(v)
-            if type(v) ~= "string" or genericEggName(v) then return nil end
-            v = v:gsub("%s*[Ee]gg%s*$", ""):gsub("^%s+", ""):gsub("%s+$", "")
-            if genericEggName(v) then return nil end
-            return string.lower(v)
-        end
-        local m = e.m
-        if m then
-             
-             
-            local c = use(m:GetAttribute("PetDisplayName"))
-                or use(m:GetAttribute("DisplayName"))
-                or use(m:GetAttribute("PetModelName"))
-                or use(m:GetAttribute("EggTheme"))
-            if c then return c end
-        end
-        if e.uid and uidCategory[e.uid] and not genericEggName(uidCategory[e.uid]) then
-            return uidCategory[e.uid]
-        end
-        return use(i and i.name)
-    end
-
-     
-    local function debugProbeAll(verbose)
-        local eggs = areaEggs(true)
-        if #eggs == 0 then
-            if verbose then log("PROBE: tidak ada egg di AreaEggSlotsClient.") end
-            return 0
-        end
-
-        if verbose or os.clock() - probeAt > 45 then
-            probeAt = os.clock()
-            pcall(catalog.read, verbose)
-            pcall(refreshRuntimeSnapshot, false)
-        end
-
-        local found, checked = 0, 0
-        local limit = verbose and 12 or 6
-        for _, e in ipairs(eggs) do
-            local i = e.info or eggInfoCached(e.m)
-            local uid = e.uid
-            local cat = debugCategoryOf(e, i)
-            if cat and uid and not genericEggName(cat) then uidCategory[uid] = cat end
-            local ai = eggAreaIndex(e)
-            local areaName = (AREAS[ai] and AREAS[ai][1]) or AREAS[state.area][1]
-            if probeRecord(uid, cat, areaName, verbose, e.m and e.m.Name or nil) then found = found + 1 end
-            checked = checked + 1
-            if checked >= limit then break end
-        end
-
-         
-        local hintN = 0
-        for hint in pairs(assetUidHints) do
-            hintN = hintN + 1
-            if hintN > 3 then break end
-            if probeRecord(guidOf(hint), nil, nil, verbose, hint) then found = found + 1 end
-        end
-
-        clearInfoCache()
-        galleryDirty = true
-        gallerySig = ""
-        if verbose then
-            log(string.format("PROBE selesai: %d egg dicek, %d record ketemu. %s",
-                checked, found, debugSummary()))
-            log("Uid asli dari event: " .. hintN)
-            if galleryRefresh then pcall(galleryRefresh, true) end
-        end
-        return found
-    end
-
-    local function debugDumpAll()
-        pcall(catalog.read, false)
-        local eggs = areaEggs(true)
-        log("== DEBUG SEMUA AREA: " .. #eggs .. " egg ==")
-        for idx, e in ipairs(eggs) do
-            if idx > 20 then log("... dipotong (20 pertama)"); break end
-            local i = e.info or eggInfoCached(e.m)
-            local ai = eggAreaIndex(e)
-            log(string.format("#%d [%s] %s | uid=%s cat=%s rar=%s val=%s kg=%s prog=%s",
-                idx, AREAS[ai][1], tostring(i.name),
-                tostring(e.uid or "-"):sub(1, 12),
-                tostring(debugCategoryOf(e, i) or "-"),
-                tostring(i.rar), fmtVal(i.val), fmtKg(i.weight), tostring(i.prog)))
-        end
-        log("DEBUG CACHE: " .. debugSummary())
-    end
-     
-    ui = BFEUI.new({
-        title = "Bike For Eggs",
-        subtitle = "ClipperHub Mobile v5",
-        icon = "clipperhub",
-        logoAssetId = "139596267825162",  
-        onDestroy = function()
-            running = false
-            envSet("BFE_V5_Running", nil)
-        end,
-    })
-
-    local function bind(key, widget)
-        toggleRefs[key] = toggleRefs[key] or {}
-        toggleRefs[key][#toggleRefs[key] + 1] = widget
-    end
-    local function setFlag(key, v)
-        state[key] = v and true or false
-        for _, w in ipairs(toggleRefs[key] or {}) do w:set(state[key]) end
-        if key == "autoArea" and state.autoArea then
-            state.allAreas = false
-            for _, w in ipairs(toggleRefs.allAreas or {}) do w:set(false) end
-            pcall(pickBestArea, false)
-        end
-        ui:setActive(state.steal)
-        if updateHome then updateHome() end
-    end
-
-    local function tpBase()
-        local b, src = basePos(true)
-        if b then
-            teleport(b)
-            log("Ke base (" .. tostring(src) .. ").")
-        else
-            ui:toast("Base belum diset. Tekan Jadikan Base di Sini dulu.", "warn")
-        end
-    end
-
-    local function manualSteal()
-        if busy then
-            ui:toast("Masih sibuk, tunggu sebentar.", "warn")
-            return
-        end
-        busy = true
-        task.spawn(function()
-            local ok, err = pcall(stealOne, true)
-            if not ok then log("ERROR ambil satu egg: " .. tostring(err)) end
-            busy = false
-        end)
-    end
-
-     
-    local pgHome = ui:page("home", "Utama", "home")
-    pgHome:section("Status")
-    local homeStatus = pgHome:card({
-        {"Ambil", "-"},
-        {"Tetas", "-"},
-        {"Jual", "-"},
-        {"Area", "-"},
-        {"Base", "-"},
-        {"Egg area", "-"},
-        {"Kandidat", "-"},
-    })
-
-    pgHome:section("Kontrol Cepat")
-    local homeSteal = pgHome:toggle("Ambil Egg Otomatis", state.steal, function(v) setFlag("steal", v) end)
-    bind("steal", homeSteal)
-    local homeBest = pgHome:toggle("Ambil Egg Terbaik", state.best, function(v) setFlag("best", v) end)
-    bind("best", homeBest)
-    local homeHatch = pgHome:toggle("Tetaskan Egg Otomatis", state.hatch, function(v) setFlag("hatch", v) end)
-    bind("hatch", homeHatch)
-    local homeSell = pgHome:toggle("Jual Pet Otomatis", state.sell, function(v) setFlag("sell", v) end)
-    bind("sell", homeSell)
-
-    pgHome:buttonRow({
-        { text = "Ke Area", callback = function() tpArea(state.area) end },
-        { text = "Ke Base", callback = tpBase },
-        { text = "Ambil Satu", callback = manualSteal, variant = "primary" },
-    })
-    pgHome:note("Nyalakan Ambil Egg Otomatis, lalu atur rarity minimum di halaman Filter. Kalau tidak ada yang cocok, script mengambil egg apa adanya.")
-
-     
-    local pgSteal = ui:page("steal", "Ambil", "egg")
-    pgSteal:section("Ambil Egg")
-    local stealToggle = pgSteal:toggle("Ambil Egg Otomatis", state.steal, function(v) setFlag("steal", v) end)
-    bind("steal", stealToggle)
-    local bestToggle = pgSteal:toggle("Ambil Egg Terbaik", state.best, function(v) setFlag("best", v) end)
-    bind("best", bestToggle)
-    local bestDrop = pgSteal:dropdown("Cara ambil", {"Bergiliran", "Terbaik"}, state.best and 2 or 1, function(_, idx)
-        setFlag("best", idx == 2)
-    end)
-    bind("best", { set = function(v) bestDrop:set(v and 2 or 1) end })
-
-    local areaDropSteal = pgSteal:dropdown("Area tujuan", AREA_NAMES, state.area, function(_, idx) setArea(idx, false, true) end)
-    areaRefs[#areaRefs + 1] = areaDropSteal
-    pgSteal:button("Cari Area Terbaik", function() pcall(pickBestArea, false) end)
-
-    pgSteal:stepper("Jeda setelah ambil", 0.2, 3.0, 0.1, state.stealDelay, function(v)
-        state.stealDelay = v
-    end, function(v) return string.format("%.1fs", v) end)
-
-    pgSteal:button("Ambil Satu Sekarang", manualSteal, { variant = "primary" })
-    pgSteal:note("Kalau 'Ambil Egg Terbaik' menyala, script memilih egg dengan skor tertinggi sesuai pengaturan di Filter. Kalau mati, egg diambil bergiliran.")
-
-     
-    local pgAuto = ui:page("auto", "Tetas & Jual", "gear")
-    pgAuto:section("Tetaskan Egg")
-    local hatchToggle = pgAuto:toggle("Tetaskan Egg Otomatis", state.hatch, function(v) setFlag("hatch", v) end)
-    bind("hatch", hatchToggle)
-    pgAuto:stepper("Jeda tetas", 0.5, 5.0, 0.1, state.hatchDelay, function(v)
-        state.hatchDelay = v
-    end, function(v) return string.format("%.1fs", v) end)
-
-    pgAuto:divider()
-    pgAuto:section("Jual Pet")
-    local sellToggle = pgAuto:toggle("Jual Pet Otomatis", state.sell, function(v) setFlag("sell", v) end)
-    bind("sell", sellToggle)
-    pgAuto:stepper("Jeda jual", 0.5, 5.0, 0.1, state.sellDelay, function(v)
-        state.sellDelay = v
-    end, function(v) return string.format("%.1fs", v) end)
-
-    pgAuto:note("Tetas memakai prompt bertuliskan 'Hatch'. Jual memakai prompt 'Sell'. Prompt dicek ulang tiap 2 detik.")
-
-     
-    local function testFilter()
-        task.spawn(function()
-            if os.clock() - snapAt > 4 then
-                if refreshSnapshot(false) then
-                    clearInfoCache()
-                end
-            end
-            local eggs = areaEggs()
-            if #eggs == 0 then
-                ui:toast("Tidak ada egg di area ini.", "warn")
-                return
-            end
-            local r = getRoot()
-            local rp = r and r.Position
-            local rows = {}
-            for _, e in ipairs(eggs) do
-                e.info = e.info or eggInfoCached(e.m)
-                rows[#rows + 1] = { e = e, s = eggScore(e, state.sort, rp) }
-            end
-            table.sort(rows, function(a, b) return a.s > b.s end)
-            log("== TES FILTER: " .. #eggs .. " egg | urut " .. SORTS[state.sort] .. " ==")
-            for idx = 1, math.min(8, #rows) do
-                local e = rows[idx].e
-                local i = e.info
-                local pass = passFilter(i)
-                log(string.format("#%d %s | rar=%s prog=%s val=%s berat=%s chance=%s%s | %s",
-                    idx, tostring(i.name), tostring(i.rar), tostring(i.prog), fmtVal(i.val),
-                    fmtKg(i.weight),
-                    i.chance > 0 and ("1/" .. fmtVal(i.chance)) or "-",
-                    i.event and " EVENT" or (i.themed and " themed" or ""),
-                    pass and "LOLOS" or "TOLAK"))
-            end
-            local best = pickBest(eggs, true)
-            if best then
-                ui:toast("Best: " .. tostring(best.info.name))
-            else
-                ui:toast("Tidak ada kandidat. Cek filter / fallback.", "warn")
-            end
-        end)
-    end
-
-    local function scanInfo()
-        task.spawn(function()
-            local eggs = areaEggs()
-            if #eggs == 0 then
-                ui:toast("Tidak ada egg di area ini.", "warn")
-                return
-            end
-            local r = getRoot()
-            local rp = r and r.Position
-            table.sort(eggs, function(a, b)
-                local da = rp and (a.pos - rp).Magnitude or 0
-                local db = rp and (b.pos - rp).Magnitude or 0
-                return da < db
-            end)
-            log("== SCAN " .. math.min(#eggs, 6) .. " egg terdekat ==")
-            for i = 1, math.min(#eggs, 6) do
-                local info = eggInfo(eggs[i].m)
-                log(string.format("#%d %s | rar=%s prog=%s val=%s berat=%s%s",
-                    i, tostring(info.name), tostring(info.rar), tostring(info.prog),
-                    fmtVal(info.val), fmtKg(info.weight), info.event and " EVENT" or (info.themed and " themed" or "")))
-                log("   attr: " .. table.concat(info.attrs, ", "):sub(1, 300))
-                log("   teks: " .. table.concat(info.texts, " | "):sub(1, 300))
-            end
-        end)
-    end
-
-    local pgFilter = ui:page("filter", "Filter", "target")
-    pgFilter:section("Best Egg")
-    local filterBest = pgFilter:toggle("Aktifkan Best Egg", state.best, function(v) setFlag("best", v) end)
-    bind("best", filterBest)
-
-    pgFilter:dropdown("Urutkan", SORTS, state.sort, function(_, idx)
-        state.sort = idx
-        log("Urut: " .. SORTS[idx])
-        if updateHome then updateHome() end
-    end)
-    local areaDropFilter = pgFilter:dropdown("Area target", AREA_NAMES, state.area, function(_, idx) setArea(idx, false, true) end)
-    areaRefs[#areaRefs + 1] = areaDropFilter
-    pgFilter:button("Pilih Area Terbaik", function() pcall(pickBestArea, false) end)
-    pgFilter:dropdown("Min Rarity", RARITY_NAMES, state.minRar, function(_, idx)
-        state.minRar = idx
-        log("Min Rarity: " .. RARITY_NAMES[idx])
-        if updateHome then updateHome() end
-    end)
-    pgFilter:dropdown("Min Progression", PROG_NAMES, state.minProg, function(_, idx)
-        state.minProg = idx
-        log("Min Progression: " .. PROG_NAMES[idx])
-        if updateHome then updateHome() end
-    end)
-    pgFilter:dropdown("Min Value", VALUE_NAMES, state.minVal, function(_, idx)
-        state.minVal = idx
-        log("Min Value: " .. VALUE_NAMES[idx])
-        if updateHome then updateHome() end
-    end)
-
-    local filterAll = pgFilter:toggle("Semua Area", state.allAreas, function(v) setFlag("allAreas", v) end)
-    bind("allAreas", filterAll)
-    local filterFallback = pgFilter:toggle("Fallback kalau filter kosong", state.fallback, function(v) setFlag("fallback", v) end)
-    bind("fallback", filterFallback)
-    local filterStrict = pgFilter:toggle("Filter ketat (data kosong = tolak)", state.strict, function(v) setFlag("strict", v) end)
-    bind("strict", filterStrict)
-
-    pgFilter:button("Tes Pilih Terbaik Sekarang", testFilter, { variant = "primary" })
-    pgFilter:buttonRow({
-        { text = "Scan Info Egg", callback = scanInfo },
-        { text = "Dump Snapshot", callback = function()
-            task.spawn(function()
-                local ok = refreshSnapshot(true)
-                ui:toast(ok and "Snapshot masuk ke log." or "Snapshot gagal, cek log.", ok and nil or "warn")
-            end)
-        end },
-    })
-
-    pgFilter:note("Filter aman: kalau game tidak memberi data rarity/value untuk suatu egg, egg itu TIDAK otomatis ditolak. Pakai Min Progression untuk filter yang paling andal. Filter ketat hanya untuk debugging.")
-    pgFilter:note("Urutan Auto: egg event/night dulu, lalu Rarity, Progression, Chance, Value, Berat. Kalau rarity tidak terbaca, Progression yang menentukan.")
-    pgFilter:note("Dropdown Area target mengunci scope ke area itu (Semua Area otomatis OFF). Tombol 'Pilih Area Terbaik' mencari area dengan egg skor tertinggi.")
-
-     
-    local function modelImageId(m, info)
-        if info.imageId then return info.imageId end
-        for _, d in ipairs(m:GetDescendants()) do
-            if d:IsA("ImageLabel") or d:IsA("ImageButton") then
-                local nm = tostring(d.Name):lower()
-                if nm:find("egg", 1, true) or nm:find("icon", 1, true) or nm:find("image", 1, true)
-                    or nm:find("thumb", 1, true) or nm:find("render", 1, true) then
-                    local id = assetIdOf(d.Image)
-                    if id then info.imageId = id; return id end
-                end
-            elseif d:IsA("Decal") or d:IsA("Texture") then
-                local id = assetIdOf(d.Texture)
-                if id then info.imageId = id; return id end
-            end
-        end
-        return nil
-    end
-
-    local function buildEggPreview(parent, e, info)
-        local box = inst("Frame", {
-            Size = UDim2.fromOffset(96, 96),
-            Position = UDim2.fromOffset(10, 10),
-            BackgroundColor3 = Color3.fromRGB(13, 15, 23),
-            BorderSizePixel = 0,
-        }, parent)
-        corner(box, 9)
-        stroke(box, GC.stroke, 1, 0.35)
-
-        local img = modelImageId(e.m, info)
-        if img then
-            inst("ImageLabel", {
-                Size = UDim2.fromScale(1, 1),
-                BackgroundTransparency = 1,
-                Image = "rbxassetid://" .. tostring(img),
-                ScaleType = Enum.ScaleType.Fit,
-            }, box)
-            return
-        end
-
-        local vpf = inst("ViewportFrame", {
-            Size = UDim2.fromScale(1, 1),
-            BackgroundTransparency = 1,
-            Ambient = Color3.fromRGB(160, 160, 180),
-            LightColor = Color3.fromRGB(255, 255, 255),
-            LightDirection = Vector3.new(-0.5, -1, -0.7),
-        }, box)
-        local world = inst("WorldModel", {}, vpf)
-        local cam = inst("Camera", { FieldOfView = 40 }, vpf)
-        vpf.CurrentCamera = cam
-
-        local ok, clone = pcall(function() return e.m:Clone() end)
-        if not ok or not clone then
-            inst("TextLabel", {
-                Size = UDim2.fromScale(1, 1),
-                BackgroundTransparency = 1,
-                Text = "🥚",
-                TextSize = 40,
-            }, box)
-            return
-        end
-
-        for _, d in ipairs(clone:GetDescendants()) do
-            if d:IsA("BillboardGui") or d:IsA("SurfaceGui") or d:IsA("ScreenGui")
-                or d:IsA("ProximityPrompt") or d:IsA("ClickDetector")
-                or d:IsA("Script") or d:IsA("LocalScript") or d:IsA("ModuleScript") then
-                pcall(function() d:Destroy() end)
-            end
-        end
-        pcall(function() clone.Parent = world end)
-
-        local okBox, boxCf, boxSize = pcall(function()
-            local cf, size = clone:GetBoundingBox()
-            return cf, size
-        end)
-        local size = (okBox and boxSize) or Vector3.new(4, 4, 4)
-        if okBox and boxCf then
-            pcall(function() clone:PivotTo(clone:GetPivot() - boxCf.Position) end)
-        end
-        local maxDim = math.max(size.X or 4, size.Y or 4, size.Z or 4, 1)
-        local dist = maxDim * 2.0
-        cam.CFrame = CFrame.lookAt(
-            Vector3.new(dist * 0.55, (size.Y or 4) * 0.35, dist * 0.95),
-            Vector3.new(0, 0, 0)
-        )
-    end
-
-    local function makeEggCard(parent, e, idx)
-        local i = e.info or eggInfoCached(e.m)
-        local card = inst("Frame", {
-            Name = "EggCard",
-            Size = UDim2.new(1, 0, 0, 150),
-            BackgroundColor3 = GC.panel,
-            BorderSizePixel = 0,
-            LayoutOrder = idx,
-        }, parent)
-        corner(card, 10)
-        stroke(card, i.event and GC.yellow or GC.stroke, 1, i.event and 0.1 or 0.4)
-
-        buildEggPreview(card, e, i)
-
-        inst("TextLabel", {
-            Size = UDim2.new(1, -118, 0, 19),
-            Position = UDim2.fromOffset(106, 7),
-            BackgroundTransparency = 1,
-            Text = tostring(i.name),
-            TextColor3 = GC.text,
-            Font = Enum.Font.GothamBold,
-            TextSize = 13,
-            TextXAlignment = Enum.TextXAlignment.Left,
-            TextTruncate = Enum.TextTruncate.AtEnd,
-        }, card)
-
-        local rarText = "Rarity: " .. (RARITY_LABEL[i.rar] or "-")
-        if i.event then rarText = rarText .. "  •  EVENT" end
-        inst("TextLabel", {
-            Size = UDim2.new(1, -118, 0, 15),
-            Position = UDim2.fromOffset(106, 27),
-            BackgroundTransparency = 1,
-            Text = rarText,
-            TextColor3 = i.event and GC.yellow or (RARITY_COLOR[i.rar] or GC.sub),
-            Font = Enum.Font.GothamBold,
-            TextSize = 10,
-            TextXAlignment = Enum.TextXAlignment.Left,
-            TextTruncate = Enum.TextTruncate.AtEnd,
-        }, card)
-
-        local stats = string.format("Value: %s\nBerat: %s\nProg: %s\nChance: %s",
-            i.val > 0 and fmtVal(i.val) or "-",
-            i.weight > 0 and fmtKg(i.weight) or "-",
-            i.prog > 0 and tostring(i.prog) or "-",
-            i.chance > 0 and ("1 in " .. fmtVal(i.chance)) or "-")
-
-        inst("TextLabel", {
-            Size = UDim2.new(1, -118, 0, 58),
-            Position = UDim2.fromOffset(106, 44),
-            BackgroundTransparency = 1,
-            Text = stats,
-            TextColor3 = GC.sub,
-            Font = Enum.Font.Gotham,
-            TextSize = 10,
-            TextWrapped = true,
-            TextXAlignment = Enum.TextXAlignment.Left,
-            TextYAlignment = Enum.TextYAlignment.Top,
-        }, card)
-
-        local btn = inst("TextButton", {
-            Size = UDim2.new(1, -20, 0, 30),
-            Position = UDim2.fromOffset(10, 112),
-            BackgroundColor3 = GC.accent,
-            Text = "Steal Egg Ini",
-            TextColor3 = Color3.fromRGB(15, 20, 30),
-            Font = Enum.Font.GothamBold,
-            TextSize = 11,
-            AutoButtonColor = true,
-            BorderSizePixel = 0,
-        }, card)
-        corner(btn, 8)
-        btn.MouseButton1Click:Connect(function() stealEgg(e) end)
-    end
-
-    local pgEgg = ui:page("egg", "Egg", "gallery")
-    if type(pgEgg.addLabel) ~= "function" then
-        error("BikeForEgg build 20261129-fix2: pgEgg.addLabel tidak tersedia (tipe=" .. type(pgEgg.addLabel) .. ")")
-    end
-    pgEgg:section("Galeri Egg")
-    local galleryInfo = pgEgg:addLabel("Memuat data egg...", { size = 11, color = GC.sub })
-
-    local probeToggle = pgEgg:toggle("Auto Probe Record (debug)", state.probe, function(v) setFlag("probe", v) end)
-    bind("probe", probeToggle)
-
-    local eggStealToggle = pgEgg:toggle("Auto Steal Egg", state.steal, function(v) setFlag("steal", v) end)
-    bind("steal", eggStealToggle)
-    local eggBestToggle = pgEgg:toggle("Pilih Egg Terbaik", state.best, function(v) setFlag("best", v) end)
-    bind("best", eggBestToggle)
-
-    pgEgg:dropdown("Tampilkan Rarity", RARITY_NAMES, state.galleryRar, function(_, idx)
-        state.galleryRar = idx
-        gallerySig = ""
-        galleryDirty = true
-        if galleryRefresh then galleryRefresh(true) end
-    end)
-
-    pgEgg:buttonRow({
-        { text = "Muat Ulang", callback = function()
-            gallerySig = ""
-            galleryDirty = true
-            if galleryRefresh then galleryRefresh(true) end
-        end },
-        { text = "Dump 1 Egg", callback = function()
-            local eggs = areaEggs()
-            local e = eggs[1]
-            if not e then ui:toast("Tidak ada egg di area ini.", "warn"); return end
-            local uid = e.uid
-            local inf = eggInfoCached(e.m)
-            log("DUMP EGG " .. tostring(e.m.Name) .. " uid=" .. tostring(uid)
-                .. " cat=" .. tostring(debugCategoryOf(e, inf) or "-"))
-            log("ATTR: " .. table.concat(inf.attrs, ", "):sub(1, 900))
-            local d = uid and (snapCache[uid] or snapMeta[uid])
-            log("SNAPSHOT: " .. (d and ser(d):sub(1, 2200) or "tidak ada"))
-        end },
-        { text = "Steal Best", callback = manualSteal, variant = "primary" },
-        { text = "TP Area", callback = function() tpArea(state.area) end },
-    })
-
-    pgEgg:button("Probe Record (semua area)", function()
-        ui:toast("Probe record semua area...")
-        task.spawn(function() debugProbeAll(true) end)
-    end, { variant = "primary" })
-    pgEgg:button("Baca Katalog (client)", function()
-        ui:toast("Membaca katalog ReplicatedStorage...")
-        task.spawn(function()
-            local n = catalog.read(true)
-            ui:toast("Katalog: " .. n .. " modul dibaca.", n > 0 and "ok" or "warn")
-            if galleryRefresh then galleryRefresh(true) end
-        end)
-    end)
-    pgEgg:button("Dump Semua Egg", function() debugDumpAll() end)
-
-    local galleryBox = pgEgg:frame(120)
-    galleryBox.BackgroundTransparency = 1
-    galleryBox.Size = UDim2.new(1, 0, 0, 0)
-    galleryBox.AutomaticSize = Enum.AutomaticSize.Y
-    inst("UIListLayout", {
-        Padding = UDim.new(0, 8),
-        SortOrder = Enum.SortOrder.LayoutOrder,
-    }, galleryBox)
-
-    local function refreshGallery(force)
-        if not galleryBox or not running then return end
-        local eggs = areaEggs()
-        for _, e in ipairs(eggs) do
-            e.info = eggInfoCached(e.m)
-        end
-
-        local sigParts = { tostring(state.area), tostring(#eggs) }
-        for _, e in ipairs(eggs) do
-            local i = e.info
-            sigParts[#sigParts + 1] = table.concat({
-                e.m.Name, tostring(i.rar), tostring(i.prog), tostring(i.val), tostring(i.weight),
-            }, ":")
-        end
-        local sig = table.concat(sigParts, "|")
-        if not force and sig == gallerySig then return end
-        gallerySig = sig
-
-        for _, c in ipairs(galleryBox:GetChildren()) do
-            if c.Name == "EggCard" then pcall(function() c:Destroy() end) end
-        end
-
-        local r = getRoot()
-        local rp = r and r.Position
-        local list = {}
-        for _, e in ipairs(eggs) do
-            local i = e.info
-            if state.galleryRar <= 1 or i.rar >= state.galleryRar then
-                list[#list + 1] = e
-            end
-        end
-        table.sort(list, function(a, b)
-            local sa = eggScore(a, state.sort, rp)
-            local sb = eggScore(b, state.sort, rp)
-            if sa == sb then
-                local da = rp and (a.pos - rp).Magnitude or 0
-                local db = rp and (b.pos - rp).Magnitude or 0
-                return da < db
-            end
-            return sa > sb
-        end)
-
-        local cardLimit = state.lite and 4 or 8
-        local shown = math.min(#list, cardLimit)
-        for idx = 1, shown do
-            local ok, err = pcall(makeEggCard, galleryBox, list[idx], idx)
-            if not ok then log("ERROR kartu egg: " .. tostring(err)) end
-        end
-
-        local txt = string.format("%s • %d egg terdeteksi, %d tampil",
-            AREAS[state.area][1], #eggs, shown)
-        if #eggs > 0 and shown == 0 then
-            txt = txt .. " (filter rarity kosong)"
-        end
-        galleryInfo.Text = txt
-        galleryDirty = false
-    end
-    galleryRefresh = function(force) return refreshGallery(force) end
-
-     
-    ui.onPageShow = function(id)
-        if id == "egg" and galleryRefresh then pcall(galleryRefresh, false) end
-    end
-    galleryDirty = true
-
-     
-    local pgArea = ui:page("area", "Area", "map")
-    pgArea:section("Pilih Area")
-    local areaDrop = pgArea:dropdown("Area", AREA_NAMES, state.area, function(_, idx) setArea(idx, false, true) end)
-    areaRefs[#areaRefs + 1] = areaDrop
-
-    local autoAreaToggle = pgArea:toggle("Cari Area Terbaik Otomatis", state.autoArea, function(v) setFlag("autoArea", v) end)
-    bind("autoArea", autoAreaToggle)
-    areaAutoRef = autoAreaToggle
-
-    pgArea:buttonRow({
-        { text = "< Sebelumnya", callback = function() setArea(state.area - 1, false, true) end },
-        { text = "Cari Area Terbaik", callback = function() pcall(pickBestArea, false) end, variant = "primary" },
-        { text = "Berikutnya >", callback = function() setArea(state.area + 1, false, true) end },
-    })
-    pgArea:button("Ke Area", function() tpArea(state.area) end)
-
-    pgArea:divider()
-    pgArea:section("Base")
-    pgArea:buttonRow({
-        { text = "Ke Base", callback = tpBase },
-        { text = "Jadikan Base di Sini", callback = function()
-            if setBaseHere() then ui:toast("Base diset.") else ui:toast("Karakter belum siap.", "warn") end
-        end },
-    })
-    pgArea:note("Base dipakai untuk kembali setelah mengambil egg. Kalau belum diset, script mencari posisinya sendiri.")
-
-     
-    local pgLog = ui:page("log", "Log", "log")
-    pgLog:section("Log Aktivitas")
-    local logFrame = pgLog:frame(math.max(200, math.floor(ui.height - 150)))
-    logFrame.BackgroundColor3 = Color3.fromRGB(11, 12, 18)
-    logFrame.BackgroundTransparency = 0
-    corner(logFrame, 10)
-    stroke(logFrame, GC.stroke, 1, 0.4)
-
-    logScroll = inst("ScrollingFrame", {
-        Size = UDim2.new(1, -8, 1, -8),
-        Position = UDim2.fromOffset(4, 4),
-        BackgroundTransparency = 1,
-        BorderSizePixel = 0,
-        CanvasSize = UDim2.new(),
-        AutomaticCanvasSize = Enum.AutomaticSize.Y,
-        ScrollingDirection = Enum.ScrollingDirection.Y,
-        ScrollBarThickness = 4,
-        ScrollBarImageColor3 = GC.stroke,
-    }, logFrame)
-    logLabel = inst("TextLabel", {
-        Size = UDim2.new(1, -12, 0, 0),
-        Position = UDim2.fromOffset(6, 6),
-        AutomaticSize = Enum.AutomaticSize.Y,
-        BackgroundTransparency = 1,
-        Text = "(belum ada log)",
-        TextColor3 = Color3.fromRGB(185, 245, 195),
-        Font = Enum.Font.Code,
-        TextSize = 11,
-        TextWrapped = true,
-        TextXAlignment = Enum.TextXAlignment.Left,
-        TextYAlignment = Enum.TextYAlignment.Top,
-    }, logScroll)
-
-    local function copyLog()
-        if #logs == 0 then
-            ui:toast("Log masih kosong.", "warn")
-            return
-        end
-        if type(setclipboard) == "function" then
-            pcall(setclipboard, table.concat(logs, "\n"))
-            ui:toast("Log disalin (" .. #logs .. " baris).")
-        else
-            ui:toast("setclipboard tidak tersedia di executor.", "warn")
-        end
-    end
-
-    local function clearLog()
-        logs = {}
-        logDirty = true
-        refreshLogUI()
-        ui:toast("Log dibersihkan.")
-    end
-
-    pgLog:buttonRow({
-        { text = "Salin Semua", callback = copyLog },
-        { text = "Hapus", callback = clearLog, variant = "danger" },
-    })
-    pgLog:toggle("Ikuti Log Terbaru", autoScroll, function(v)
-        autoScroll = v
-        if v then refreshLogUI() end
-    end)
-    pgLog:note("Tersimpan 4000 baris. Tampilan hanya 300 baris terakhir supaya ringan. Tombol Salin Semua mengambil seluruh log.")
-
-     
-    local executorName = "?"
-    if type(identifyexecutor) == "function" then
-        local ok, name = pcall(identifyexecutor)
-        if ok and name then executorName = tostring(name) end
-    end
-
-    local function copyDebug()
-        local b, src = basePos()
-        local text = table.concat({
-            "Bike For Eggs - Mobile v5",
-            "Player: " .. lp.Name .. " (" .. tostring(lp.UserId) .. ")",
-            "Executor: " .. executorName,
-            "Area: " .. AREAS[state.area][1] .. (state.allAreas and " + semua" or ""),
-            "Steal: " .. tostring(state.steal) .. " | Best: " .. tostring(state.best) .. " | Sort: " .. SORTS[state.sort],
-            "Filter: rar=" .. RARITY_NAMES[state.minRar] .. " prog=" .. PROG_NAMES[state.minProg] .. " val=" .. VALUE_NAMES[state.minVal],
-            "Fallback: " .. tostring(state.fallback) .. " | Strict: " .. tostring(state.strict) .. " | Lite: " .. tostring(state.lite),
-            "Base: " .. (b and (tostring(src) .. " @ " .. math.floor(b.X) .. "," .. math.floor(b.Z)) or "belum"),
-            "Egg di area: " .. tostring(#areaEggs()),
-        }, "\n")
-        if type(setclipboard) == "function" then
-            pcall(setclipboard, text)
-            ui:toast("Info debug disalin.")
-        else
-            ui:toast("setclipboard tidak tersedia.", "warn")
-        end
-    end
-
-    local pgInfo = ui:page("info", "Info", "info")
-    pgInfo:section("Tentang")
-    pgInfo:card({
-        {"Versi", "v5.9"},
-        {"UI", "ClipperHub (embedded)"},
-        {"Player", lp.Name},
-        {"Executor", executorName},
-    })
-    pgInfo:note("UI ini memakai library ClipperHub yang ditanam di script, jadi tidak bergantung pada HttpGet. Fitur dipisah per halaman lewat sidebar.")
-    pgInfo:note("Halaman Egg menampilkan kartu egg: gambar (preview 3D), value, berat (kg), progression, rarity, dan tombol Steal khusus egg itu.")
-    pgInfo:note("Metadata rarity/value/weight diambil dari katalog client ReplicatedStorage.Directory._Index (tombol 'Baca Katalog'). Snapshot + CarryState/ClaimFeedback tetap jadi cadangan.")
-
-    pgInfo:section("Cara Pakai")
-    pgInfo:note("1) Halaman Area: pilih area lalu Set Base. 2) Halaman Filter: atur urutan & filter Best Egg. 3) Halaman Steal: aktifkan Auto Steal. 4) Halaman Auto: aktifkan Hatch/Sell kalau perlu.")
-
-    pgInfo:section("Performa")
-    local liteToggle = pgInfo:toggle("Mode Ringan (4 kartu)", state.lite, function(v)
-        setFlag("lite", v)
-        galleryDirty = true
-        gallerySig = ""
-    end)
-    bind("lite", liteToggle)
-    pgInfo:note("Mode Ringan mengurangi kartu preview 3D dari 8 ke 4. Scan prompt dan data egg juga di-cache, jadi tidak mengulang GetDescendants tiap loop.")
-
-    pgInfo:section("Kontrol")
-    pgInfo:buttonRow({
-        { text = "Minimize", callback = function() ui:minimize() end },
-        { text = "Tutup UI", callback = function() ui:destroy("close") end, variant = "danger" },
-    })
-    pgInfo:button("Salin Info Debug", copyDebug)
-    pgInfo:note("Anti double-run aktif. Kalau script dijalankan lagi saat UI masih hidup, akan muncul peringatan 'Script sudah berjalan!' dan script kedua berhenti.")
-
-     
-    local function refreshHome()
-        if not homeStatus then return end
-        if ui.current ~= "home" then return end
-        if state.steal then
-            homeStatus.set("Ambil", state.best and "Aktif - Terbaik" or "Aktif - Bergiliran", GC.green)
-        else
-            homeStatus.set("Ambil", "Mati", GC.sub)
-        end
-        homeStatus.set("Tetas", state.hatch and "Aktif" or "Mati", state.hatch and GC.green or GC.sub)
-        homeStatus.set("Jual", state.sell and "Aktif" or "Mati", state.sell and GC.green or GC.sub)
-        homeStatus.set("Area", AREAS[state.area][1] .. (state.allAreas and " (semua)" or ""), GC.text)
-
-        local b, src = basePos()
-        if b then
-            homeStatus.set("Base", tostring(src) .. " (" .. math.floor(b.X) .. "," .. math.floor(b.Z) .. ")", GC.text)
-        else
-            homeStatus.set("Base", "belum diset", GC.yellow)
-        end
-
-        local eggs = areaEggs()
-        homeStatus.set("Egg area", tostring(#eggs), GC.text)
-        if #eggs > 0 then
-            local best = pickBest(eggs, true)
-            if best then
-                local i = best.info
-                homeStatus.set("Kandidat", tostring(i.name) .. " | " .. fmtVal(i.val) .. " | " .. fmtKg(i.weight), GC.green)
-            else
-                homeStatus.set("Kandidat", "filter kosong", GC.yellow)
-            end
-        else
-            homeStatus.set("Kandidat", "tidak ada egg", GC.sub)
-        end
-    end
-    updateHome = refreshHome
-
-     
-    task.spawn(function()
-        while running do
-            task.wait(0.35)
-            if logDirty and ui.current == "log" then
-                logDirty = false
-                refreshLogUI()
-            end
-        end
-    end)
-
-    task.spawn(function()
-        while running do
-            task.wait(0.8)
-            if ui.current == "home" and updateHome then updateHome() end
-        end
-    end)
-
-    task.spawn(function()
-        while running do
-            task.wait(1.5)
-            if ui.current == "egg" and galleryRefresh then
-                galleryDirty = false
-                pcall(galleryRefresh, false)
-            end
-        end
-    end)
-
-    task.spawn(function()
-        while running do
-            task.wait(0.25)
-            if state.steal and not busy then
-                busy = true
-                local ok, err = pcall(stealOne, false)
-                if not ok then log("ERROR stealOne: " .. tostring(err)) end
-                busy = false
-                task.wait(math.max(0.2, state.stealDelay))
-            end
-        end
-    end)
-
-    task.spawn(function()
-        while running do
-            task.wait(0.4)
-            if state.hatch then
-                local ok, err = pcall(function()
-                    scanPrompts()
-                    local it = nearestPrompt(promptCache.hatch)
-                    if it then firePrompt(it.prompt) end
-                end)
-                if not ok then log("ERROR hatch: " .. tostring(err)) end
-                task.wait(math.max(0.5, state.hatchDelay))
-            end
-        end
-    end)
-
-    task.spawn(function()
-        while running do
-            task.wait(0.4)
-            if state.sell then
-                local ok, err = pcall(function()
-                    scanPrompts()
-                    local it = nearestPrompt(promptCache.sell)
-                    if it then firePrompt(it.prompt) end
-                end)
-                if not ok then log("ERROR sell: " .. tostring(err)) end
-                task.wait(math.max(0.5, state.sellDelay))
-            end
-        end
-    end)
-
-    task.spawn(function()
-        local ok, net = pcall(function()
-            return ReplicatedStorage:WaitForChild("Network", 10)
-        end)
-        if not ok or not net then return end
-
-        local function walkEvent(t, fn, depth, seen, parentKey)
-            if type(t) ~= "table" or (depth or 0) > 5 then return end
-            seen = seen or {}
-            if seen[t] then return end
-            seen[t] = true
-            fn(t, parentKey)
-            for k, v in pairs(t) do
-                if type(v) == "table" then walkEvent(v, fn, (depth or 0) + 1, seen, k) end
-            end
-        end
-
-        local function vecOf(v)
-            local tv = typeof(v)
-            if tv == "CFrame" then return v.Position end
-            if tv == "Vector3" then return v end
-            if type(v) == "table" then
-                if v.X then return Vector3.new(v.X, v.Y or 0, v.Z or 0) end
-                if v[1] then return Vector3.new(v[1], v[2] or 0, v[3] or 0) end
-            end
-            return nil
-        end
-
-        local function matchEgg(pos, areaId)
-            if not pos then return nil end
-            local best, bd
-            for _, e in ipairs(areaEggs(true)) do
-                local ai = eggAreaIndex(e)
-                if not areaId or string.lower(AREAS[ai][1]) == string.lower(areaId) then
-                    local d = (e.pos - pos).Magnitude
-                    if not bd or d < bd then best, bd = e, d end
-                end
-            end
-            if best and (bd or 9999) < 15 then return best end
-            return nil
-        end
-
-        local function readRarity(t)
-            for _, k in ipairs({"Rarity", "rarity", "RARITY", "Tier", "Grade"}) do
-                local r = rarityOf(t[k])
-                if r > 0 then return r end
-            end
-            return 0
-        end
-
-        for _, name in ipairs({
-            "Eggs: AreaEggCarryState",
-            "Eggs: AreaEggClaimFeedback",
-            "Eggs: AreaEggUpdated",
-            "Eggs: AreaEggBatchUpdated",
-            "Eggs: RuntimeOwnerUpdated",
-            "ActiveAssets: RuntimeOwnerUpdated",
-            "ActiveAssets: StealTargetEvent",
-        }) do
-            local re = net:FindFirstChild(name, true)
-            if re and re:IsA("RemoteEvent") then
-                local shown = 0
-                re.OnClientEvent:Connect(function(...)
-                    shown = shown + 1
-                    local changed = false
-                    for i = 1, select("#", ...) do
-                        local v = select(i, ...)
-                        if type(v) == "table" then
-                            pcall(indexSnapshot, v, 0)
-                            walkEvent(v, function(t, parentKey)
-                                local rar = readRarity(t)
-                                local cat = t.AssetCategory or t.Category or t.DisplayName or t.PetDisplayName
-
-                                 
-                                 
-                                if type(parentKey) == "string" and string.sub(parentKey, 1, 4) == "Egg_" then
-                                    local g = guidOf(parentKey)
-                                    if g then
-                                        local ukey = string.lower(g)
-                                        if type(cat) == "string" and cat ~= "" then
-                                            uidCategory[ukey] = string.lower(cat)
-                                            changed = true
-                                        end
-                                        snapCache[ukey] = t
-                                        snapMeta[ukey] = t
-                                        if type(t.AreaId) == "string" then uidArea[ukey] = t.AreaId end
-                                        if rar > 0 and type(cat) == "string" then
-                                            categoryRarity[string.lower(cat)] = rar
-                                        end
-                                    end
-                                end
-
-                                 
-                                 
-                                local areaUid = t.Uid or t.UID or t.EggUid
-                                if type(areaUid) == "string" and string.find(areaUid, "AreaEgg", 1, true) then
-                                    local g = guidOf(areaUid)
-                                    if g then
-                                        local ukey = string.lower(g)
-                                        snapCache[ukey] = t
-                                        snapMeta[ukey] = t
-                                        if type(cat) == "string" and cat ~= "" then
-                                            uidCategory[ukey] = string.lower(cat)
-                                        end
-                                        if type(t.AreaId) == "string" then uidArea[ukey] = t.AreaId end
-                                        if rar > 0 and type(cat) == "string" then
-                                            categoryRarity[string.lower(cat)] = rar
-                                        end
-                                        changed = true
-                                    end
-                                end
-
-                                 
-                                 
-                                if type(cat) == "string" and cat ~= ""
-                                    and string.find(name, "AreaEgg", 1, true) then
-                                    local pos = vecOf(t.BoundsCFrame or t.CFrame or t.Position)
-                                    local e = matchEgg(pos, t.AreaId)
-                                    if e and e.uid then
-                                        uidCategory[e.uid] = string.lower(cat)
-                                        if type(t.AreaId) == "string" then uidArea[e.uid] = t.AreaId end
-                                        if string.find(name, "AreaEggUpdated", 1, true) then
-                                            snapCache[e.uid] = t
-                                            snapMeta[e.uid] = t
-                                        end
-                                        if rar > 0 then categoryRarity[string.lower(cat)] = rar end
-                                        changed = true
-                                    end
-                                end
-
-                                if type(cat) == "string" and cat ~= "" then
-                                    local key = string.lower(cat)
-                                    if rar > 0 and (not categoryRarity[key] or rar > categoryRarity[key]) then
-                                        categoryRarity[key] = rar
-                                        changed = true
-                                    end
-                                    local pr = tonumber(t.ProgressionOrder or t.OriginalImportNumber)
-                                    if pr and pr > 0 then categoryProg[key] = pr end
-                                end
-                                 
-                                local p = t.Position
-                                if type(p) == "table" and p.X and rar > 0 then
-                                    local bestE, bd
-                                    for _, e in ipairs(areaEggs(true)) do
-                                        local d = (e.pos - Vector3.new(p.X, p.Y or 0, p.Z or 0)).Magnitude
-                                        if not bd or d < bd then bestE, bd = e, d end
-                                    end
-                                    if bestE and bestE.uid and (bd or 9999) < 8 then
-                                        uidCategory[bestE.uid] = type(cat) == "string" and string.lower(cat) or uidCategory[bestE.uid]
-                                        if type(cat) == "string" then
-                                            uidArea[bestE.uid] = AREAS[eggAreaIndex(bestE)][1]
-                                            categoryRarity[string.lower(cat)] = rar
-                                            changed = true
-                                        end
-                                    end
-                                end
-                                if string.find(name, "CarryState", 1, true)
-                                    or string.find(name, "StealTarget", 1, true) then
-                                    local uid = t.Uid or t.UID or t.EggUid or t.AssetUid
-                                    if type(uid) == "string" and uid ~= "" then
-                                        local ukey = string.lower(guidOf(uid) or uid)
-                                        assetUidHints[ukey] = true
-                                        if string.find(name, "CarryState", 1, true) then
-                                            carryEventSeen = true
-                                        end
-                                        if string.find(name, "CarryState", 1, true)
-                                            and truthy(t.IsCarrying) then
-                                            lastCarry = {
-                                                uid = ukey, area = t.AreaId,
-                                                category = type(cat) == "string" and cat or nil,
-                                                at = os.clock(),
-                                            }
-                                        end
-                                        if type(cat) == "string" then uidCategory[ukey] = string.lower(cat) end
-                                        if type(t.AreaId) == "string" then uidArea[ukey] = t.AreaId end
-                                    end
-                                end
-                            end)
-                        end
-                    end
-                    if changed then
-                        clearInfoCache()
-                        galleryDirty = true
-                        gallerySig = ""
-                    end
-                    if shown > 4 or not running then return end
-                    local t = {}
-                    for i = 1, select("#", ...) do t[i] = ser((select(i, ...))) end
-                    log("EVENT " .. name .. ": " .. table.concat(t, ", "):sub(1, 500))
-                end)
-            end
-        end
-    end)
-
-     
-    ui:setActive(state.steal)
-    log("Bike For Eggs v5 dimuat. Player: " .. lp.Name .. " | Area: " .. AREAS[state.area][1])
-    refreshLogUI()
-    logDirty = false
-    updateHome()
-
-    task.spawn(function()
-         
-        task.wait(1.2)
-        if not running or not refreshSnapshot(false) then return end
-        clearInfoCache()
-        galleryDirty = true
-        gallerySig = ""
-        if state.autoArea then pcall(pickBestArea, false) end
-        if ui.current == "home" and updateHome then updateHome() end
-
-         
-        if state.probe then
-            task.spawn(function()
-                task.wait(5)
-                if not running then return end
-                 
-                pcall(catalog.read, false)
-                pcall(debugProbeAll, false)
-                if ui.current == "home" and updateHome then updateHome() end
-            end)
-        end
-    end)
-end
-
-local ok, err = xpcall(boot, function(e)
-    return tostring(e) .. "\n" .. debug.traceback("", 2)
-end)
-
-if not ok then
-    envSet("BFE_V5_Running", nil)
-    local old = findExistingGui()
-    if old then pcall(function() old:Destroy() end) end
-    warn("[BikeForEggs] Error: " .. tostring(err))
-    simpleNotice("Script error", tostring(err):sub(1, 320), {
-        { text = "Tutup", callback = function() end },
-    })
-end
+local _code = table.concat(_out)
+
+local _sum = 0
+for _i = 1, #_code do _sum = (_sum * 31 + _code:byte(_i)) % 1000003 end
+if _sum ~= _d then error("[ClipperHub] payload checksum mismatch") end
+
+local _load = loadstring or load
+local _run = _load and _load(_code)
+if not _run then error("[ClipperHub] payload decode failed") end
+return _run()
