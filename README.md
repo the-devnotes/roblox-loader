@@ -17,13 +17,13 @@ loadstring(game:HttpGet("https://clipperhub-loader.vercel.app/loader.lua"))()
 
 ## Base URL script (pendek)
 
-`/script/<Nama>` di-proxy ke `raw.githubusercontent.com/the-devnotes/game/main/<Nama>/<Nama>.lua`:
+`/script/<Nama>` di-rewrite ke file statis `scripts/<Nama>.lua` di repo ini — **tidak lewat `raw.githubusercontent.com`**, jadi update langsung ikut deploy Vercel (cache 60 detik).
 
-| Game | URL pendek |
-| --- | --- |
-| BikeForEgg | `https://clipperhub-loader.vercel.app/script/BikeForEgg` |
-| StealAnEggEntity | `https://clipperhub-loader.vercel.app/script/StealAnEggEntity` |
-| ThrowForAnimals | `https://clipperhub-loader.vercel.app/script/ThrowForAnimals` |
+| Game | URL pendek | File |
+| --- | --- | --- |
+| BikeForEgg | `https://clipperhub-loader.vercel.app/script/BikeForEgg` | `scripts/BikeForEgg.lua` |
+| StealAnEggEntity | `https://clipperhub-loader.vercel.app/script/StealAnEggEntity` | `scripts/StealAnEggEntity.lua` |
+| ThrowForAnimals | `https://clipperhub-loader.vercel.app/script/ThrowForAnimals` | `scripts/ThrowForAnimals.lua` |
 
 Contoh:
 
@@ -31,7 +31,18 @@ Contoh:
 loadstring(game:HttpGet("https://clipperhub-loader.vercel.app/script/BikeForEgg"))()
 ```
 
-Nama folder di repo `the-devnotes/game` harus sama dengan segmen URL. Browser yang buka `/script/<Nama>` juga di-redirect ke `/`.
+Browser yang buka `/script/<Nama>` tetap di-redirect ke `/`.
+
+### Sync dari repo game
+
+Sumber script tetap `the-devnotes/game`. Setelah script di sana berubah, jalankan:
+
+```sh
+sh sync-scripts.sh
+git add -A && git commit -m "Sync scripts from game repo" && git push origin main
+```
+
+Vercel auto-deploy, URL yang sama langsung menyajikan versi baru.
 
 ## Deploy / update ke Vercel
 
@@ -45,7 +56,7 @@ Nama folder di repo `the-devnotes/game` harus sama dengan segmen URL. Browser ya
 3. Setelah deploy, cek `https://clipperhub-loader.vercel.app/loader.lua` — harus menampilkan source loader.
 4. Kalau ganti domain/project, update URL di contoh loadstring di atas.
 
-`vercel.json` sudah mengatur `Content-Type: text/plain` dan cache 5 menit untuk file `.lua`.
+`vercel.json` sudah mengatur `Content-Type: text/plain` dan cache 60 detik untuk `/loader.lua` dan `/script/<Nama>`.
 
 ## Cara pakai (konfigurasi loader)
 
@@ -56,7 +67,7 @@ local games = {
     {
         ids = { 123456789 },
         name = "Nama Game",
-        script = "https://raw.githubusercontent.com/USER/REPO/main/script.lua",
+        script = "https://clipperhub-loader.vercel.app/script/NamaGame",
     },
 }
 ```
@@ -69,7 +80,7 @@ Satu script bisa dipakai untuk beberapa PlaceId:
 {
     ids = { 123456789, 987654321 },
     name = "Nama Game",
-    script = "https://raw.githubusercontent.com/USER/REPO/main/script.lua",
+    script = "https://clipperhub-loader.vercel.app/script/NamaGame",
 },
 ```
 

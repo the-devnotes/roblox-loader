@@ -5,22 +5,24 @@ local CONFIG = {
     icon = "rbxassetid://139596267825162",
 }
 
--- Alternatif URL pendek: https://clipperhub-loader.vercel.app/script/<Nama>
+-- Script disajikan langsung dari Vercel (tanpa cache raw.githubusercontent.com)
+local BASE_URL = "https://clipperhub-loader.vercel.app"
+
 local games = {
     {
         ids = { 74023858073178, 10766620257 },
         name = "Bike For Egg",
-        script = "https://raw.githubusercontent.com/the-devnotes/game/main/BikeForEgg/BikeForEgg.lua",
+        script = BASE_URL .. "/script/BikeForEgg",
     },
     {
         ids = { 107778070777162, 10563114921 },
         name = "Steal An Egg Entity",
-        script = "https://raw.githubusercontent.com/the-devnotes/game/main/StealAnEggEntity/StealAnEggEntity.lua",
+        script = BASE_URL .. "/script/StealAnEggEntity",
     },
     {
         ids = { 120219252362013, 10766972131 },
         name = "Throw For Animals",
-        script = "https://raw.githubusercontent.com/the-devnotes/game/main/ThrowForAnimals/ThrowForAnimals.lua",
+        script = BASE_URL .. "/script/ThrowForAnimals",
     },
 }
 
