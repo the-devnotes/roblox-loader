@@ -1300,7 +1300,7 @@ local function createBFEUIAdapter()
     function BFEUI:page(id, label, iconName)
         if self.pages[id] then return self.pages[id] end
         local tab = self.window:AddTab(label or id, PAGE_ICONS[iconName])
-        local page = setmetatable({ id = id, label = label, tab = tab, ui = self }, Page)
+        local page = setmetatable({ id = id, title = label, tab = tab, ui = self }, Page)
         self.pages[id] = page
         self.pageOrder[#self.pageOrder + 1] = page
         tab.Button.MouseButton1Click:Connect(function()
@@ -1355,7 +1355,7 @@ local function createBFEUIAdapter()
         return self.tab:AddSection(text)
     end
 
-    function Page:label(text, opts)
+    function Page:addLabel(text, opts)
         opts = opts or {}
         local label = self.tab:AddLabel(text, opts.height or 36)
         if opts.color then label.TextColor3 = opts.color end
@@ -1649,6 +1649,7 @@ end
  
 local function boot()
     envSet("BFE_V5_Running", true)
+    envSet("BFE_Build", "20261129-fix2")
 
     local TweenService = game:GetService("TweenService")
     local UIS = game:GetService("UserInputService")
@@ -4131,8 +4132,11 @@ local function boot()
     end
 
     local pgEgg = ui:page("egg", "Egg", "gallery")
+    if type(pgEgg.addLabel) ~= "function" then
+        error("BikeForEgg build 20261129-fix2: pgEgg.addLabel tidak tersedia (tipe=" .. type(pgEgg.addLabel) .. ")")
+    end
     pgEgg:section("Galeri Egg")
-    local galleryInfo = pgEgg:label("Memuat data egg...", { size = 11, color = GC.sub })
+    local galleryInfo = pgEgg:addLabel("Memuat data egg...", { size = 11, color = GC.sub })
 
     local probeToggle = pgEgg:toggle("Auto Probe Record (debug)", state.probe, function(v) setFlag("probe", v) end)
     bind("probe", probeToggle)
