@@ -12,11 +12,36 @@
           "value": { "pre": "text/html" }
         }
       ]
+    },
+    {
+      "source": "/script/:name",
+      "destination": "/",
+      "permanent": false,
+      "has": [
+        {
+          "type": "header",
+          "key": "accept",
+          "value": { "pre": "text/html" }
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/script/:name",
+      "destination": "https://raw.githubusercontent.com/the-devnotes/game/main/:name/:name.lua"
     }
   ],
   "headers": [
     {
       "source": "/loader.lua",
+      "headers": [
+        { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
+        { "key": "Cache-Control", "value": "public, max-age=300, stale-while-revalidate=86400" }
+      ]
+    },
+    {
+      "source": "/script/:name",
       "headers": [
         { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
         { "key": "Cache-Control", "value": "public, max-age=300, stale-while-revalidate=86400" }

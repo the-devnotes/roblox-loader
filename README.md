@@ -15,6 +15,24 @@ loadstring(game:HttpGet("https://clipperhub-loader.vercel.app/loader.lua"))()
 - Setiap push ke `main` otomatis di-deploy ulang
 - Dibuka di browser → redirect 307 ke `/` (404 selama belum ada `index.html`); executor tetap menerima source Lua karena `Accept`-nya bukan `text/html`
 
+## Base URL script (pendek)
+
+`/script/<Nama>` di-proxy ke `raw.githubusercontent.com/the-devnotes/game/main/<Nama>/<Nama>.lua`:
+
+| Game | URL pendek |
+| --- | --- |
+| BikeForEgg | `https://clipperhub-loader.vercel.app/script/BikeForEgg` |
+| StealAnEggEntity | `https://clipperhub-loader.vercel.app/script/StealAnEggEntity` |
+| ThrowForAnimals | `https://clipperhub-loader.vercel.app/script/ThrowForAnimals` |
+
+Contoh:
+
+```lua
+loadstring(game:HttpGet("https://clipperhub-loader.vercel.app/script/BikeForEgg"))()
+```
+
+Nama folder di repo `the-devnotes/game` harus sama dengan segmen URL. Browser yang buka `/script/<Nama>` juga di-redirect ke `/`.
+
 ## Deploy / update ke Vercel
 
 1. Edit `loader.lua` di repo ini, lalu commit & push ke `main`.
