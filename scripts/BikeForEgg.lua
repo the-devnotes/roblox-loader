@@ -276,7 +276,7 @@ local function createBFEUIAdapter()
     local CONFIG = {
     	Name = "ClipperHub",
     	Version = "1.3",
-    	LogoAsset = "rbxassetid://102269948329032",
+    	LogoAsset = "rbxassetid://139596267825162",
     	ToggleKey = Enum.KeyCode.P,
     	Width = 700,
     	Height = 440,
@@ -1249,10 +1249,14 @@ local function createBFEUIAdapter()
     	end)
     end
     local PAGE_ICONS = {
-        home = TAB_ICONS.Home,
-        Pengaturan = TAB_ICONS.Pengaturan,
-        Kontrol = TAB_ICONS.Kontrol,
-        Visual = TAB_ICONS.Visual,
+        home    = "rbxassetid://7733960981",
+        egg     = "rbxassetid://8997385940",
+        gear    = "rbxassetid://7734053495",
+        target  = "rbxassetid://7734052925",
+        gallery = "rbxassetid://7734021469",
+        map     = "rbxassetid://7733992829",
+        log     = "rbxassetid://7733964370",
+        info    = "rbxassetid://7733978098",
     }
 
     local BFEUI = {}
@@ -1277,7 +1281,7 @@ local function createBFEUIAdapter()
             return Tempete:CreateWindow({
                 Name = cfg.title or CONFIG.Name,
                 Version = cfg.version or "5.9",
-                Logo = "rbxassetid://" .. tostring(cfg.logoAssetId or "102269948329032"),
+                Logo = "rbxassetid://" .. tostring(cfg.logoAssetId or "139596267825162"),
                 Width = CONFIG.Width,
                 Height = CONFIG.Height,
             })
@@ -3733,7 +3737,7 @@ local function boot()
         title = "Bike For Eggs",
         subtitle = "ClipperHub Mobile v5",
         icon = "clipperhub",
-        logoAssetId = "108197288037218",  
+        logoAssetId = "139596267825162",  
         onDestroy = function()
             running = false
             envSet("BFE_V5_Running", nil)
