@@ -1,5 +1,19 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/loader.lua",
+      "destination": "/",
+      "permanent": false,
+      "has": [
+        {
+          "type": "header",
+          "key": "accept",
+          "value": { "pre": "text/html" }
+        }
+      ]
+    }
+  ],
   "headers": [
     {
       "source": "/loader.lua",

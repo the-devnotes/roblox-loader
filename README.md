@@ -13,6 +13,7 @@ loadstring(game:HttpGet("https://clipperhub-loader.vercel.app/loader.lua"))()
 - GitHub: `the-devnotes/roblox-loader` (public, branch `main`)
 - Vercel: project `clipperhub-loader`, static (tanpa build)
 - Setiap push ke `main` otomatis di-deploy ulang
+- Dibuka di browser → redirect 307 ke `/` (404 selama belum ada `index.html`); executor tetap menerima source Lua karena `Accept`-nya bukan `text/html`
 
 ## Deploy / update ke Vercel
 
