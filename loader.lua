@@ -15,8 +15,8 @@ local games = {
         script = BASE_URL .. "/script/BikeForEgg",
     },
     {
-        gameId = 10563114921,
-        name = "Steal An Egg Entity",
+        gameId = 10769776100,
+        name = "Steal An Entity Egg!",
         script = BASE_URL .. "/script/StealAnEggEntity",
     },
     {

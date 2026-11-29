@@ -77,8 +77,8 @@ GameId bisa dilihat dari PlaceId lewat endpoint:
 
 Contoh:
 ```
-74023858073178 -> 10766620257   (Bike For Egg)
-107778070777162 -> 10563114921  (Steal An Egg)
+74023858073178  -> 10766620257  (Bike For Egg)
+140253094277462 -> 10769776100  (Steal an Entity Egg!)
 120219252362013 -> 10766972131  (Throw Food For Animals)
 ```
 
