@@ -1,0 +1,82 @@
+# ClipperHub Loader
+
+File utama: `loader.lua`
+
+## Loader hosted
+
+Versi yang sudah di-deploy bisa dipanggil langsung:
+
+```lua
+loadstring(game:HttpGet("https://clipperhub-loader.vercel.app/loader.lua"))()
+```
+
+- GitHub: `the-devnotes/roblox-loader` (public, branch `main`)
+- Vercel: project `clipperhub-loader`, static (tanpa build)
+- Setiap push ke `main` otomatis di-deploy ulang
+
+## Deploy / update ke Vercel
+
+1. Edit `loader.lua` di repo ini, lalu commit & push ke `main`.
+2. Di Vercel, import repo `the-devnotes/roblox-loader` dengan pengaturan:
+   - Project Name: `clipperhub-loader`
+   - Framework: **Other / Static**
+   - Build Command: kosong
+   - Output Directory: `.` (root repo)
+   - Root Directory: `/`
+3. Setelah deploy, cek `https://clipperhub-loader.vercel.app/loader.lua` — harus menampilkan source loader.
+4. Kalau ganti domain/project, update URL di contoh loadstring di atas.
+
+`vercel.json` sudah mengatur `Content-Type: text/plain` dan cache 5 menit untuk file `.lua`.
+
+## Cara pakai (konfigurasi loader)
+
+Tiap game cukup isi PlaceId, nama, dan link script:
+
+```lua
+local games = {
+    {
+        ids = { 123456789 },
+        name = "Nama Game",
+        script = "https://raw.githubusercontent.com/USER/REPO/main/script.lua",
+    },
+}
+```
+
+PlaceId terlihat di URL: `roblox.com/games/123456789/Nama-Game`.
+
+Satu script bisa dipakai untuk beberapa PlaceId:
+
+```lua
+{
+    ids = { 123456789, 987654321 },
+    name = "Nama Game",
+    script = "https://raw.githubusercontent.com/USER/REPO/main/script.lua",
+},
+```
+
+Link boleh langsung `raw.githubusercontent.com`, atau link `github.com/USER/REPO/blob/...` — loader otomatis mengubahnya ke raw.
+
+Execute `loader.lua` lewat executor (atau pakai loadstring hosted di atas).
+
+## Perilaku
+
+- PlaceId/GameId tidak cocok → pesan "Game ini tidak support".
+- Cocok → script diambil dari link, lalu dijalankan dengan `loadstring` + `pcall`.
+- Gagal ambil/compile/jalan → pesan error lewat `warn` + notifikasi.
+
+## Konfigurasi
+
+```lua
+local CONFIG = {
+    name = "ClipperHub",
+    notify = true,
+    icon = "rbxassetid://139596267825162",
+}
+```
+
+Set `notify = false` untuk mematikan notifikasi. Kosongkan `icon` untuk notifikasi tanpa logo.
+
+## Catatan
+
+- Link GitHub script harus bisa diakses tanpa login. Kalau repo private, raw link butuh token dan token itu akan terlihat di loader.
+- `legacy/Loader.lua` adalah arsip loader lama (v9.5, script tertanam) dan tidak dipakai oleh loader hosted.
