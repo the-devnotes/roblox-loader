@@ -10,17 +10,17 @@ local BASE_URL = "https://clipperhub-loader.vercel.app"
 
 local games = {
     {
-        ids = { 74023858073178, 10766620257 },
+        gameId = 10766620257,
         name = "Bike For Egg",
         script = BASE_URL .. "/script/BikeForEgg",
     },
     {
-        ids = { 107778070777162, 10563114921 },
+        gameId = 10563114921,
         name = "Steal An Egg Entity",
         script = BASE_URL .. "/script/StealAnEggEntity",
     },
     {
-        ids = { 120219252362013, 10766972131 },
+        gameId = 10766972131,
         name = "Throw For Animals",
         script = BASE_URL .. "/script/ThrowForAnimals",
     },
@@ -88,12 +88,10 @@ local function fetch(url)
     return body
 end
 
-local function findGame(placeId, gameId)
+local function findGame(gameId)
     for _, entry in ipairs(games) do
-        for _, id in ipairs(entry.ids) do
-            if id == placeId or id == gameId then
-                return entry
-            end
+        if entry.gameId == gameId then
+            return entry
         end
     end
 
@@ -101,10 +99,10 @@ local function findGame(placeId, gameId)
 end
 
 local placeId = game.PlaceId
-local entry = findGame(placeId, game.GameId)
+local entry = findGame(game.GameId)
 
 if not entry then
-    fail(("Game ini tidak support. PlaceId: %s"):format(placeId))
+    fail(("Game ini tidak support. GameId: %s"):format(tostring(game.GameId)))
     return
 end
 

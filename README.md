@@ -60,37 +60,33 @@ Vercel auto-deploy, URL yang sama langsung menyajikan versi baru.
 
 ## Cara pakai (konfigurasi loader)
 
-Tiap game cukup isi PlaceId, nama, dan link script:
+Deteksi memakai **GameId / UniverseId saja** (`game.GameId`), PlaceId tidak dipakai:
 
 ```lua
 local games = {
     {
-        ids = { 123456789 },
+        gameId = 123456789,
         name = "Nama Game",
-        script = "https://clipperhub-loader.vercel.app/script/NamaGame",
+        script = BASE_URL .. "/script/NamaGame",
     },
 }
 ```
 
-PlaceId terlihat di URL: `roblox.com/games/123456789/Nama-Game`.
+GameId bisa dilihat dari PlaceId lewat endpoint:
+`https://apis.roblox.com/universes/v1/places/<PlaceId>/universe`
 
-Satu script bisa dipakai untuk beberapa PlaceId:
-
-```lua
-{
-    ids = { 123456789, 987654321 },
-    name = "Nama Game",
-    script = "https://clipperhub-loader.vercel.app/script/NamaGame",
-},
+Contoh:
 ```
-
-Link boleh langsung `raw.githubusercontent.com`, atau link `github.com/USER/REPO/blob/...` — loader otomatis mengubahnya ke raw.
+74023858073178 -> 10766620257   (Bike For Egg)
+107778070777162 -> 10563114921  (Steal An Egg)
+120219252362013 -> 10766972131  (Throw Food For Animals)
+```
 
 Execute `loader.lua` lewat executor (atau pakai loadstring hosted di atas).
 
 ## Perilaku
 
-- PlaceId/GameId tidak cocok → pesan "Game ini tidak support".
+- GameId tidak cocok → pesan "Game ini tidak support. GameId: <id>".
 - Cocok → script diambil dari link, lalu dijalankan dengan `loadstring` + `pcall`.
 - Gagal ambil/compile/jalan → pesan error lewat `warn` + notifikasi.
 
