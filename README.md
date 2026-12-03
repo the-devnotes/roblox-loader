@@ -24,6 +24,7 @@ loadstring(game:HttpGet("https://clipperhub-loader.vercel.app/loader.lua"))()
 | BikeForEgg | `https://clipperhub-loader.vercel.app/script/BikeForEgg` | `scripts/BikeForEgg.lua` |
 | StealAnEggEntity | `https://clipperhub-loader.vercel.app/script/StealAnEggEntity` | `scripts/StealAnEggEntity.lua` |
 | ThrowForAnimals | `https://clipperhub-loader.vercel.app/script/ThrowForAnimals` | `scripts/ThrowForAnimals.lua` |
+| SWSA | `https://clipperhub-loader.vercel.app/script/SWSA` | `scripts/SWSA.lua` |
 
 Contoh:
 
@@ -91,6 +92,7 @@ Contoh:
 74023858073178  -> 10766620257  (Bike For Egg)
 140253094277462 -> 10769776100  (Steal an Entity Egg!)
 120219252362013 -> 10766972131  (Throw Food For Animals)
+120413462077800 -> 10776408857  (Steal with Spider Arms)
 ```
 
 Execute `loader.lua` lewat executor (atau pakai loadstring hosted di atas).

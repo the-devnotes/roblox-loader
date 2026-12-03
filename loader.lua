@@ -9,9 +9,10 @@ local CONFIG = {
 local BASE_URL = "https://clipperhub-loader.vercel.app"
 
 local GAMES = {
-    { gameId = 10766620257, name = "Bike For Egg",         script = BASE_URL .. "/script/BikeForEgg" },
-    { gameId = 10769776100, name = "Steal An Entity Egg!", script = BASE_URL .. "/script/StealAnEggEntity" },
-    { gameId = 10766972131, name = "Throw For Animals",    script = BASE_URL .. "/script/ThrowForAnimals" },
+    { gameId = 10766620257, name = "Bike For Egg",           script = BASE_URL .. "/script/BikeForEgg" },
+    { gameId = 10769776100, name = "Steal An Entity Egg!",   script = BASE_URL .. "/script/StealAnEggEntity" },
+    { gameId = 10766972131, name = "Throw For Animals",      script = BASE_URL .. "/script/ThrowForAnimals" },
+    { gameId = 10776408857, name = "Steal with Spider Arms", script = BASE_URL .. "/script/SWSA" },
 }
 
 local function notify(title, message)
