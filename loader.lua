@@ -13,6 +13,7 @@ local GAMES = {
     { gameId = 10769776100, name = "Steal An Entity Egg!",   script = BASE_URL .. "/script/StealAnEggEntity" },
     { gameId = 10766972131, name = "Throw For Animals",      script = BASE_URL .. "/script/ThrowForAnimals" },
     { gameId = 10776408857, name = "Steal with Spider Arms", script = BASE_URL .. "/script/SWSA" },
+    { gameId = 10776692342, name = "Snipe For Animals",      script = BASE_URL .. "/script/SFA" },
 }
 
 local function notify(title, message)
